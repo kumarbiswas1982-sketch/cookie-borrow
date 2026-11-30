@@ -280,16 +280,14 @@ button.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .gover{background:var(--sun-soft);border:3px solid var(--ink);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 @media (max-width:560px){.mb{font-size:2rem}}
 .card{position:relative}
-.scrtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:76px;z-index:4;background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:10px 12px;box-shadow:0 5px 0 var(--ink)}
+.workpad{display:flex;flex-direction:column;gap:10px;background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:12px;margin:10px 0}.workpad h3{font-size:1.15rem;display:flex;gap:8px;align-items:center}
+.scrtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sw{width:50px;height:50px;border-radius:50%;background:var(--sc);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);padding:0}
 .sw.on{outline:4px solid var(--sun);outline-offset:3px}
 .tl{min-height:50px;padding:0 16px;font-family:var(--display);font-weight:800;font-size:1.1rem;background:var(--cream);border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink)}
 .tl.on{background:var(--sun)}
 .tl:active,.sw:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.tl.done{background:var(--gum);margin-left:auto}
-#cv{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;border-radius:25px;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none}
-.card.drawing #cv{pointer-events:auto;cursor:crosshair;background-color:rgba(255,255,255,.35);background-image:linear-gradient(rgba(120,150,190,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,190,.22) 1px,transparent 1px);background-size:28px 28px}
-.drawhint{font-size:.95rem;color:var(--ink);opacity:.8;margin:0}
+#cv{display:block;width:100%;height:320px;border:3px dashed var(--ink);border-radius:14px;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none;background-color:#fff;background-image:linear-gradient(rgba(120,150,190,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,190,.22) 1px,transparent 1px);background-size:28px 28px}
 @media (max-width:560px){
   .ttgrid{grid-template-columns:repeat(4,1fr)}
   .rrow{grid-template-columns:1fr;gap:4px}
@@ -2640,7 +2638,7 @@ function confettiAt(el,n,spread){if(!el)return;const r=el.getBoundingClientRect(
 function rain(){for(let i=0;i<7;i++)setTimeout(()=>confetti(R(40,Math.max(80,innerWidth-40)),R(90,220),16,160),i*140)}
 
 /* ---------- app state ---------- */
-const S={work:null,renaming:'',restoreAsk:'',weekWin:false,rmAsk:'',padOpen:false,strokes:[],tool:'pen',col:'#3FA7F5',view:!AUTH?'login':PROF.active?'home':'loading',topic:null,topicName:'',qs:[],i:0,score:0,streak:0,done:false,given:null,entry:'',res:[],hintOn:false,hintUsed:false,intro:'',line:'',anim:'',earn:0,homeLine:HOME[0],starsAtStart:0,sticker:null,rankUp:null,jokeIdx:0,jokeOpen:false,bonus5:false,lastGain:0,lastBonus:false};
+const S={work:null,renaming:'',restoreAsk:'',weekWin:false,rmAsk:'',strokes:[],tool:'pen',col:'#3FA7F5',view:!AUTH?'login':PROF.active?'home':'loading',topic:null,topicName:'',qs:[],i:0,score:0,streak:0,done:false,given:null,entry:'',res:[],hintOn:false,hintUsed:false,intro:'',line:'',anim:'',earn:0,homeLine:HOME[0],starsAtStart:0,sticker:null,rankUp:null,jokeIdx:0,jokeOpen:false,bonus5:false,lastGain:0,lastBonus:false};
 const $v=document.getElementById('view');
 
 function renderTop(){
@@ -3033,7 +3031,7 @@ function start(id){
     return qs;
   };
   const qs=isDailyId(id)?withSeed(id+dayStr(new Date()),build):build();
-  Object.assign(S,{padOpen:false,strokes:[],view:'quiz',topic:id,topicName:topicName(id),mode:isDailyId(id)?'daily':id==='review'?'review':id==='fixit'?'fix':'topic',qs,mainN:qs.length,bonusN:0,i:0,score:0,streak:0,done:false,given:null,entry:'',res:[],hintOn:false,hintUsed:false,earn:0,carr:0,y3n:0,starsAtStart:SAVE.stars,sticker:null,rankUp:null,bonus5:false,gotPass:false,anim:'',dailyInfo:null,weekWin:false,autoSpeak:!!SAVE.autoread});
+  Object.assign(S,{strokes:[],view:'quiz',topic:id,topicName:topicName(id),mode:isDailyId(id)?'daily':id==='review'?'review':id==='fixit'?'fix':'topic',qs,mainN:qs.length,bonusN:0,i:0,score:0,streak:0,done:false,given:null,entry:'',res:[],hintOn:false,hintUsed:false,earn:0,carr:0,y3n:0,starsAtStart:SAVE.stars,sticker:null,rankUp:null,bonus5:false,gotPass:false,anim:'',dailyInfo:null,weekWin:false,autoSpeak:!!SAVE.autoread});
   S.intro=`Question 1. ${pick(PEP)}`;
   render();window.scrollTo(0,0);
 }
@@ -3226,7 +3224,6 @@ function answerHtml(q){
 }
 
 function quiz(){
-  if(S.done)S.padOpen=false;
   const q=S.qs[S.i],r=S.res[S.i],last=S.i===S.qs.length-1;
   const mood=S.done?(r.ok?'cheer':'oops'):(S.hintOn?'think':'happy');
   const line=S.done?S.line:S.hintOn?'Here is a clue to help you!':S.intro;
@@ -3238,7 +3235,7 @@ function quiz(){
   $v.innerHTML=`
   <div class="qhead">${mascotBtn(mood,anim,false)}${bubble(line)}</div>
   <ol class="pips" aria-label="Progress">${S.qs.map((x,k)=>`<li class="${(k<S.res.length?(S.res[k].ok?'right':'wrong'):k===S.i?'cur':'')+(x.bonus?' bon':'')}"></li>`).join('')}</ol>
-  <section class="card${S.padOpen&&!S.done?' drawing':''}" aria-labelledby="q"><canvas id="cv" aria-label="Drawing layer over the question. Draw your working out anywhere."></canvas>
+  <section class="card" aria-labelledby="q">
     <p class="meta"><span>${S.topicName}${isY34(q)?' <b class="x2b">×2 carrots</b>':''}</span><span>${q.bonus?'Bonus practice':`Question ${S.qs.slice(0,S.i+1).filter(x=>!x.bonus).length} of ${S.mainN}`}</span></p>
     <div class="readrow"><button class="btn alt small" data-act="read" aria-label="Read the question out loud">${icon('sound')}<span>Read to me</span></button></div>
     <h2 class="q" id="q">${q.q}</h2>
@@ -3297,7 +3294,7 @@ function answerNum(){
 function next(){
   snd.tap();
   if(S.i+1<S.qs.length){
-    S.i++;S.done=false;S.given=null;S.entry='';S.strokes=[];S.padOpen=false;S.hintOn=false;S.hintUsed=false;
+    S.i++;S.done=false;S.given=null;S.entry='';S.strokes=[];S.hintOn=false;S.hintUsed=false;
     S.intro=S.qs[S.i].bonus?'Bonus practice! One like it. You can do this!':`Question ${S.qs.slice(0,S.i+1).filter(x=>!x.bonus).length}. ${pick(PEP)}`;
     S.autoSpeak=!!SAVE.autoread;
     render();window.scrollTo(0,0);
@@ -4404,12 +4401,12 @@ function worksheet(){
 /* ---------- scribble pad ---------- */
 const PENS=['#22304A','#3FA7F5','#FF6B5E','#2DBE7B','#8A63F2'];
 function padHtml(){
-  if(!S.padOpen||S.done)return `<div class="actions"><button class="btn alt small" data-act="scribble">${icon('pencil')}<span>${S.strokes.length?'Draw some more':'Draw on this question'}</span></button>${S.strokes.length?'<button class="btn alt small" data-act="wipe">Clear drawing</button>':''}</div>`;
-  return `<div class="scrtools">${PENS.map(c=>`<button class="sw${S.tool==='pen'&&S.col===c?' on':''}" style="--sc:${c}" data-act="pen" data-c="${c}" aria-label="Pen colour"></button>`).join('')}
+  return `<div class="workpad"><h3>${icon('pencil')} Working out space</h3>
+    <div class="scrtools">${PENS.map(c=>`<button class="sw${S.tool==='pen'&&S.col===c?' on':''}" style="--sc:${c}" data-act="pen" data-c="${c}" aria-label="Pen colour"></button>`).join('')}
     <button class="tl${S.tool==='dot'?' on':''}" data-act="tool" data-t="dot">Counters</button>
     <button class="tl${S.tool==='erase'?' on':''}" data-act="tool" data-t="erase">Rub out</button>
-    <button class="tl" data-act="undo">Undo</button><button class="tl" data-act="wipe">Clear</button><button class="tl done" data-act="scribble">Done drawing</button></div>
-    <p class="drawhint">The whole question is your scribble pad. Draw anywhere, circle things, count with Counters. Tap Done drawing to type your answer.</p>`;
+    <button class="tl" data-act="undo">Undo</button><button class="tl" data-act="wipe">Clear</button></div>
+    <canvas id="cv" aria-label="Working out space. Draw your working out here."></canvas></div>`;
 }
 function paintStroke(ctx,st,w,h){
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
@@ -4482,7 +4479,6 @@ document.body.addEventListener('click',e=>{
   else if(a==='row'){S.ttk=+b.dataset.k;tone(260+(S.ttk-1)*38,0,.3,'triangle',.2);render()}
   else if(a==='chant')chant();
   else if(a==='report'){snd.tap();S.view='report';render();window.scrollTo(0,0)}
-  else if(a==='scribble'){snd.tap();S.padOpen=!S.padOpen;render()}
   else if(a==='pen'){S.tool='pen';S.col=b.dataset.c;snd.tap();toolSync()}
   else if(a==='tool'){S.tool=b.dataset.t;snd.tap();toolSync()}
   else if(a==='undo'){S.strokes.pop();if(PADDRAW)PADDRAW()}
