@@ -4957,45 +4957,249 @@ const PETS=[
  {id:'unicorn',name:'Starlight the unicorn',cost:60,say:'Neigh! Sparkles everywhere!',hz:900,svg:'<path d="M10 28 Q-2 32 4 46 Q12 38 14 30Z" fill="#8A63F2"/><ellipse cx="28" cy="34" rx="18" ry="10" fill="#fff"/><path d="M16 42 V50 M23 44 V50 M34 44 V50 M41 42 V50" fill="none" stroke-width="3.4"/><path d="M38 30 L42 11 Q53 8 56 19 L53 28 Q46 32 38 30Z" fill="#fff"/><path d="M47 10 L50 0 L52 11Z" fill="#FFC933"/><path d="M42 12 Q33 15 36 29 Q40 21 44 14Z" fill="#FF78AD"/><circle cx="50" cy="19" r="1.7" fill="#22304A" stroke="none"/>'},
  {id:'dragon',name:'Ember the dragon',cost:75,say:'Puff! Only warm toast, I promise.',hz:240,svg:'<path d="M12 38 Q-2 40 2 49 Q10 45 14 42Z" fill="#FF6B5E"/><path d="M14 27 Q4 8 22 9 Q22 20 25 26Z" fill="#FFA3A3"/><path d="M26 25 Q24 6 40 9 Q36 20 34 27Z" fill="#FFA3A3"/><ellipse cx="27" cy="36" rx="17" ry="12" fill="#FF6B5E"/><ellipse cx="27" cy="41" rx="9" ry="7" fill="#FFD9C9" stroke="none"/><ellipse cx="44" cy="24" rx="10" ry="8" fill="#FF6B5E"/><path d="M40 17 L38 8 L45 15 M48 16 L52 8 L53 18" fill="#FFC933"/><circle cx="46" cy="22" r="1.8" fill="#22304A" stroke="none"/><path d="M54 24 Q58 20 59 25 Q56 28 59 31 Q54 31 53 27" fill="#FFB02E" stroke-width="1.4"/><path d="M20 46 V50 M34 46 V50" fill="none" stroke-width="3.6"/>'}
 ];
-/* ---------- the luxury collection: emoji art, so new things are one line each ("emoji Name", cheapest first) ---------- */
+/* ---------- the luxury collection: hand-drawn flat art in the same outlined style as the rest of the shop ---------- */
 (function(){
-  const list=t=>t.split(',').map(x=>{const i=x.indexOf(' ');return [x.slice(0,i),x.slice(i+1)]});
   const id=n=>'x'+n.toLowerCase().replace(/[^a-z0-9]/g,'');
   const price=(i,n,lo,hi)=>Math.round((lo*Math.pow(hi/lo,i/Math.max(1,n-1)))/10)*10;
-  const em=(e,x,y,z)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" stroke="none">${e}</text>`;
+  const INK='#22304A',NS=' stroke="none"';
+  const cc=(x,y,r,f,x2='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${x2}/>`;
+  const ee=(x,y,rx,ry,f,x2='')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"${x2}/>`;
+  const rr=(x,y,w,h,f,r=3,x2='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"${x2}/>`;
+  const pp=(d,f='none',x2='')=>`<path d="${d}" fill="${f}"${x2}/>`;
+  const dt=(x,y,r=1.8)=>cc(x,y,r,INK,NS);
+  const star=(x,y,R,r,f,x2='')=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;d+=(i?'L':'M')+(x+k*Math.cos(a)).toFixed(1)+' '+(y+k*Math.sin(a)).toFixed(1)}return pp(d+'Z',f,x2)};
+  const tube=(d,w,col)=>pp(d,'none',` stroke="${INK}" stroke-width="${w+5}"`)+pp(d,'none',` stroke="${col}" stroke-width="${w}"`);
+  const line=(d,col,w)=>pp(d,'none',` stroke="${col}" stroke-width="${w}"`);
+  const tx=(s,x,y,sz,f)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="800" text-anchor="middle" fill="${f}" stroke="none" font-family="Baloo 2,sans-serif">${s}</text>`;
 
-  list('🐰 Clover the bunny,🐹 Peanut the hamster,🐭 Squeak the mouse,🐿️ Hazel the squirrel,🐓 Rocky the rooster,🦆 Puddles the duck,🐷 Truffle the pig,🐑 Fluff the sheep,🐐 Gigi the goat,🐄 Daisy the cow,🐴 Star the pony,🦔 Prickle the hedgehog,🦇 Flap the bat,🦉 Luna the owl,🦜 Mango the parrot,🦢 Pearl the swan,🦩 Flossie the flamingo,🦚 Jewel the peacock,🐠 Bubbles the fish,🐙 Inky the octopus,🦀 Pinch the crab,🐬 Splash the dolphin,🐳 Moby the whale,🦈 Chomp the shark,🐊 Snappy the croc,🦎 Zippy the lizard,🐒 Cheeky the monkey,🦥 Snooze the sloth,🦦 Ollie the otter,🦘 Bounce the kangaroo,🐘 Ellie the elephant,🦒 Stretch the giraffe,🦓 Ziggy the zebra,🦁 Leo the lion,🐯 Tango the tiger,🐻 Honey the bear,🦌 Bramble the deer,🐺 Shadow the wolf,🦕 Dippy the dinosaur,🦖 Roary the T-rex,🦄 Rainbow the unicorn,🐉 Jade the royal dragon').forEach(([e,n],i,a)=>
-    PETS.push({id:id(n),name:n,cost:price(i,a.length,150,5000),say:`Hello! I am ${n.split(' ')[0]}!`,hz:260+i*16,svg:em(e,30,42,40)}));
-
-  const pos={wl:[88,100,52],wr:[318,100,52],wc:[200,108,60],lamp:[200,46,32],fl:[72,226,62],fr:[322,226,68],sky:[132,66,34],mid:[124,152,40],mid2:[276,152,40]};
-  const furn={
-    wl:'🖼️ Gallery painting,🎻 Wall violin,🎸 Rock guitar,🛡️ Hero shield,🗺️ Explorer map,🎭 Theatre masks',
-    wr:'🕰️ Grandfather clock,📅 Calendar,🎯 Dart board,🏹 Bow and arrow,🏅 Medal wall,💐 Flower bouquet',
-    wc:'🌅 Sunset window,🌊 Ocean window,🏔️ Mountain window,🌌 Galaxy window,🎆 Fireworks window,🏰 Castle view',
-    lamp:'💡 Bright bulb,🏮 Red lantern,🎐 Wind chime,🌙 Moon lamp,🪐 Planet lamp,💎 Diamond chandelier',
-    fl:'🌵 Desert cactus,🎄 Magic tree,🗿 Stone statue,🎹 Grand keyboard,🛶 Little canoe,🚀 Toy rocket,🏰 Mini castle,⛲ Indoor fountain',
-    fr:'🛏️ Royal bed,🛁 Bubble bath,📺 Giant TV,🎠 Carousel horse,🎡 Mini ferris wheel,🚂 Steam train,🏎️ Race car,👑 Royal throne',
-    sky:'⭐ Wall star,🎈 Balloon,🪁 Kite,🛸 Flying saucer,🌈 Rainbow sign,☄️ Comet',
-    mid:'🧸 Giant teddy,🎁 Mystery present,🔭 Telescope,🏆 Champion cup,🧁 Giant cupcake,💰 Treasure bag',
-    mid2:'🤖 Helper robot,🎮 Game console,🥁 Drum kit,🔮 Crystal ball,🎂 Tower cake,🗽 Little statue'
+  /* ---------- pets (drawn in a 60 x 50 box) ---------- */
+  const EARS={
+    round:(c,i)=>cc(14,11,6.5,c)+cc(46,11,6.5,c)+cc(14,11,3,i,NS)+cc(46,11,3,i,NS),
+    big:(c,i)=>cc(11,13,9.5,c)+cc(49,13,9.5,c)+cc(11,13,5,i,NS)+cc(49,13,5,i,NS),
+    long:(c,i)=>ee(22,7,4.6,12,c,' transform="rotate(-8 22 7)"')+ee(38,7,4.6,12,c,' transform="rotate(8 38 7)"')+ee(22,8,2,8,i,NS+' transform="rotate(-8 22 7)"')+ee(38,8,2,8,i,NS+' transform="rotate(8 38 7)"'),
+    point:(c,i)=>pp('M15 18 L15 3 L27 11Z',c)+pp('M45 18 L45 3 L33 11Z',c)+pp('M18 14 L18 8 L23 11Z',i,NS)+pp('M42 14 L42 8 L37 11Z',i,NS),
+    flop:(c)=>ee(11,23,5.5,10,c,' transform="rotate(20 11 23)"')+ee(49,23,5.5,10,c,' transform="rotate(-20 49 23)"'),
+    side:(c)=>ee(10,18,9,4.2,c,' transform="rotate(-20 10 18)"')+ee(50,18,9,4.2,c,' transform="rotate(20 50 18)"'),
+    none:()=>''
   };
-  Object.keys(furn).forEach(slot=>{const [x,y,z]=pos[slot];list(furn[slot]).forEach(([e,n],i,a)=>
-    ITEMS.push({id:id(n),name:n,slot,cost:price(i,a.length,200,4000),vb:`${x-z*.7} ${y-z} ${z*1.4} ${z*1.3}`,svg:em(e,x,y,z)}));});
+  const rnd=o=>{o=Object.assign({c:'#fff',m:'#fff',ear:'round',ei:'#FFC1DA',nose:INK,hy:24,x:'',back:'',front:'',mouth:1},o);const hy=o.hy;
+    return o.back+EARS[o.ear](o.ec||o.c,o.ei)+ee(30,42,19,9,o.b||o.c)+cc(30,hy,16,o.c)+o.x+(o.m?ee(30,hy+7,8,5.4,o.m,NS):'')+dt(23,hy-2)+dt(37,hy-2)+(o.nose?ee(30,hy+4,2.6,1.9,o.nose,NS):'')+(o.mouth?pp(`M30 ${hy+6} V${hy+8} M26.5 ${hy+9.5} Q30 ${hy+12} 30 ${hy+8} Q30 ${hy+12} 33.5 ${hy+9.5}`):'')+o.front};
+  const fan=()=>{let s='';for(let i=-3;i<=3;i++){const a=i*17;s+=`<g transform="rotate(${a} 30 40)">${ee(30,12,5.5,14,'#2DBE7B')}${cc(30,8,2.6,'#3FA7F5',NS)}${cc(30,8,1,'#FFC933',NS)}</g>`}return s};
+  const PET_ART={
+    'Clover the bunny':rnd({c:'#fff',ear:'long',ei:'#FFC1DA',m:'#fff',nose:'#FF78AD',x:cc(18,29,3.2,'#FFC1DA',NS)+cc(42,29,3.2,'#FFC1DA',NS),back:cc(48,41,5,'#fff')}),
+    'Peanut the hamster':rnd({c:'#F6C98F',ear:'round',ei:'#FFC1DA',m:'#fff',nose:'#FF78AD',x:ee(30,18,6,5,'#fff',NS)+cc(17,29,4,'#FFB8A0',NS)+cc(43,29,4,'#FFB8A0',NS)}),
+    'Squeak the mouse':rnd({c:'#C9D2E6',ear:'big',ei:'#FFC1DA',m:'#E5EAF2',nose:'#FF78AD',back:pp('M46 44 Q58 44 56 32','none',' stroke="#FFB8C9" stroke-width="2.6"')}),
+    'Hazel the squirrel':rnd({c:'#D98A4E',ear:'point',ei:'#F6C9A0',m:'#F6E2C8',nose:INK,back:pp('M14 42 Q-4 36 4 16 Q16 8 22 22 Q18 32 22 38Z','#E5A06A')}),
+    'Rocky the rooster':pp('M16 30 Q0 22 5 8 Q10 20 20 24Z','#FF6B5E')+pp('M14 34 Q2 36 2 26 Q10 28 18 30Z','#3FA7F5')+ee(28,34,15,11,'#fff')+pp('M16 32 Q24 44 38 38 Q30 30 16 32Z','#FFB08A')+cc(40,18,9,'#fff')+cc(35,8,3.4,'#FF4F4F')+cc(40,7,3.4,'#FF4F4F')+cc(45,9,3.4,'#FF4F4F')+pp('M47 17 L56 20 L47 23Z','#FFC933')+pp('M46 24 Q48 30 44 28Z','#FF4F4F',NS)+dt(42,16,1.7)+pp('M24 44 V50 M34 44 V50','none',' stroke="#FF9A3C" stroke-width="3"'),
+    'Puddles the duck':pp('M10 34 Q2 28 6 24 Q10 30 16 32Z','#FFD21F')+ee(28,36,17,10,'#FFD21F')+pp('M18 34 Q26 42 36 34 Q28 28 18 34Z','#F2B800',NS)+cc(40,20,10,'#FFD21F')+ee(50,23,6.5,3.2,'#FF9A3C')+dt(43,17,1.8)+pp('M22 45 L18 50 H26Z M34 45 L30 50 H38Z','#FF9A3C'),
+    'Truffle the pig':rnd({c:'#FFB6C8',ear:'point',ei:'#FF8FAB',m:'#FF8FAB',nose:null,mouth:0,back:pp('M48 40 Q58 36 54 44 Q50 42 48 44','none',' stroke-width="2"'),front:cc(27.5,30.5,1.1,INK,NS)+cc(32.5,30.5,1.1,INK,NS)}),
+    'Fluff the sheep':ee(30,36,21,12,'#fff')+cc(12,32,7,'#fff')+cc(48,32,7,'#fff')+cc(18,24,7,'#fff')+cc(42,24,7,'#fff')+cc(30,18,8,'#fff')+ee(30,27,10,11,'#4A4A5E')+ee(17,27,5,2.8,'#4A4A5E',' transform="rotate(20 17 27)"')+ee(43,27,5,2.8,'#4A4A5E',' transform="rotate(-20 43 27)"')+cc(26,25,1.8,'#fff',NS)+cc(34,25,1.8,'#fff',NS)+ee(30,31,2.4,1.6,'#FFB6C8',NS)+pp('M20 46 V50 M40 46 V50','none',' stroke-width="4"'),
+    'Gigi the goat':rnd({c:'#F0EAD8',ear:'side',m:'#fff',nose:'#C2456E',back:pp('M21 12 Q16 3 20 0 M39 12 Q44 3 40 0','none',' stroke="#8A6A4A" stroke-width="3"'),x:pp('M26 36 Q30 48 34 36Z','#fff')}),
+    'Daisy the cow':rnd({c:'#fff',ear:'flop',ec:'#33334A',m:'#FFB6C8',nose:null,mouth:0,back:pp('M20 12 Q15 4 19 3 M40 12 Q45 4 41 3','none',' stroke="#F2B800" stroke-width="3"'),x:ee(19,14,5,4,'#33334A',NS)+ee(41,16,4,5,'#33334A',NS),front:cc(27,30,1.2,INK,NS)+cc(33,30,1.2,INK,NS)+pp('M27 34 Q30 36 33 34','none')}),
+    'Star the pony':rnd({c:'#B5773E',ear:'point',ei:'#8A4F26',m:'#E0B27A',nose:INK,back:pp('M17 10 Q30 -4 43 10 Q47 20 41 26 Q30 8 19 26 Q14 18 17 10Z','#4A2E1A')+pp('M12 40 Q-2 40 2 50 Q10 46 15 44Z','#4A2E1A'),x:pp('M30 10 Q28 16 30 22 Q32 16 30 10Z','#fff',NS)}),
+    'Prickle the hedgehog':pp('M6 40 L2 30 L9 31 L7 20 L14 25 L16 13 L23 20 L28 9 L33 19 L40 11 L42 21 L50 16 L48 27 L56 28 L52 37 L55 42Z','#8B6A4A')+ee(32,38,22,8,'#8B6A4A')+ee(44,32,12,10,'#F6D9B0')+cc(50,22,4,'#F6D9B0')+cc(55,33,2.6,INK,NS)+dt(47,28,1.8)+pp('M24 44 V50 M38 44 V50','none',' stroke-width="4"'),
+    'Flap the bat':`<g transform="translate(60 0) scale(-1 1)">${pp('M30 20 Q14 2 1 14 Q8 17 6 25 Q12 23 15 31 Q22 27 30 34Z','#6B4EA0')}</g>`+pp('M30 20 Q14 2 1 14 Q8 17 6 25 Q12 23 15 31 Q22 27 30 34Z','#6B4EA0')+ee(30,30,8,12,'#4A3A78')+cc(30,19,9,'#4A3A78')+pp('M23 14 L22 5 L28 11Z M37 14 L38 5 L32 11Z','#4A3A78')+cc(26.5,19,2.2,'#fff',NS)+cc(33.5,19,2.2,'#fff',NS)+dt(26.5,19,1)+dt(33.5,19,1)+pp('M27 24 L28.5 27 L30 24 L31.5 27 L33 24','#fff',' stroke-width="1.4"'),
+    'Luna the owl':pp('M12 14 L12 2 L24 10Z M48 14 L48 2 L36 10Z','#B07A48')+ee(30,32,17,16,'#C48A55')+ee(30,36,10,10,'#F6E2C8',NS)+pp('M24 32 L30 36 L36 32 M25 38 L30 42 L35 38','none',' stroke="#C48A55" stroke-width="1.6"')+ee(12,34,5,11,'#A8703F',' transform="rotate(8 12 34)"')+ee(48,34,5,11,'#A8703F',' transform="rotate(-8 48 34)"')+cc(22,20,8,'#fff')+cc(38,20,8,'#fff')+dt(22,20,3.4)+dt(38,20,3.4)+cc(23,19,1,'#fff',NS)+cc(39,19,1,'#fff',NS)+pp('M27 24 L30 30 L33 24Z','#FF9A3C')+pp('M24 48 V50 M36 48 V50','none',' stroke="#FF9A3C" stroke-width="3"'),
+    'Mango the parrot':pp('M20 36 Q14 48 22 50 Q22 42 26 40Z','#3FA7F5')+pp('M28 40 Q30 50 36 49 Q34 44 33 38Z','#2DBE7B')+ee(28,30,12,16,'#FF4F4F')+ee(24,32,7,11,'#3FA7F5',' transform="rotate(8 24 32)"')+cc(32,13,9,'#FF4F4F')+pp('M39 11 Q48 12 46 20 Q44 17 41 18Z','#FFE27A')+cc(34,11,3,'#fff')+dt(34.5,11,1.3)+pp('M30 4 Q32 -1 36 3','none',' stroke="#FF4F4F" stroke-width="2.4"')+line('M14 48 H46','#8A4F26',3),
+    'Pearl the swan':ee(26,38,19,9,'#fff')+pp('M10 36 Q4 30 6 26 Q12 32 18 34Z','#fff')+pp('M16 38 Q26 28 38 36 Q28 44 16 38Z','#E5EAF2',NS)+tube('M36 36 Q48 36 46 22 Q44 14 40 14',7,'#fff')+cc(41,10,5.5,'#fff')+pp('M45 9 Q52 10 52 13 Q47 14 45 12Z','#FF9A3C')+cc(42,8,1.8,INK,NS),
+    'Flossie the flamingo':pp('M24 36 V48 M30 36 V50','none',' stroke="#FF8FAB" stroke-width="2.8"')+tube('M36 28 Q50 26 46 14 Q44 8 40 10',6,'#FF9BB8')+ee(26,28,14,10,'#FF9BB8')+pp('M14 26 Q22 38 36 32 Q28 22 14 26Z','#FF7AA0',NS)+pp('M12 28 Q6 30 8 36 Q12 32 16 32Z','#FF7AA0')+cc(41,9,5,'#FF9BB8')+pp('M44 8 Q52 9 50 16 Q47 12 43 12Z','#33334A')+dt(40,8,1.5),
+    'Jewel the peacock':fan()+ee(30,40,9,9,'#3FA7F5')+tube('M30 36 Q30 26 30 22',5,'#3FA7F5')+cc(30,18,5.5,'#3FA7F5')+pp('M26 11 L26 5 M30 10 V3 M34 11 L34 5','none',' stroke-width="1.6"')+cc(26,5,1.5,'#FFC933',NS)+cc(30,3,1.5,'#FFC933',NS)+cc(34,5,1.5,'#FFC933',NS)+pp('M35 18 L40 20 L35 21Z','#FFC933')+dt(32,17,1.2)+pp('M28 48 V50 M33 48 V50','none',' stroke-width="2.4"'),
+    'Bubbles the fish':pp('M44 26 L58 14 Q60 26 58 38Z','#FF7A2E')+ee(27,26,19,12,'#FF9A3C')+pp('M20 15 Q22 26 20 37 M30 14 Q32 26 30 38','none',' stroke="#fff" stroke-width="3"')+pp('M26 36 Q30 46 36 38Z','#FF7A2E')+cc(12,23,3.6,'#fff')+dt(12,23,1.7)+pp('M4 30 Q8 33 12 31','none',' stroke-width="1.6"')+cc(4,12,2.4,'#BFE6FF',' stroke-width="1.4"')+cc(9,6,1.8,'#BFE6FF',' stroke-width="1.2"'),
+    'Inky the octopus':tube('M16 30 Q6 38 12 46',5,'#B07CFF')+tube('M24 34 Q20 46 26 48',5,'#B07CFF')+tube('M36 34 Q40 46 34 48',5,'#B07CFF')+tube('M44 30 Q54 38 48 46',5,'#B07CFF')+ee(30,19,16,15,'#B07CFF')+cc(24,19,4.6,'#fff')+cc(36,19,4.6,'#fff')+dt(24.5,19.5,2)+dt(36.5,19.5,2)+pp('M26 28 Q30 31 34 28','none')+cc(22,8,2.2,'#D9C2FF',NS)+cc(30,6,2.2,'#D9C2FF',NS),
+    'Pinch the crab':pp('M10 30 L4 40 M16 36 L10 46 M50 30 L56 40 M44 36 L50 46','none',' stroke-width="3"')+pp('M14 24 L8 14 M46 24 L52 14','none',' stroke-width="3"')+cc(7,10,7,'#FF6B5E')+pp('M2 8 L7 11 L8 3Z','#FFDDD6',NS)+cc(53,10,7,'#FF6B5E')+pp('M58 8 L53 11 L52 3Z','#FFDDD6',NS)+ee(30,34,19,11,'#FF6B5E')+pp('M25 24 V19 M35 24 V19','none',' stroke-width="2.4"')+cc(25,17,4,'#fff')+cc(35,17,4,'#fff')+dt(25,17,1.8)+dt(35,17,1.8)+pp('M24 36 Q30 41 36 36','none'),
+    'Splash the dolphin':pp('M3 36 L-1 28 Q6 30 10 32 L6 40Z','#6FA8E8')+pp('M5 34 Q10 14 30 14 Q46 14 54 24 L46 28 Q50 38 36 40 Q18 44 5 34Z','#6FA8E8')+pp('M10 36 Q26 44 44 32 Q34 40 20 40Z','#DDEBFF',NS)+pp('M24 15 L30 3 L36 16Z','#5A92D6')+pp('M30 36 L26 46 L38 38Z','#5A92D6')+cc(45,22,1.8,INK,NS)+pp('M47 28 Q51 29 54 26','none',' stroke-width="1.6"'),
+    'Moby the whale':pp('M50 30 Q60 22 58 8 Q50 14 46 22Z','#4F86D8')+ee(28,30,24,15,'#4F86D8')+ee(26,38,17,7,'#BFD8FF',NS)+pp('M16 34 H36 M18 38 H34','none',' stroke="#4F86D8" stroke-width="1.2"')+pp('M24 14 V7 M24 8 Q18 3 15 8 M24 8 Q30 3 33 8','none',' stroke="#7FD0FF" stroke-width="2.4"')+cc(12,27,2.6,'#fff')+dt(12,27,1.2)+pp('M6 34 Q10 37 15 35','none',' stroke-width="1.6"'),
+    'Chomp the shark':pp('M52 28 L58 14 Q57 28 58 42Z','#8FA3BF')+pp('M2 30 Q20 12 44 22 L52 28 Q48 36 40 36 Q20 44 2 30Z','#8FA3BF')+pp('M6 32 Q22 42 40 34 Q24 38 8 32Z','#E5EAF2',NS)+pp('M22 20 L28 5 L36 22Z','#7A8EAA')+cc(14,26,2,INK,NS)+pp('M5 32 L8 35 L11 33 L14 36 L17 34','#fff',' stroke-width="1.2"')+pp('M30 36 L34 44 L38 36Z','#7A8EAA'),
+    'Snappy the croc':pp('M2 34 Q-2 42 6 44 Q8 38 14 36Z','#4DB06A')+ee(26,35,19,8,'#5DCB7A')+pp('M10 44 V50 M20 44 V50 M34 44 V50 M42 44 V50','none',' stroke-width="4"')+pp('M38 24 H58 V34 H36Z','#5DCB7A')+pp('M40 34 L43 38 L46 34 L49 38 L52 34 L55 38 L58 34','#fff',' stroke-width="1.3"')+cc(42,22,4.4,'#5DCB7A')+cc(42,22,2.2,'#FFE27A',NS)+dt(42.5,22,1)+pp('M14 28 L16 24 L19 28 L22 24 L25 28 L28 24 L31 28','#3F9A57',' stroke-width="1.6"'),
+    'Zippy the lizard':pp('M14 36 Q2 40 4 28 Q8 22 14 28','none',' stroke="#FFB02E" stroke-width="2.6"')+ee(30,36,16,7,'#8BD150')+pp('M16 40 L10 46 M24 42 L22 48 M38 42 L40 48 M46 40 L52 46','none',' stroke-width="3.2"')+ee(46,30,10,7,'#8BD150')+cc(48,27,2.2,'#fff')+dt(48.5,27,1)+pp('M52 33 Q55 33 56 31','none',' stroke-width="1.4"')+pp('M22 31 L25 27 L28 31 L31 27 L34 31','#FFB02E',' stroke-width="1.4"'),
+    'Cheeky the monkey':rnd({c:'#A66A3F',ear:'round',ei:'#F6C9A0',m:'#F6D9B0',nose:'#6B4A2E',x:ee(24,22,6,5.6,'#F6D9B0',NS)+ee(36,22,6,5.6,'#F6D9B0',NS),back:tube('M46 44 Q60 42 56 28',4,'#A66A3F')}),
+    'Snooze the sloth':rnd({c:'#C9AE8A',ear:'none',m:'#F0E2CB',nose:'#5A3E28',x:ee(23.5,22,5.6,4.2,'#6B4F37',NS)+ee(36.5,22,5.6,4.2,'#6B4F37',NS)+cc(23.5,22,1.4,'#fff',NS)+cc(36.5,22,1.4,'#fff',NS),front:pp('M11 38 Q8 46 14 49 M49 38 Q52 46 46 49','none',' stroke="#C9AE8A" stroke-width="4"')}),
+    'Ollie the otter':rnd({c:'#8C6A4A',ear:'round',ei:'#8C6A4A',m:'#E8D3B5',nose:INK,back:tube('M46 44 Q58 46 56 38',5,'#8C6A4A'),front:pp('M20 30 L12 29 M20 32 L12 34 M40 30 L48 29 M40 32 L48 34','none',' stroke-width="1.2"')}),
+    'Bounce the kangaroo':pp('M12 38 Q2 40 4 48 Q10 44 18 42Z','#D9954E')+ee(26,34,13,14,'#D9954E')+ee(27,38,7,8,'#F6D6A8',NS)+pp('M20 46 L14 48 H26Z M34 46 L28 48 H42Z','#C07F3A')+pp('M28 26 L26 6 L33 6 L37 20Z','#D9954E')+cc(36,14,8,'#D9954E')+ee(33,5,2.6,6,'#D9954E',' transform="rotate(-10 33 5)"')+ee(42,6,2.6,6,'#D9954E',' transform="rotate(14 42 6)"')+ee(43,18,4.4,3.2,'#F6D6A8',NS)+cc(45,17,1.5,INK,NS)+dt(37,12,1.6)+pp('M30 30 Q36 32 38 28','none',' stroke-width="3"'),
+    'Ellie the elephant':rnd({c:'#A9B8D0',ear:'big',ei:'#E8A9B9',m:null,nose:null,mouth:0,front:tube('M30 28 Q30 44 40 44 Q44 44 44 40',8,'#A9B8D0')+pp('M22 34 Q18 40 20 42 M38 34 Q42 40 40 42','#fff',' stroke-width="1.6"')}),
+    'Stretch the giraffe':ee(20,42,15,8,'#FFD36B')+pp('M8 46 V50 M16 46 V50 M26 46 V50 M32 44 V50','none',' stroke-width="3.6"')+tube('M30 40 Q36 22 38 12',9,'#FFD36B')+cc(8,40,3.4,'#C98F5B',NS)+cc(20,40,3,'#C98F5B',NS)+cc(31,32,2.6,'#C98F5B',NS)+cc(36,22,2.6,'#C98F5B',NS)+pp('M33 4 V-2 M42 4 V-2','none',' stroke-width="2.4"')+cc(33,0,2,'#C98F5B')+cc(42,0,2,'#C98F5B')+ee(39,12,9,7,'#FFD36B')+ee(46,14,5,4,'#FFE9B5',NS)+dt(38,9,1.6)+ee(32,8,2.4,3.4,'#FFD36B'),
+    'Ziggy the zebra':rnd({c:'#fff',ear:'point',ei:'#33334A',m:'#F0E4D2',nose:INK,back:pp('M25 10 Q30 2 35 10 L34 18 L26 18Z','#33334A'),x:pp('M18 12 Q21 18 18 24 M24 9 Q26 14 25 19 M36 9 Q34 14 35 19 M42 12 Q39 18 42 24','none',' stroke="#33334A" stroke-width="2.6"')})+pp('M16 44 V48 M24 44 V48 M36 44 V48 M44 44 V48','none',' stroke="#33334A" stroke-width="3"'),
+    'Leo the lion':rnd({c:'#FFC96B',ear:'round',ei:'#E08A2E',m:'#FFE3A8',nose:'#C2456E',back:cc(30,25,23,'#E08A2E')}),
+    'Tango the tiger':rnd({c:'#FF9A3C',ear:'round',ei:'#fff',m:'#fff',nose:'#C2456E',x:pp('M14 20 L21 22 M13 27 L20 27 M46 20 L39 22 M47 27 L40 27 M30 9 V15','none',' stroke="#33334A" stroke-width="2.6"')}),
+    'Honey the bear':rnd({c:'#8C5A3A',ear:'round',ei:'#C9976B',m:'#D9B58A',nose:INK}),
+    'Bramble the deer':rnd({c:'#C98F5B',ear:'side',m:'#F6E2C8',nose:INK,back:pp('M20 12 L16 1 M17 6 L10 4 M19 9 L22 2 M40 12 L44 1 M43 6 L50 4 M41 9 L38 2','none',' stroke="#8A5A33" stroke-width="3"'),x:cc(20,34,1.4,'#fff',NS)+cc(40,34,1.4,'#fff',NS)}),
+    'Shadow the wolf':rnd({c:'#8E98A8',ear:'point',ei:'#C9D2E6',m:'#E5EAF2',nose:INK,x:pp('M14 26 L8 33 L18 32Z M46 26 L52 33 L42 32Z','#8E98A8')}),
+    'Dippy the dinosaur':pp('M12 40 Q0 40 2 48 Q10 46 16 44Z','#6FB8E8')+ee(26,38,17,9,'#6FB8E8')+pp('M14 46 V50 M24 46 V50 M34 46 V50','none',' stroke-width="4.4"')+tube('M34 34 Q46 30 44 14',8,'#6FB8E8')+ee(46,10,8,6,'#6FB8E8')+dt(49,8,1.6)+pp('M46 13 Q50 14 53 12','none',' stroke-width="1.4"')+cc(16,36,2.2,'#4F9AD4',NS)+cc(24,32,2.2,'#4F9AD4',NS)+cc(32,34,2.2,'#4F9AD4',NS),
+    'Roary the T-rex':pp('M12 34 Q-2 36 2 46 Q10 40 18 40Z','#E08A3C')+ee(26,35,16,13,'#E08A3C')+ee(26,41,9,8,'#FFD9A8',NS)+pp('M18 46 V50 H24 M32 46 V50 H38','none',' stroke-width="4"')+pp('M40 22 Q40 8 52 8 Q58 8 58 18 V24 Q58 28 52 28 H44Z','#E08A3C')+pp('M44 24 L47 28 L50 24 L53 28 L56 24','#fff',' stroke-width="1.2"')+dt(50,13,1.8)+pp('M34 32 L40 34 L36 38','none',' stroke-width="3"')+pp('M20 24 L22 20 L25 24 L28 19 L31 24','#C46A22',' stroke-width="1.4"'),
+    'Rainbow the unicorn':pp('M14 14 Q2 20 6 34 Q12 28 16 22Z','#FF78AD')+pp('M16 12 Q6 16 8 28 Q13 22 18 18Z','#FFC933',NS)+rnd({c:'#fff',ear:'side',ei:'#FFC1DA',m:'#FFD9EA',nose:'#FF78AD',hy:26,x:pp('M26 12 L30 0 L34 12Z','#FFC933')+pp('M17 18 Q13 28 17 36 Q20 26 20 20Z M43 18 Q47 28 43 36 Q40 26 40 20Z','#FF78AD',NS)}),
+    'Jade the royal dragon':pp('M12 30 Q-2 20 6 8 Q12 16 22 20Z','#2DBE7B')+pp('M48 30 Q62 20 54 8 Q48 16 38 20Z','#2DBE7B')+rnd({c:'#3FB77A',ear:'point',ei:'#FFC933',m:'#B8F0D0',nose:'#1B7A4B',hy:26,x:pp('M22 12 L24 4 L29 11 L30 2 L35 11 L38 4 L40 13Z','#FFC933')+cc(30,12,1.8,'#FF4F4F',NS)+pp('M24 40 L22 44 L26 43 L28 48 L30 44 L32 48 L34 43 L38 44 L36 40','#2DBE7B',' stroke-width="1.6"')})
+  };
+  const PET_NAMES=Object.keys(PET_ART);
+  PET_NAMES.forEach((n,i,a)=>PETS.push({id:id(n),name:n,cost:price(i,a.length,150,5000),say:`Hello! I am ${n.split(' ')[0]}!`,hz:260+i*16,svg:PET_ART[n]}));
+
+  /* ---------- furniture (drawn in a 100 x 100 box, then scaled into each slot) ---------- */
+  const win=(scene)=>scene+pp('M10 18 Q10 10 18 10 H82 Q90 10 90 18 V82 Q90 90 82 90 H18 Q10 90 10 82Z M18 18 H82 V82 H18Z','#C98F5B',' fill-rule="evenodd"')+rr(47,18,6,64,'#C98F5B',0)+rr(18,47,64,6,'#C98F5B',0);
+  const FURN={
+    wl:[
+      ['Gallery painting',rr(10,16,80,66,'#C98F5B',4)+rr(18,24,64,50,'#BFE6FF',2)+pp('M18 74 Q38 46 56 62 Q68 52 82 66 V74Z','#5DCB7A',NS)+cc(66,38,7,'#FFC933',NS)+rr(40,84,20,6,'#FFC933',2)],
+      ['Wall violin',line('M20 92 L82 22','#8A4F26',3)+cc(50,72,21,'#D9822B')+cc(50,48,15,'#D9822B')+rr(46,6,8,34,'#5A3418',2)+cc(50,7,5,'#5A3418')+pp('M42 62 Q38 72 42 80 M58 62 Q62 72 58 80','none',' stroke-width="2.4"')+line('M50 20 V80','#fff',1.2)],
+      ['Rock guitar',`<g transform="rotate(20 50 50)">${rr(46,4,8,50,'#5A3418',2)+rr(43,0,14,10,'#33334A',3)+cc(50,76,21,'#FF4F4F')+cc(50,56,14,'#FF4F4F')+cc(50,70,6,INK,NS)+rr(40,86,20,5,'#C9D2E6',2)+line('M50 12 V86','#fff',1)}</g>`],
+      ['Hero shield',pp('M50 6 L88 18 V50 Q88 80 50 96 Q12 80 12 50 V18Z','#3FA7F5')+pp('M50 6 V96','none')+pp('M12 40 H88','none')+star(50,40,17,7,'#FFC933')],
+      ['Explorer map',rr(12,14,76,70,'#F6E2C8',3)+pp('M20 60 Q32 36 48 50 T74 30','none',' stroke="#FF6B5E" stroke-width="2.4" stroke-dasharray="5 4"')+pp('M66 24 L78 36 M78 24 L66 36','none',' stroke="#FF4F4F" stroke-width="3.4"')+pp('M20 74 L32 58 L42 70 L52 54 L66 74Z','#5DCB7A',NS)+cc(28,30,6,'#FFC933',NS)+rr(8,10,8,78,'#C98F5B',3)+rr(84,10,8,78,'#C98F5B',3)],
+      ['Theatre masks',ee(36,46,22,28,'#FFC933')+pp('M24 40 Q28 35 32 40 M40 40 Q44 35 48 40','none')+pp('M26 56 Q36 68 46 56','none')+ee(64,60,22,28,'#8FCBFF')+pp('M52 54 Q56 50 60 54 M68 54 Q72 50 76 54','none')+pp('M54 76 Q64 68 74 76','none')+pp('M72 28 L76 18 L66 24Z','#FF78AD')]
+    ],
+    wr:[
+      ['Grandfather clock',rr(24,4,52,92,'#8A4F26',6)+rr(20,86,60,10,'#6B3A1B',2)+cc(50,28,17,'#fff')+pp('M50 28 V16 M50 28 L58 32','none')+rr(34,52,32,32,'#5A3418',3)+line('M50 54 V70','#FFC933',2)+cc(50,74,7,'#FFC933')],
+      ['Calendar',rr(14,14,72,76,'#fff',5)+rr(14,14,72,22,'#FF6B5E',5)+pp('M30 8 V20 M70 8 V20','none',' stroke-width="4"')+cc(30,50,2.4,INK,NS)+cc(50,50,2.4,INK,NS)+cc(70,50,2.4,INK,NS)+cc(30,64,2.4,INK,NS)+cc(50,64,2.4,INK,NS)+cc(70,64,2.4,INK,NS)+cc(30,78,2.4,INK,NS)+pp('M42 72 H58 V86 H42Z','none',' stroke="#FF6B5E" stroke-width="3"')+cc(50,78,2.4,'#FF6B5E',NS)],
+      ['Dart board',cc(50,50,40,'#33334A')+cc(50,50,32,'#FF6B5E')+cc(50,50,24,'#fff')+cc(50,50,16,'#2DBE7B')+cc(50,50,8,'#FF4F4F')+line('M50 50 L80 18','#C9D2E6',3)+pp('M80 18 L90 16 L86 8Z M80 18 L88 26 L92 18Z','#FF4F4F')],
+      ['Bow and arrow',line('M30 6 Q88 50 30 94','#8A4F26',6)+pp('M30 6 V94','none',' stroke-width="1.6"')+pp('M12 50 H92','none',' stroke-width="3"')+pp('M92 50 L80 43 V57Z','#8FA3BF')+pp('M12 50 L6 42 M12 50 L6 58 M18 50 L12 43 M18 50 L12 57','none',' stroke="#FF4F4F" stroke-width="3"')],
+      ['Medal wall',rr(8,6,84,88,'#8A63F2',5)+pp('M18 8 L28 36 L38 8Z','#3FA7F5')+cc(28,48,13,'#FFC933')+star(28,48,8,3.4,'#fff',NS)+pp('M44 8 L54 36 L64 8Z','#FF6B5E')+cc(54,52,12,'#C9D2E6')+star(54,52,7,3,'#fff',NS)+pp('M68 8 L76 32 L84 8Z','#2DBE7B')+cc(76,46,10,'#D9822B')+star(76,46,6,2.6,'#fff',NS)],
+      ['Flower bouquet',pp('M50 60 V84 M36 56 L44 84 M64 56 L56 84','none',' stroke="#3FA85B" stroke-width="3"')+pp('M30 64 L50 98 L70 64Z','#FFD9EA')+cc(34,38,11,'#FF78AD')+cc(34,38,4,'#FFC933',NS)+cc(66,38,11,'#FFC933')+cc(66,38,4,'#FF6B5E',NS)+cc(50,26,12,'#C9AEFF')+cc(50,26,4,'#FFE27A',NS)+pp('M50 66 L38 74 V62Z M50 66 L62 74 V62Z','#FF4F8B')+cc(50,66,4,'#FF4F8B')]
+    ],
+    wc:[
+      ['Sunset window',win(rr(18,18,64,64,'#FF9A6B',0,NS)+cc(50,64,15,'#FFD21F',NS)+rr(18,64,64,18,'#6B5BD8',0,NS)+pp('M26 72 H46 M54 76 H74','none',' stroke="#fff" stroke-width="2"'))],
+      ['Ocean window',win(rr(18,18,64,64,'#BFE6FF',0,NS)+rr(18,50,64,32,'#3FA7F5',0,NS)+pp('M24 60 Q30 54 36 60 T48 60 T60 60 T72 60','none',' stroke="#fff" stroke-width="2.4"')+pp('M30 46 L46 46 L40 24Z','#fff')+pp('M28 48 H48 L44 54 H32Z','#FF6B5E')+cc(70,30,6,'#FFD21F',NS))],
+      ['Mountain window',win(rr(18,18,64,64,'#BFE6FF',0,NS)+pp('M18 82 L38 34 L56 70 L66 54 L82 82Z','#8FA3BF')+pp('M30 52 L38 34 L46 52 L38 48Z','#fff',NS)+rr(18,74,64,8,'#5DCB7A',0,NS)+cc(70,28,6,'#FFD21F',NS))],
+      ['Galaxy window',win(rr(18,18,64,64,'#1B1F4B',0,NS)+cc(60,40,12,'#FF9A3C',NS)+ee(60,40,20,5,'none',' stroke="#FFD21F" stroke-width="2" transform="rotate(-20 60 40)"')+cc(30,66,6,'#8A63F2',NS)+cc(28,30,1.6,'#fff',NS)+cc(44,24,1.6,'#fff',NS)+cc(74,70,1.6,'#fff',NS)+cc(40,52,1.6,'#fff',NS)+cc(68,22,1.6,'#fff',NS))],
+      ['Fireworks window',win(rr(18,18,64,64,'#22274F',0,NS)+pp('M36 36 V24 M36 36 H24 M36 36 L27 27 M36 36 L45 27 M36 36 H48 M36 36 L27 45 M36 36 L45 45','none',' stroke="#FF4F8B" stroke-width="2.4"')+pp('M64 56 V44 M64 56 H52 M64 56 L55 47 M64 56 L73 47 M64 56 H76 M64 56 L55 65 M64 56 L73 65 M64 56 V68','none',' stroke="#FFD21F" stroke-width="2.4"')+cc(30,74,1.8,'#3FA7F5',NS)+cc(72,28,1.8,'#2DBE7B',NS))],
+      ['Castle view',win(rr(18,18,64,64,'#BFE6FF',0,NS)+rr(24,40,18,34,'#C9D2E6',0,NS)+rr(58,40,18,34,'#C9D2E6',0,NS)+rr(38,48,24,26,'#B3BDD3',0,NS)+pp('M24 40 L33 28 L42 40Z M58 40 L67 28 L76 40Z','#FF6B5E',NS)+pp('M46 74 V62 Q50 56 54 62 V74Z','#5A3418',NS)+rr(18,74,64,8,'#5DCB7A',0,NS)+pp('M33 28 V22 L40 25 L33 27','#FFC933',NS))]
+    ],
+    lamp:[
+      ['Bright bulb',line('M50 0 V20','#22304A',3)+rr(42,20,16,14,'#8FA3BF',3)+cc(50,52,20,'#FFE680')+pp('M44 60 Q50 44 56 60','none',' stroke-width="2"')+pp('M24 44 H14 M76 44 H86 M30 28 L22 20 M70 28 L78 20','none',' stroke="#FFD21F" stroke-width="3"')],
+      ['Red lantern',line('M50 0 V16','#22304A',3)+rr(38,14,24,8,'#FFC933',3)+ee(50,50,26,28,'#FF4F4F')+pp('M50 22 Q36 50 50 78 M50 22 Q64 50 50 78','none',' stroke-width="2.4"')+rr(38,76,24,8,'#FFC933',3)+pp('M44 84 V96 M50 84 V98 M56 84 V96','none',' stroke="#FFC933" stroke-width="3"')],
+      ['Wind chime',ee(50,12,24,7,'#B5773E')+pp('M30 14 L38 88 M42 18 L44 72 M58 18 L56 80 M70 14 L62 92','none',' stroke-width="1.4"')+rr(34,56,8,34,'#8FD3FF',3)+rr(40,50,7,28,'#C9AEFF',3)+rr(53,50,7,32,'#FFB6C8',3)+rr(60,56,8,36,'#9DE0B2',3)+cc(50,34,5,'#FFC933')],
+      ['Moon lamp',line('M50 0 V10','#22304A',3)+pp('M64 14 A38 38 0 1 0 64 90 A30 30 0 1 1 64 14Z','#FFF2B8')+cc(46,54,2.2,INK,NS)+pp('M40 62 Q46 68 52 62','none',' stroke-width="2"')+star(76,24,6,2.6,'#FFE27A',NS)],
+      ['Planet lamp',line('M50 0 V20','#22304A',3)+cc(50,58,26,'#FF9A3C')+pp('M30 50 Q50 58 70 48 M26 66 Q50 76 74 64','none',' stroke="#FFD2A0" stroke-width="3"')+ee(50,58,42,9,'none',' stroke-width="4" transform="rotate(-20 50 58)"')],
+      ['Diamond chandelier',line('M50 0 V16','#22304A',3)+pp('M14 30 H86 L72 44 H28Z','#C9D2E6')+pp('M18 44 L24 66 L30 44Z M44 44 L50 78 L56 44Z M70 44 L76 66 L82 44Z','#8FE3FF')+pp('M32 44 L36 58 L40 44Z M60 44 L64 58 L68 44Z','#BFEFFF')+star(50,26,5,2.2,'#FFE27A',NS)]
+    ],
+    fl:[
+      ['Desert cactus',rr(40,16,20,66,'#3FA85B',10)+pp('M40 50 H26 Q20 50 20 42 V34 M60 44 H72 Q80 44 80 36 V28','none',' stroke="#3FA85B" stroke-width="10"')+cc(50,14,5,'#FF78AD')+pp('M45 34 V38 M55 48 V52 M46 60 V64','none',' stroke="#B8E6BC" stroke-width="2"')+pp('M30 76 H70 L64 96 H36Z','#E07A4F')+rr(28,72,44,8,'#C9633A',3)],
+      ['Magic tree',rr(44,56,12,38,'#B5773E',3)+cc(50,34,24,'#5DCB7A')+cc(30,46,16,'#5DCB7A')+cc(70,46,16,'#5DCB7A')+star(40,32,6,2.6,'#FFE27A',NS)+star(62,42,5,2.2,'#FFE27A',NS)+cc(52,22,2.4,'#FF78AD',NS)+cc(30,48,2.4,'#C9AEFF',NS)+cc(72,50,2.4,'#FF78AD',NS)],
+      ['Stone statue',rr(26,78,48,16,'#C9D2E6',2)+pp('M34 78 Q32 46 50 42 Q68 46 66 78Z','#DDE3EE')+cc(50,28,13,'#DDE3EE')+line('M62 52 L78 30','#22304A',13)+line('M62 52 L78 30','#DDE3EE',8)+pp('M50 54 V70','none',' stroke="#C2CAD8" stroke-width="2"')],
+      ['Grand keyboard',rr(30,18,40,26,'#33334A',3)+pp('M38 30 H62 M38 36 H62','none',' stroke="#C9D2E6" stroke-width="1.6"')+rr(10,42,80,34,'#33334A',5)+rr(14,52,72,22,'#fff',2)+rr(22,52,6,13,'#33334A',1)+rr(34,52,6,13,'#33334A',1)+rr(58,52,6,13,'#33334A',1)+rr(70,52,6,13,'#33334A',1)+rr(16,76,8,18,'#33334A',2)+rr(76,76,8,18,'#33334A',2)],
+      ['Little canoe',pp('M4 54 Q50 92 96 54 Q50 66 4 54Z','#E07A4F')+pp('M14 58 Q50 76 86 58','none',' stroke="#FFC933" stroke-width="3"')+rr(36,50,28,6,'#8A4F26',2)+pp('M70 18 L52 56','none',' stroke="#8A4F26" stroke-width="5"')+pp('M72 12 L80 20 L72 26 L64 18Z','#5DCB7A')+pp('M10 80 Q20 76 30 80 M60 84 Q72 80 84 84','none',' stroke="#7FD0FF" stroke-width="3"')],
+      ['Toy rocket',pp('M50 6 Q70 26 66 62 H34 Q30 26 50 6Z','#fff')+pp('M50 6 Q60 14 64 26 H36 Q40 14 50 6Z','#FF4F4F')+cc(50,42,8,'#8FCBFF')+pp('M34 52 L18 72 L34 68Z M66 52 L82 72 L66 68Z','#FF4F4F')+pp('M40 66 H60 L50 94Z','#FFC933')+pp('M45 66 H55 L50 82Z','#FF9A3C',NS)],
+      ['Mini castle',rr(22,44,56,46,'#C9D2E6',2)+rr(12,26,20,64,'#B3BDD3',2)+rr(68,26,20,64,'#B3BDD3',2)+pp('M12 26 V18 H18 V22 H24 V18 H32 V26Z M68 26 V18 H76 V22 H82 V18 H88 V26Z','#B3BDD3')+pp('M42 90 V66 Q50 56 58 66 V90Z','#8A4F26')+pp('M50 44 V30 L66 36 L50 40','#FF4F4F')+rr(18,40,8,10,'#5A3418',2)+rr(74,40,8,10,'#5A3418',2)],
+      ['Indoor fountain',ee(50,84,40,10,'#C9D2E6')+ee(50,82,32,6,'#8FD3FF',NS)+rr(44,44,12,40,'#C9D2E6',2)+ee(50,44,20,6,'#C9D2E6')+ee(50,42,15,3.4,'#8FD3FF',NS)+pp('M50 40 V18 M50 22 Q36 16 32 36 M50 22 Q64 16 68 36','none',' stroke="#7FD0FF" stroke-width="3.4"')+cc(50,14,3.4,'#BFEFFF',NS)]
+    ],
+    fr:[
+      ['Royal bed',rr(10,22,80,42,'#8A4F26',7)+pp('M42 22 L46 12 L50 20 L54 12 L58 22Z','#FFC933')+rr(8,52,84,28,'#fff',5)+rr(8,60,84,22,'#FF78AD',5)+ee(28,52,15,6,'#FFD9EA')+rr(10,80,8,14,'#8A4F26',2)+rr(82,80,8,14,'#8A4F26',2)],
+      ['Bubble bath',pp('M6 50 H94 Q94 82 70 86 H30 Q6 82 6 50Z','#fff')+pp('M20 86 V94 M80 86 V94','none',' stroke-width="5"')+cc(22,44,10,'#E8F6FF')+cc(40,38,12,'#E8F6FF')+cc(60,40,11,'#E8F6FF')+cc(78,44,9,'#E8F6FF')+cc(50,24,4,'#BFE6FF',' stroke-width="1.6"')+cc(30,26,3,'#BFE6FF',' stroke-width="1.4"')+ee(70,52,9,6,'#FFD21F')+cc(78,44,4,'#FFD21F')+pp('M82 44 H88','none',' stroke="#FF9A3C" stroke-width="2.4"')],
+      ['Giant TV',pp('M40 18 L30 6 M60 18 L72 6','none')+rr(10,18,80,56,'#33334A',8)+rr(17,25,66,42,'#6FD3FF',4)+star(50,46,14,6,'#FFE27A',NS)+cc(76,68,2,'#FF6B5E',NS)+rr(34,76,32,6,'#33334A',2)+rr(26,82,48,8,'#33334A',3)],
+      ['Carousel horse',rr(46,4,8,90,'#FFC933',3)+ee(50,48,24,13,'#fff')+pp('M64 40 Q70 20 82 24 Q86 32 76 36 Q74 46 68 52Z','#fff')+pp('M64 40 Q60 24 70 22 Q66 34 70 44Z','#FF78AD',NS)+pp('M30 56 V70 M40 58 V68 M60 58 V68 M70 56 V70','none',' stroke-width="4"')+pp('M26 46 Q16 48 20 62 Q24 54 28 54Z','#FF78AD')+dt(78,28,1.8)+star(46,48,5,2.2,'#FFC933',NS)+ee(50,92,22,4,'#FFC933')],
+      ['Mini ferris wheel',pp('M32 92 L50 46 L68 92','none',' stroke-width="4"')+cc(50,44,34,'none',' stroke-width="3.4"')+pp('M50 10 V78 M16 44 H84 M26 20 L74 68 M74 20 L26 68','none',' stroke-width="1.8"')+cc(50,10,6,'#FF4F4F')+cc(84,44,6,'#FFC933')+cc(50,78,6,'#3FA7F5')+cc(16,44,6,'#2DBE7B')+cc(74,20,6,'#FF78AD')+cc(74,68,6,'#8A63F2')+cc(26,68,6,'#FF9A3C')+cc(26,20,6,'#6FD3FF')+cc(50,44,5,'#FFC933')],
+      ['Steam train',rr(8,42,50,32,'#3FA7F5',5)+rr(54,26,36,48,'#FF6B5E',5)+rr(62,32,20,14,'#BFE6FF',3)+rr(20,22,14,22,'#33334A',3)+rr(16,18,22,6,'#33334A',2)+cc(22,10,6,'#E5EAF2',' stroke-width="2"')+cc(34,5,4,'#E5EAF2',' stroke-width="2"')+pp('M6 74 H92','none',' stroke-width="4"')+cc(24,78,10,'#FFC933')+cc(48,78,10,'#FFC933')+cc(76,78,9,'#FFC933')+cc(24,78,3,INK,NS)+cc(48,78,3,INK,NS)+cc(76,78,3,INK,NS)],
+      ['Race car',pp('M4 70 Q4 56 24 54 L38 40 H64 L78 54 Q96 56 96 70Z','#FF4F4F')+pp('M42 44 H60 L68 54 H34Z','#BFE6FF')+pp('M44 44 V54','none',' stroke-width="1.6"')+rr(8,64,86,4,'#fff',1,NS)+cc(28,72,11,'#33334A')+cc(74,72,11,'#33334A')+cc(28,72,4,'#C9D2E6',NS)+cc(74,72,4,'#C9D2E6',NS)+cc(52,63,5,'#fff',NS)+tx('1',52,67.5,8,'#FF4F4F')],
+      ['Royal throne',rr(24,6,52,66,'#C2456E',9)+rr(30,14,40,50,'#E0709A',6,NS)+pp('M36 6 L40 -2 L46 4 L50 -4 L54 4 L60 -2 L64 6Z','#FFC933')+rr(18,60,64,24,'#C2456E',6)+rr(10,50,14,40,'#FFC933',4)+rr(76,50,14,40,'#FFC933',4)+cc(50,38,6,'#3FA7F5')+rr(22,84,10,10,'#FFC933',2)+rr(68,84,10,10,'#FFC933',2)]
+    ],
+    sky:[
+      ['Wall star',star(50,52,44,19,'#FFC933')+dt(40,50,2.4)+dt(60,50,2.4)+pp('M43 62 Q50 68 57 62','none',' stroke-width="2.4"')],
+      ['Balloon',pp('M50 74 L44 84 H56Z','#FF4F8B')+pp('M50 84 Q40 90 50 96 Q58 100 52 100','none',' stroke-width="2"')+ee(50,40,28,36,'#FF4F8B')+ee(38,28,5,9,'#FFB6D4',NS+' transform="rotate(20 38 28)"')],
+      ['Kite',pp('M50 4 L84 40 L50 78 L16 40Z','#3FA7F5')+pp('M50 4 V78 M16 40 H84','none',' stroke-width="2"')+pp('M50 4 L84 40 L50 40Z','#FFC933')+pp('M50 78 Q40 86 50 92 Q60 96 52 100','none',' stroke-width="2"')+pp('M45 90 L52 86 L52 94Z','#FF4F8B')],
+      ['Flying saucer',pp('M34 32 A16 16 0 0 1 66 32Z','#8FD3FF')+cc(50,26,3,'#fff',NS)+ee(50,44,42,12,'#C9D2E6')+cc(24,46,3.2,'#FFC933',NS)+cc(40,52,3.2,'#FF4F8B',NS)+cc(60,52,3.2,'#2DBE7B',NS)+cc(76,46,3.2,'#FFC933',NS)+pp('M38 56 L26 94 H74 L62 56Z','#FFF5B8',NS+' opacity=".75"')],
+      ['Rainbow sign',pp('M8 78 A42 42 0 0 1 92 78','none',' stroke="#22304A" stroke-width="30"')+pp('M12 78 A38 38 0 0 1 88 78','none',' stroke="#FF6B5E" stroke-width="8"')+pp('M20 78 A30 30 0 0 1 80 78','none',' stroke="#FFC933" stroke-width="8"')+pp('M28 78 A22 22 0 0 1 72 78','none',' stroke="#2DBE7B" stroke-width="8"')+pp('M36 78 A14 14 0 0 1 64 78','none',' stroke="#3FA7F5" stroke-width="8"')+cc(14,80,11,'#fff')+cc(28,84,9,'#fff')+cc(86,80,11,'#fff')+cc(72,84,9,'#fff')],
+      ['Comet',pp('M6 10 L58 38 L40 58Z','#FF9A3C')+pp('M14 20 L50 40 L40 50Z','#FFD21F',NS)+cc(68,58,22,'#FFC933')+cc(62,52,5,'#FFF2B8',NS)+star(86,22,7,3,'#FFE27A',NS)+star(26,70,5,2.2,'#FFE27A',NS)]
+    ],
+    mid:[
+      ['Giant teddy',cc(30,22,9,'#C98F5B')+cc(70,22,9,'#C98F5B')+ee(26,84,12,9,'#C98F5B')+ee(74,84,12,9,'#C98F5B')+ee(50,68,26,26,'#C98F5B')+ee(50,74,14,15,'#F6E2C8',NS)+ee(22,62,8,13,'#C98F5B')+ee(78,62,8,13,'#C98F5B')+cc(50,36,24,'#C98F5B')+ee(50,46,11,8,'#F6E2C8')+ee(50,42,3.6,2.6,INK,NS)+dt(41,32,2.4)+dt(59,32,2.4)+pp('M50 45 V49 M45 51 Q50 54 50 49 Q50 54 55 51','none')+pp('M42 58 L50 62 L42 66Z M58 58 L50 62 L58 66Z','#FF4F4F')],
+      ['Mystery present',rr(16,40,68,50,'#8A63F2',4)+rr(12,30,76,16,'#A98BFF',3)+rr(44,30,12,60,'#FFC933',0)+pp('M50 30 Q34 8 30 22 Q32 30 50 30Z M50 30 Q66 8 70 22 Q68 30 50 30Z','#FFC933')+cc(50,30,5,'#FFC933')+tx('?',30,68,24,'#fff')+tx('?',70,76,18,'#fff')],
+      ['Telescope',pp('M34 96 L50 56 L66 96 M50 56 V96','none',' stroke-width="5"')+`<g transform="rotate(-28 50 50)">${rr(14,36,66,20,'#3FA7F5',4)+rr(14,36,12,20,'#FFC933',3)+rr(44,34,6,24,'#FFC933',2)+rr(76,40,16,12,'#8FA3BF',3)}</g>`+cc(52,56,5,'#FFC933')],
+      ['Champion cup',pp('M28 14 H72 V40 Q72 64 50 66 Q28 64 28 40Z','#FFC933')+pp('M28 20 Q10 20 14 38 Q18 46 28 42 M72 20 Q90 20 86 38 Q82 46 72 42','none',' stroke-width="4"')+rr(44,64,12,14,'#FFC933',2)+rr(30,78,40,14,'#8A4F26',3)+star(50,38,11,4.6,'#fff',NS)+rr(38,82,24,6,'#FFC933',2,NS)],
+      ['Giant cupcake',pp('M24 50 H76 L68 94 H32Z','#FF78AD')+pp('M38 50 L40 94 M50 50 V94 M62 50 L60 94','none',' stroke="#E0527F" stroke-width="2"')+cc(50,46,26,'#FFE9F3')+cc(50,30,18,'#FFE9F3')+cc(50,17,12,'#FFE9F3')+cc(50,6,6,'#FF4F4F')+pp('M38 40 l4 3 M58 44 l4 -3 M46 26 l3 4 M56 30 l4 2','none',' stroke="#3FA7F5" stroke-width="2.4"')],
+      ['Treasure bag',pp('M38 38 Q50 50 62 38 L58 24 H42Z','#B5773E')+ee(50,66,32,28,'#B5773E')+pp('M36 36 Q50 44 64 36','none',' stroke="#FFC933" stroke-width="4"')+pp('M42 24 Q34 12 40 14 Q46 18 50 22 Q54 18 60 14 Q66 12 58 24','#B5773E')+cc(26,92,8,'#FFC933')+cc(40,94,7,'#FFC933')+cc(80,92,8,'#FFC933')+tx('$',50,76,28,'#FFC933')]
+    ],
+    mid2:[
+      ['Helper robot',pp('M50 4 V16','none')+cc(50,5,4,'#FF4F4F')+rr(28,16,44,30,'#C9D2E6',8)+rr(24,52,52,36,'#C9D2E6',6)+rr(12,56,10,26,'#C9D2E6',4)+rr(78,56,10,26,'#C9D2E6',4)+cc(40,30,6,'#fff')+cc(60,30,6,'#fff')+cc(40,30,3,'#3FA7F5',NS)+cc(60,30,3,'#3FA7F5',NS)+pp('M42 40 H58','none',' stroke-width="2.4"')+rr(36,60,28,18,'#8FD3FF',3)+cc(42,70,2.4,'#FF4F4F',NS)+cc(50,70,2.4,'#FFC933',NS)+cc(58,70,2.4,'#2DBE7B',NS)+rr(32,88,12,8,'#8FA3BF',2)+rr(56,88,12,8,'#8FA3BF',2)],
+      ['Game console',rr(8,28,84,46,'#FF4F4F',14)+rr(28,34,44,32,'#33334A',4)+rr(32,38,36,24,'#8FD3FF',2,NS)+star(50,50,8,3.4,'#FFE27A',NS)+rr(16,46,16,5,'#fff',2,NS)+rr(21.5,40.5,5,16,'#fff',2,NS)+cc(80,44,4,'#FFC933')+cc(74,54,4,'#3FA7F5')],
+      ['Drum kit',pp('M14 20 H28 M72 20 H86','none',' stroke-width="2.4"')+ee(18,22,14,3.6,'#FFC933')+ee(82,22,14,3.6,'#FFC933')+pp('M18 24 V70 M82 24 V70','none',' stroke-width="2.4"')+cc(50,68,24,'#FF6B5E')+cc(50,68,12,'#fff',NS)+cc(28,44,12,'#3FA7F5')+cc(72,44,12,'#3FA7F5')+pp('M40 24 L52 38 M62 22 L50 36','none',' stroke="#C9976B" stroke-width="3.4"')],
+      ['Crystal ball',pp('M26 94 Q50 74 74 94Z','#8A63F2')+cc(50,46,32,'#C9AEFF')+ee(40,32,8,5,'#fff',NS+' opacity=".6" transform="rotate(-30 40 32)"')+star(56,50,8,3.4,'#FFE27A',NS)+star(40,58,5,2.2,'#fff',NS)+pp('M32 44 Q46 36 62 40','none',' stroke="#fff" stroke-width="2" opacity=".6"')],
+      ['Tower cake',rr(10,68,80,24,'#FFD9EA',5)+rr(22,44,56,26,'#fff',5)+rr(34,24,32,22,'#FFC1DA',5)+pp('M10 74 Q20 82 30 74 Q40 82 50 74 Q60 82 70 74 Q80 82 90 74','none',' stroke="#FF78AD" stroke-width="3"')+cc(34,58,2.6,'#FF78AD',NS)+cc(50,58,2.6,'#3FA7F5',NS)+cc(66,58,2.6,'#FFC933',NS)+rr(48,8,4,18,'#3FA7F5',1)+pp('M50 0 Q55 6 50 8 Q45 6 50 0Z','#FFC933')],
+      ['Little statue',rr(28,82,44,12,'#C9D2E6',2)+ee(50,66,17,17,'#FFC933')+cc(50,40,14,'#FFC933')+ee(42,16,4.4,13,'#FFC933')+ee(58,16,4.4,13,'#FFC933')+dt(45,38,1.8)+dt(55,38,1.8)+ee(50,44,2.4,1.8,'#FF9A3C',NS)+pp('M44 49 Q50 53 56 49','none',' stroke-width="1.8"')+star(50,68,7,3,'#FFF2B8',NS)]
+    ]
+  };
+  const pos={wl:[88,100,52],wr:[318,100,52],wc:[200,108,60],lamp:[200,46,32],fl:[72,226,62],fr:[322,226,68],sky:[132,66,34],mid:[124,152,40],mid2:[276,152,40]};
+  Object.keys(FURN).forEach(slot=>{const [x,y,z]=pos[slot],sc=1.3*z/100;FURN[slot].forEach(([n,art],i,a)=>
+    ITEMS.push({id:id(n),name:n,slot,cost:price(i,a.length,200,4000),vb:`${x-z*.7} ${y-z} ${z*1.4} ${z*1.3}`,svg:`<g transform="translate(${(x-.65*z).toFixed(1)} ${y-z}) scale(${sc.toFixed(3)})"><g stroke-width="${(3/sc).toFixed(1)}">${art}</g></g>`}));});
   SLOT_ORDER.push('sky','mid','mid2');
 
-  list('🌼 Daisy clip,🍓 Berry cap,🍄 Toadstool hat,🐝 Bee buddy,🦋 Butterfly clip,🎀 Giant bow,🍩 Donut hat,🍉 Melon hat,🎧 Pro headset,🧢 Sporty cap,👒 Garden bonnet,🎩 Magician hat,⛑️ Rescue helmet,🎓 Professor cap,🌟 Star crown,❄️ Snow crown,🔥 Flame crown,🌈 Rainbow crown,💎 Diamond crown,👑 Empress crown').forEach(([e,n],i,a)=>
-    HATS.push({id:id(n),name:n,cost:price(i,a.length,120,3500),svg:em(e,60,48,40)}));
+  /* ---------- hats (drawn around the top of Cookie's head) ---------- */
+  const crown=(f,tips)=>pp('M28 52 L32 26 L46 38 L60 18 L74 38 L88 26 L92 52Z',f)+tips.map((c,i)=>cc([32,60,88,46,74][i],[26,18,26,38,38][i],4.4,c)).join('');
+  const petals=(x,y,n,r,pr,col,mid)=>{let s='';for(let i=0;i<n;i++){const a=i*2*Math.PI/n,px=(x+Math.cos(a)*r).toFixed(1),py=(y+Math.sin(a)*r).toFixed(1);s+=ee(px,py,pr,pr*.7,col,` transform="rotate(${(a*180/Math.PI).toFixed(0)} ${px} ${py})"`)}return s+cc(x,y,r*.6,mid)};
+  const HAT_ART={
+    'Daisy clip':petals(84,40,8,10,6,'#fff','#FFC933'),
+    'Berry cap':pp('M30 50 Q26 20 60 20 Q94 20 90 50 Q60 58 30 50Z','#FF4F6B')+cc(46,34,1.6,'#FFE27A',NS)+cc(62,30,1.6,'#FFE27A',NS)+cc(76,38,1.6,'#FFE27A',NS)+cc(54,44,1.6,'#FFE27A',NS)+pp('M60 20 L46 14 L54 22 L50 28 L60 24 L70 28 L66 22 L74 14Z','#3FA85B'),
+    'Toadstool hat':pp('M22 52 Q24 10 60 10 Q96 10 98 52Q60 44 22 52Z','#FF4F4F')+cc(42,28,5,'#fff',NS)+cc(66,22,6,'#fff',NS)+cc(82,38,4.4,'#fff',NS)+cc(54,40,3.6,'#fff',NS),
+    'Bee buddy':ee(48,30,12,7,'#BFE6FF',NS+' opacity=".9" transform="rotate(-25 48 30)"')+ee(72,30,12,7,'#BFE6FF',NS+' opacity=".9" transform="rotate(25 72 30)"')+ee(60,42,18,13,'#FFD21F')+pp('M54 30 V54 M62 30 V54 M70 32 V52','none',' stroke-width="4"')+cc(46,38,3.6,'#FFD21F')+dt(43,36,1.4)+pp('M44 30 Q40 22 36 24 M48 30 Q48 22 52 20','none',' stroke-width="2"')+pp('M78 42 L86 44 L78 47Z','#33334A'),
+    'Butterfly clip':ee(70,38,12,9,'#FF78AD',' transform="rotate(-25 70 38)"')+ee(70,50,10,7,'#C9AEFF',' transform="rotate(25 70 50)"')+ee(96,38,12,9,'#FF78AD',' transform="rotate(25 96 38)"')+ee(96,50,10,7,'#C9AEFF',' transform="rotate(-25 96 50)"')+ee(83,44,3,10,'#33334A')+pp('M82 34 Q78 26 74 28 M84 34 Q88 26 92 28','none',' stroke-width="1.8"'),
+    'Giant bow':pp('M60 34 L22 12 Q14 34 22 56Z','#A98BFF')+pp('M60 34 L98 12 Q106 34 98 56Z','#A98BFF')+cc(34,32,3,'#fff',NS)+cc(30,44,3,'#fff',NS)+cc(86,32,3,'#fff',NS)+cc(90,44,3,'#fff',NS)+rr(50,24,20,20,'#8A63F2',6),
+    'Donut hat':ee(60,38,38,18,'#E8B07A')+ee(60,34,36,14,'#FF8FC0')+ee(60,36,13,5,'#FFE5C8')+pp('M36 28 l5 3 M50 22 l3 5 M72 24 l-3 5 M84 32 l-5 3 M42 40 l4 -2 M76 42 l-4 -2','none',' stroke="#fff" stroke-width="2.4"')+pp('M48 30 l4 1 M68 30 l3 2','none',' stroke="#3FA7F5" stroke-width="2.4"'),
+    'Melon hat':pp('M20 52 Q24 2 60 2 Q96 2 100 52Z','#FF6B8A')+pp('M20 52 Q60 62 100 52 Q60 48 20 52Z','#3FA85B')+pp('M26 50 Q60 56 94 50','none',' stroke="#B8F0C0" stroke-width="2"')+ee(44,30,2,3.4,INK,NS+' transform="rotate(20 44 30)"')+ee(60,22,2,3.4,INK,NS)+ee(76,30,2,3.4,INK,NS+' transform="rotate(-20 76 30)"')+ee(54,40,2,3.4,INK,NS)+ee(68,40,2,3.4,INK,NS),
+    'Pro headset':pp('M26 70 Q22 14 60 14 Q98 14 94 70','none',' stroke="#22304A" stroke-width="9"')+pp('M26 70 Q22 14 60 14 Q98 14 94 70','none',' stroke="#3FA7F5" stroke-width="5"')+rr(14,56,18,28,'#3FA7F5',7)+rr(88,56,18,28,'#3FA7F5',7)+rr(18,62,10,16,'#8FD3FF',4,NS)+pp('M20 84 Q22 96 40 94','none',' stroke-width="3"')+cc(42,94,4,'#FF4F4F'),
+    'Sporty cap':pp('M26 52 Q26 14 62 14 Q96 16 96 52Z','#3FA7F5')+pp('M84 48 Q116 46 112 58 H80Z','#FF6B5E')+cc(62,13,4,'#FFC933')+pp('M62 14 Q58 34 60 52','none',' stroke-width="2"')+cc(46,34,6,'#fff')+tx('S',46,38.5,10,'#3FA7F5'),
+    'Garden bonnet':ee(60,50,50,12,'#F6E2C8')+pp('M32 48 Q32 14 60 14 Q88 14 88 48Z','#F6E2C8')+pp('M32 44 Q60 52 88 44 V36 Q60 44 32 36Z','#FF78AD')+petals(80,36,5,5,3.6,'#fff','#FFC933'),
+    'Magician hat':rr(36,2,48,46,'#33334A',4)+ee(60,50,40,8,'#33334A')+rr(36,34,48,9,'#FF4F4F',0)+star(60,20,7,3,'#FFC933',NS)+cc(48,12,1.6,'#fff',NS)+cc(72,26,1.6,'#fff',NS),
+    'Rescue helmet':pp('M26 52 Q26 14 60 14 Q94 14 94 52Z','#FF9A3C')+rr(18,48,84,9,'#FFC933',4)+rr(52,6,16,12,'#FF9A3C',3)+pp('M60 14 V48','none',' stroke-width="2"')+pp('M48 28 L60 22 L72 28 V40 Q60 48 48 40Z','#fff')+rr(57,28,6,14,'#FF4F4F',1,NS)+rr(53,32,14,6,'#FF4F4F',1,NS),
+    'Professor cap':pp('M36 36 V52 Q60 64 84 52 V36Z','#33334A')+pp('M60 8 L108 26 L60 44 L12 26Z','#33334A')+pp('M60 26 L92 28 V46','none',' stroke="#FFC933" stroke-width="2.6"')+cc(92,48,4.6,'#FFC933')+cc(60,26,3,'#FFC933'),
+    'Star crown':crown('#FFC933',['#fff','#fff','#fff','#FF78AD','#FF78AD'])+star(60,6,10,4.4,'#FFF2B8'),
+    'Snow crown':crown('#BFE6FF',['#fff','#fff','#fff','#fff','#fff'])+pp('M38 50 L44 40 M60 50 V38 M82 50 L76 40','none',' stroke="#fff" stroke-width="2.6"')+cc(60,18,6,'#fff'),
+    'Flame crown':pp('M28 52 L32 22 Q38 34 46 30 Q50 14 60 4 Q70 14 74 30 Q82 34 88 22 L92 52Z','#FF6B5E')+pp('M40 52 Q44 34 54 38 Q56 24 60 18 Q64 24 66 38 Q76 34 80 52Z','#FFC933',NS),
+    'Rainbow crown':pp('M28 52 L32 26 L46 38 L60 18 L74 38 L88 26 L92 52Z','#FFB6E0')+pp('M28 52 L30 42 H90 L92 52Z','#FF6B5E',NS)+pp('M29 42 L31 34 H89 L91 42Z','#FFC933',NS)+cc(32,26,4.4,'#2DBE7B')+cc(60,18,4.4,'#3FA7F5')+cc(88,26,4.4,'#8A63F2'),
+    'Diamond crown':crown('#C9D2E6',['#8FE3FF','#8FE3FF','#8FE3FF','#fff','#fff'])+pp('M52 46 L60 34 L68 46 L60 54Z','#8FE3FF')+pp('M60 34 V54 M52 46 H68','none',' stroke-width="1.2"')+pp('M30 6 L33 12 L30 18 L27 12Z M92 4 L95 10 L92 16 L89 10Z','#BFEFFF'),
+    'Empress crown':pp('M26 54 L30 24 L44 36 L60 12 L76 36 L90 24 L94 54Z','#FFC933')+rr(26,46,68,10,'#E8A91E',2)+cc(60,40,5,'#FF4F4F')+cc(40,46,3.4,'#3FA7F5')+cc(80,46,3.4,'#3FA7F5')+cc(30,22,3.6,'#fff')+cc(90,22,3.6,'#fff')+cc(60,10,3.6,'#fff')+rr(58,-2,4,10,'#FFC933',1)+rr(55,1,10,4,'#FFC933',1)
+  };
+  Object.keys(HAT_ART).forEach((n,i,a)=>HATS.push({id:id(n),name:n,cost:price(i,a.length,120,3500),svg:HAT_ART[n]}));
 
-  const fits='#FFB08A 🍑 Peach tee,#7FE0B2 🍀 Lucky jumper,#FFD36B 🐝 Bee suit,#FF8FAB 🍓 Berry dress,#8FCBFF 🌊 Surfer suit,#C9AEFF 🦄 Unicorn onesie,#5DCB7A 🦖 Dino onesie,#FF6B5E 🚒 Firefighter coat,#F0F2F8 🩺 Doctor coat,#33334A 🎩 Magician suit,#3FA7F5 ⚽ Soccer star kit,#FF78AD 🩰 Prima ballerina,#B5773E 🤠 Cowgirl vest,#2B3A67 🌙 Night sky cloak,#F6E2C8 🍪 Cookie costume,#8A63F2 🔮 Sorcerer robe,#E8F4FF ❄️ Ice princess gown,#FF9A3C 🥕 Carrot queen suit,#C9D2E6 🚀 Galaxy suit,#FFD21F 👑 Golden royal robe';
-  list(fits).forEach(([col,rest],i,a)=>{const [e,n]=list(rest)[0];
-    OUTFITS.push({id:id(n),name:n,cost:price(i,a.length,150,4000),back:'',front:`${BODY} fill="${col}"/>`+em(e,60,130,16)});});
+  /* ---------- outfits (drawn on the front of the body ellipse) ---------- */
+  const W2=' stroke-width="1.8"';
+  const FIT=[
+    ['Peach tee','#FFB08A',cc(60,118,9,'#FF9A7B',W2)+pp('M60 109 Q66 103 70 107 Q64 111 60 109Z','#5DCB7A',W2)],
+    ['Lucky jumper','#7FE0B2',cc(56,114,4.4,'#2DA866',W2)+cc(64,114,4.4,'#2DA866',W2)+cc(56,121,4.4,'#2DA866',W2)+cc(64,121,4.4,'#2DA866',W2)+pp('M60 118 Q60 128 56 130','none',' stroke="#1B7A4B" stroke-width="2"')],
+    ['Bee suit','#FFD36B',pp('M33 113 Q60 124 87 113 V118 Q60 129 33 118Z','#33334A',NS)+pp('M36 123 Q60 133 84 123 V127 Q60 137 36 127Z','#33334A',NS)],
+    ['Berry dress','#FF8FAB',cc(48,118,4.6,'#C2456E',W2)+cc(62,123,4.6,'#C2456E',W2)+cc(74,115,4.6,'#C2456E',W2)+cc(48,118,1,'#fff',NS)+cc(62,123,1,'#fff',NS)+cc(74,115,1,'#fff',NS)+pp('M44 112 H88','none',' stroke="#fff" stroke-width="2"')],
+    ['Surfer suit','#8FCBFF',pp('M36 121 Q42 113 48 121 T60 121 T72 121 T84 121','none',' stroke="#fff" stroke-width="3"')+pp('M38 128 Q44 121 50 128 T62 128 T74 128','none',' stroke="#fff" stroke-width="2.4"')],
+    ['Unicorn onesie','#C9AEFF',pp('M40 124 A20 20 0 0 1 80 124','none',' stroke="#FF78AD" stroke-width="3"')+pp('M45 124 A15 15 0 0 1 75 124','none',' stroke="#FFC933" stroke-width="3"')+star(60,114,5,2.2,'#fff',W2)],
+    ['Dino onesie','#5DCB7A',pp('M42 110 L46 102 L50 110 M54 111 L60 100 L66 111 M70 110 L74 102 L78 110','#FFC933',W2)+ee(60,123,13,6,'#C9F2D3',NS)],
+    ['Firefighter coat','#FF6B5E',rr(34,119,52,5,'#FFD21F',1,NS)+rr(34,127,52,4,'#FFD21F',1,NS)+pp('M60 106 V132','none',' stroke-width="2.4"')+cc(54,114,1.6,'#FFD21F',NS)+cc(66,114,1.6,'#FFD21F',NS)],
+    ['Doctor coat','#F0F2F8',pp('M52 107 L60 124 L68 107','none',W2)+pp('M48 108 Q48 124 60 124 Q72 124 72 108','none',' stroke="#33334A" stroke-width="2"')+cc(60,125,2.6,'#8FA3BF',W2)+rr(73,116,8,5,'#FF4F4F',1,NS)+rr(75,114,4,9,'#FF4F4F',1,NS)],
+    ['Magician suit','#33334A',pp('M60 112 L50 106 V118Z M60 112 L70 106 V118Z','#FF4F4F',W2)+cc(60,112,2.6,'#FFC933',NS)+star(46,126,3.4,1.5,'#FFE27A',NS)+star(74,124,3.4,1.5,'#FFE27A',NS)+cc(60,124,1.6,'#fff',NS)],
+    ['Soccer star kit','#3FA7F5',pp('M34 112 L40 104 M86 112 L80 104','none',' stroke="#fff" stroke-width="3"')+cc(60,119,8,'#fff',W2)+pp('M60 114 L64 117 L62 122 H58 L56 117Z','#33334A',NS)],
+    ['Prima ballerina','#FF78AD',pp('M31 126 Q37 138 45 128 Q52 140 60 128 Q68 140 75 128 Q83 138 89 126 Q60 134 31 126Z','#FFC1DA',W2)+pp('M52 108 L60 116 L68 108','none',' stroke="#fff" stroke-width="2"')+cc(60,118,2.4,'#fff',NS)],
+    ['Cowgirl vest','#B5773E',pp('M36 128 v6 M42 130 v7 M48 131 v7 M54 132 v6 M66 132 v6 M72 131 v7 M78 130 v7 M84 128 v6','none',' stroke="#8A4F26" stroke-width="2.2"')+star(60,117,7,3,'#FFD21F',W2)],
+    ['Night sky cloak','#2B3A67',pp('M52 120 A8 8 0 1 0 60 112 A6 6 0 1 1 52 120Z','#FFF2B8',W2)+cc(72,118,1.6,'#fff',NS)+cc(76,126,1.6,'#fff',NS)+cc(44,110,1.4,'#fff',NS)+cc(68,110,1.4,'#fff',NS)],
+    ['Cookie costume','#F6E2C8',ee(48,116,3,2,'#5A3418',NS)+ee(62,122,3.2,2.2,'#5A3418',NS)+ee(74,114,3,2,'#5A3418',NS)+ee(52,128,3,2,'#5A3418',NS)+ee(70,128,2.8,2,'#5A3418',NS)],
+    ['Sorcerer robe','#8A63F2',rr(34,127,52,5,'#FFC933',2,NS)+star(60,117,6,2.6,'#FFE27A',W2)+cc(46,114,1.6,'#FFE27A',NS)+cc(74,112,1.6,'#FFE27A',NS)+cc(48,123,1.4,'#FFE27A',NS)+cc(72,122,1.4,'#FFE27A',NS)],
+    ['Ice princess gown','#E8F4FF',pp('M60 108 V128 M51 113 L69 123 M69 113 L51 123','none',' stroke="#8FD3FF" stroke-width="2.4"')+cc(60,118,2.4,'#fff',NS)+pp('M34 128 Q60 138 86 128','none',' stroke="#BFE6FF" stroke-width="3"')],
+    ['Carrot queen suit','#FF9A3C',pp('M60 131 L52 112 Q60 108 68 112Z','#FFC27A',W2)+pp('M60 110 Q54 102 56 100 M60 110 Q60 100 61 98 M60 110 Q66 102 64 100','none',' stroke="#3FA85B" stroke-width="2.4"')],
+    ['Galaxy suit','#C9D2E6',cc(50,119,6.5,'#FFB02E',W2)+ee(50,119,10.5,2.6,'none',' stroke="#33334A" stroke-width="1.6" transform="rotate(-20 50 119)"')+star(72,114,4,1.8,'#FFE27A',NS)+cc(70,125,1.5,'#33334A',NS)+cc(76,121,1.3,'#33334A',NS)],
+    ['Golden royal robe','#FFD21F',pp('M32 110 Q60 126 88 110 L88 118 Q60 134 32 118Z','#fff',W2)+cc(42,116,1.5,INK,NS)+cc(54,121,1.5,INK,NS)+cc(66,121,1.5,INK,NS)+cc(78,116,1.5,INK,NS)+cc(60,126,3.6,'#FF4F4F',W2)]
+  ];
+  FIT.forEach(([n,col,art],i,a)=>OUTFITS.push({id:id(n),name:n,cost:price(i,a.length,150,4000),back:'',front:`${BODY} fill="${col}"/>`+art}));
 
-  const pat=(e,y0,rows,step)=>{let o='';for(let r=0;r<rows;r++)for(let c=0;c<8;c++)o+=em(e,36+c*46+(r%2?22:0),y0+r*step,20);return o};
-  const walls='#FFD3E6 🌸 Blossom,#CFF3DC 🍀 Clover,#FFF0A8 🍋 Lemon,#BFE6FF ☁️ Cloud,#FFE9F3 🍬 Candy,#CFEFFF 🐠 Underwater,#D9EFD2 🌴 Jungle,#E3D6FF 🦋 Butterfly,#FFF8E6 🥕 Carrot,#2B3A67 🪐 Space,#33334A ✨ Sparkle,#FFE08A 👑 Royal gold';
-  list(walls).forEach(([col,rest],i,a)=>{const [e,n]=list(rest)[0];WALLS.push({id:id(n+'wall'),name:n+' wall',cost:price(i,a.length,200,3000),col,pat:pat(e,44,4,44)});});
-  const floors='#8FD694 🌼 Flower meadow,#F6E2C8 🐚 Beach sand,#FFB6C8 💗 Heart carpet,#BFE6FF ❄️ Ice rink,#FF9A3C 🍂 Autumn leaves,#33334A ⭐ Star stage,#8A63F2 🎵 Dance,#FFD21F 💰 Treasure';
-  list(floors).forEach(([col,rest],i,a)=>{const [e,n]=list(rest)[0];FLOORS.push({id:id(n+'floor'),name:n+' floor',cost:price(i,a.length,250,3000),col,pat:pat(e,222,2,24)});});
+  /* ---------- wall and floor patterns (small flat motifs, no outlines) ---------- */
+  const MOTIF={
+    Blossom:()=>petals(0,0,5,5,4.2,'#FF9EC4','#FFD21F'),
+    Clover:()=>cc(-3.4,-3,3.8,'#5DCB7A')+cc(3.4,-3,3.8,'#5DCB7A')+cc(-3.4,3.6,3.8,'#5DCB7A')+cc(3.4,3.6,3.8,'#5DCB7A')+line('M0 0 Q2 7 6 9','#3FA85B',1.6),
+    Lemon:()=>ee(0,0,9,6,'#FFD21F',' transform="rotate(-20)"')+ee(0,0,5.4,3.2,'#FFF2A8',' transform="rotate(-20)"')+pp('M5 -6 Q9 -9 11 -5 Q8 -4 5 -6Z','#5DCB7A'),
+    Cloud:()=>cc(-5,2,4.4,'#fff')+cc(0,-1,5.6,'#fff')+cc(5.4,2,4.2,'#fff')+rr(-8,2,17,4,'#fff',2),
+    Candy:()=>pp('M-9 -4 L-5 0 L-9 4Z M9 -4 L5 0 L9 4Z','#FF4F8B')+cc(0,0,5.6,'#fff')+pp('M-3 -4 L3 4 M-4 0 L1 5 M-1 -5 L4 0','none',' stroke="#FF4F8B" stroke-width="1.8"'),
+    Underwater:()=>pp('M9 0 L12 -5 V5Z','#FF9A3C')+ee(0,0,9,5.6,'#FF9A3C')+cc(-4,-1,1.6,'#fff')+dt(-4,-1,.8),
+    Jungle:()=>pp('M0 9 Q-12 0 -9 -9 Q0 -4 0 9Z M0 9 Q12 0 9 -9 Q0 -4 0 9Z','#5DCB7A')+line('M0 9 V-8','#2F8F55',1.2),
+    Butterfly:()=>ee(-5,-3,5,4,'#C9AEFF')+ee(5,-3,5,4,'#C9AEFF')+ee(-4,4,3.6,3,'#FF9EC4')+ee(4,4,3.6,3,'#FF9EC4')+ee(0,0,1.2,6,'#33334A'),
+    Carrot:()=>pp('M0 10 L-4 -3 Q0 -6 4 -3Z','#FF9A3C')+pp('M0 -4 Q-4 -9 -2 -11 M0 -4 Q0 -10 1 -12 M0 -4 Q4 -9 3 -11','none',' stroke="#3FA85B" stroke-width="2"'),
+    Space:()=>cc(0,0,5.6,'#FF9A3C')+ee(0,0,10,2.6,'none',' stroke="#FFD21F" stroke-width="1.6" transform="rotate(-20)"'),
+    Sparkle:()=>pp('M0 -9 Q1.6 -1.6 9 0 Q1.6 1.6 0 9 Q-1.6 1.6 -9 0 Q-1.6 -1.6 0 -9Z','#FFE27A'),
+    'Royal gold':()=>pp('M-8 6 L-9 -5 L-4 0 L0 -7 L4 0 L9 -5 L8 6Z','#FF9A3C')+cc(0,2,1.8,'#FF4F4F'),
+    'Flower meadow':()=>petals(0,0,6,5,3.6,'#fff','#FFD21F'),
+    'Beach sand':()=>pp('M-8 4 Q-9 -8 0 -8 Q9 -8 8 4 Q0 9 -8 4Z','#FFB6C8')+pp('M0 -8 V6 M-4 -6 L-3 6 M4 -6 L3 6','none',' stroke="#fff" stroke-width="1.2"'),
+    Heart:()=>pp('M0 8 Q-10 0 -6 -5 Q-2 -8 0 -3 Q2 -8 6 -5 Q10 0 0 8Z','#FF6B8A'),
+    Ice:()=>pp('M0 -9 V9 M-8 -4.5 L8 4.5 M8 -4.5 L-8 4.5','none',' stroke="#fff" stroke-width="2"')+cc(0,0,2,'#fff'),
+    Autumn:()=>pp('M0 9 Q-10 2 -6 -6 Q0 -2 0 -9 Q0 -2 6 -6 Q10 2 0 9Z','#C9531F'),
+    Star:()=>star(0,0,8,3.4,'#FFE27A'),
+    Dance:()=>cc(-4,4,3,'#E3D6FF')+cc(4,2,3,'#E3D6FF')+pp('M-1 4 V-7 L7 -9 V2','none',' stroke="#E3D6FF" stroke-width="2"'),
+    Treasure:()=>cc(0,0,7,'#FFC933')+cc(0,0,4.4,'none',' stroke="#E8A91E" stroke-width="1.4"')
+  };
+  const pat=(k,y0,rows,step)=>{let o='<g stroke="none">';for(let r=0;r<rows;r++)for(let c=0;c<8;c++)o+=`<g transform="translate(${36+c*46+(r%2?22:0)} ${y0+r*step}) scale(1.15)">${MOTIF[k]()}</g>`;return o+'</g>'};
+  const WL=[['#FFD3E6','Blossom'],['#CFF3DC','Clover'],['#FFF0A8','Lemon'],['#BFE6FF','Cloud'],['#FFE9F3','Candy'],['#CFEFFF','Underwater'],['#D9EFD2','Jungle'],['#E3D6FF','Butterfly'],['#FFF8E6','Carrot'],['#2B3A67','Space'],['#33334A','Sparkle'],['#FFE08A','Royal gold']];
+  WL.forEach(([col,n],i,a)=>WALLS.push({id:id(n+'wall'),name:n+' wall',cost:price(i,a.length,200,3000),col,pat:pat(n,44,4,44)}));
+  const FL=[['#8FD694','Flower meadow','Flower meadow'],['#F6E2C8','Beach sand','Beach sand'],['#FFB6C8','Heart','Heart carpet'],['#BFE6FF','Ice','Ice rink'],['#FF9A3C','Autumn','Autumn leaves'],['#33334A','Star','Star stage'],['#8A63F2','Dance','Dance'],['#FFD21F','Treasure','Treasure']];
+  FL.forEach(([col,k,n],i,a)=>FLOORS.push({id:id(n+'floor'),name:n+' floor',cost:price(i,a.length,250,3000),col,pat:pat(k,222,2,24)}));
 })();
+;
 const PET_X=[[16,178,1.15],[72,178,1.15],[262,178,1.15],[322,176,1.1],[190,204,.95]];
 function petSvgIn(p){return `<g stroke="#22304A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p.svg}</g>`}
 function petsSvg(live){
