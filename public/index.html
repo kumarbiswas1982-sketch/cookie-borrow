@@ -2109,6 +2109,267 @@ function gEarthFact(){
   mk('living',gAnimalFact);mk('forces',gForceFact);mk('materials',gMatFact);mk('change',gHeatFact);mk('earth',gEarthFact);
 }
 
+/* ---------- more science: six new topics for Year 2 and 3 ---------- */
+const sciBank=t=>t.trim().split('\n').map(l=>l.split('|'));
+const sciP=s=>s.split(',').map(x=>{x=x.trim();const i=x.indexOf(' ');return [x.slice(0,i),x.slice(i+1)]});
+const sciS=(q,a,b,pa,pb,h,w)=>({q,b:[{id:'a',label:a[0],em:a[1]},{id:'b',label:b[0],em:b[1]}],p:{a:sciP(pa),b:sciP(pb)},h,w});
+const sciO=(q,s,h,w)=>({q,s:sciP(s),h,w});
+const sciGen=(bank,hint,sorts,orders)=>()=>{
+  const r=R(0,9);
+  if(r<2){const s=pick(sorts);return sortQ(s.q,s.b,s.p,3,s.h,s.w)}
+  if(r===2){const o=pick(orders);return orderQ(o.q,o.s,o.h,o.w)}
+  const [q,c,...w]=pick(bank);return choice(q,sOpts(c,w),c,hint,`The answer is "${c}".`);
+};
+const BODY_BANK=sciBank(`
+How many senses do we usually talk about?|Five|Two|Ten|Three
+Which body part do we use to see?|Eyes|Ears|Nose|Tongue
+Which body part do we use to hear?|Ears|Eyes|Hands|Knees
+Which body part do we use to smell?|Nose|Elbow|Ears|Toes
+Which body part helps us taste?|Tongue|Nose|Eyes|Fingers
+Which sense do we use our skin for?|Touch|Taste|Smell|Sight
+What does your heart do?|Pumps blood around your body|Helps you chew|Lets you see|Makes you hear
+What do your lungs help you do?|Breathe|Chew|Think|Hear
+What does your brain do?|Controls your body and helps you think|Pumps blood|Digests food|Makes bones
+What do bones do for your body?|Hold it up and give it shape|Help you taste|Pump blood|Help you smell
+What do muscles help us do?|Move|Smell|See|Taste
+Why do we brush our teeth?|To keep them clean and healthy|To make them fall out|To make them bigger|To change their colour
+Which is the healthiest drink?|Water|Fizzy drink|Lemonade|Cordial
+Why should we wash our hands?|To get rid of germs|To make them bigger|To make them cold|To make them heavy
+What do we need every night to keep our bodies healthy?|Sleep|Sweets|A race|Loud music
+Which food group do carrots belong to?|Vegetables|Dairy|Meat|Grains
+Which food gives us calcium for strong bones?|Milk|Lollies|Chips|Soft drink
+Which part of your body do you use to chew food?|Teeth|Toes|Ears|Eyelids
+What carries blood around your body?|Tiny tubes called blood vessels|Hair|Nails|Teeth
+What protects your eyes from dust?|Eyelids and eyelashes|Elbows|Knees|Toenails
+Which sense tells you a cake smells yummy?|Smell|Hearing|Touch|Sight
+Which sense tells you a blanket is soft?|Touch|Taste|Hearing|Smell
+What do we call the hard parts inside you that hold you up?|Bones|Muscles|Skin|Hair
+Which part covers and protects your whole body?|Skin|Hair|Nails|Teeth
+What happens to your heartbeat when you run?|It beats faster|It stops|It beats slower|It disappears
+What should we always do before eating?|Wash our hands|Jump on the bed|Run around|Pull faces
+Which food is a sometimes food?|Lollies|Apple|Carrot|Milk
+About how much sleep do primary school children need each night?|9 to 11 hours|2 hours|3 hours|20 hours
+What helps keep our bodies strong?|Exercise|Staying up late|Skipping meals|Only sitting still
+Which part of your body helps you hear a bird sing?|Ears|Eyes|Nose|Tongue
+`);
+const BODY_SORTS=[
+ sciS('Sort these into everyday foods and sometimes foods.',['Everyday foods','🥦'],['Sometimes foods','🍰'],'🍎 apple,🥕 carrot,🥛 milk,🍞 bread,🥦 broccoli,🐟 fish,🥚 egg,🍌 banana','🍭 lolly,🍟 hot chips,🍰 cake,🍩 doughnut,🥤 fizzy drink,🍪 biscuit,🍦 ice cream','Everyday foods help us grow. Sometimes foods are treats.','Fruit, vegetables, milk and bread are everyday foods. Treats are sometimes foods.'),
+ sciS('Which sense do you use? Sort them.',['See with eyes','👀'],['Hear with ears','👂'],'🌈 a rainbow,🌻 a flower,🦋 a butterfly,🎨 a painting,🌅 a sunset,📖 a picture book','🔔 a bell,🎵 music,⛈️ thunder,🐦 birdsong,👏 clapping,🚒 a siren','Do you look at it or listen to it?','We see with our eyes and hear with our ears.')
+];
+const BODY_ORDERS=[
+ sciO('Put these in order: how to brush your teeth.','🪥 Put toothpaste on the brush,🦷 Brush all your teeth,💧 Spit and rinse your mouth','Start with the toothpaste.','First toothpaste, then brush, then rinse.'),
+ sciO('Put these in order: a school morning.','⏰ Wake up,🍳 Eat breakfast,🪥 Brush your teeth,🎒 Walk to school','Think about what you do first.','You wake up, eat, brush your teeth and then go to school.')
+];
+const WEATHER_BANK=sciBank(`
+What do we call water falling from clouds?|Rain|Wind|Frost|Sunshine
+What do we use to measure how hot or cold it is?|A thermometer|A ruler|A clock|A scale
+What do we call moving air?|Wind|Rain|Fog|Snow
+What do we call a big storm with thunder and lightning?|A thunderstorm|A rainbow|A breeze|A frost
+What can we see in the sky when the sun comes out after rain?|A rainbow|A volcano|A snowman|A comet
+What are clouds made of?|Tiny drops of water|Cotton wool|Smoke|Dust
+What do we call water that has turned into an invisible gas in the air?|Water vapour|Ice|Snow|Mud
+What makes a puddle disappear on a sunny day?|The Sun heats the water and it evaporates|The ground eats it|It turns into rock|It runs away
+What do we call it when water vapour cools and turns into drops?|Condensation|Evaporation|Melting|Burning
+What do we call it when liquid water heats up and becomes a gas?|Evaporation|Condensation|Freezing|Crashing
+Which weather would you wear a raincoat for?|Rainy|Sunny|Hot|Clear skies
+What would you wear on a hot sunny day?|A hat and sunscreen|A thick coat|Snow boots|Gloves
+Which season is usually the coldest in Australia?|Winter|Summer|Spring|Autumn
+What does a windsock show us?|Which way the wind is blowing|How hot it is|How much rain fell|What time it is
+What does a rain gauge measure?|How much rain has fallen|How hot it is|How windy it is|How cloudy it is
+What do we call a long time with no rain?|A drought|A flood|A storm|A rainbow
+What do we call a lot of water covering dry land after heavy rain?|A flood|A drought|A rainbow|A breeze
+What is a big spinning storm over the warm sea in northern Australia called?|A cyclone|A rainbow|A breeze|A frost
+What is the water cycle?|Water moving between the sea, sky and land|A bicycle for water|A washing machine program|A tap that spins
+Where does a lot of rain water end up flowing to?|The sea|The Sun|The Moon|The clouds
+What gives the water cycle its energy?|The Sun|The Moon|Rocks|Sand
+What do we call tiny frozen drops on grass on a very cold morning?|Frost|Rain|Wind|Fog
+What do we call tiny drops of water in the air near the ground that make it hard to see?|Fog|Hail|Wind|Frost
+What falls when raindrops freeze into balls of ice?|Hail|Sand|Fog|Dew
+When is a shadow longest?|Early morning or late afternoon|At midday|Never|Always the same
+Which is usually the hottest part of the day?|Early afternoon|Midnight|Just before sunrise|Dawn
+Which of these is a kind of weather?|Windy|A chair|A carrot|A pencil
+What do we call the usual weather in a place over many years?|Climate|A mood|A fashion|A story
+What do plants need from the rain?|Water|Paper|Sand|Toys
+What happens to a wet towel on a sunny windy day?|It dries out|It gets wetter|It turns into ice|It grows
+`);
+const WEATHER_SORTS=[
+ sciS('What would you wear? Sort the things for a hot day and a cold day.',['Hot day','☀️'],['Cold day','❄️'],'🕶️ sunglasses,🩳 shorts,👒 sunhat,🩴 thongs,🧴 sunscreen,👕 a light t-shirt','🧥 a warm coat,🧤 gloves,🧣 a scarf,🥾 boots,🧦 warm socks,🧶 a woolly hat','Think about what keeps you cool or keeps you warm.','Light clothes and sunscreen are for hot days. Coats, gloves and scarves are for cold days.'),
+ sciS('Is the water a solid or a liquid? Sort them.',['Solid water','🧊'],['Liquid water','💧'],'🧊 an ice cube,❄️ snow,🧊 hail,🥶 frost,🧊 an icicle,⛄ a snowman','💧 a raindrop,🌊 the sea,🚿 shower water,🏞️ a river,🥤 a drink,🫧 a puddle','Ice is hard. Liquid water flows.','Ice, snow, hail and frost are solid water. Rain, rivers and the sea are liquid water.')
+];
+const WEATHER_ORDERS=[
+ sciO('Put the water cycle in order.','🌊 The Sun warms the sea,💨 Water vapour rises into the air,☁️ It cools and makes clouds,🌧️ Rain falls back down','Start with the Sun warming the water.','The Sun warms the water, vapour rises, clouds form and rain falls.'),
+ sciO('Put these in order: a puddle after a storm.','⛈️ A storm drops rain,🫧 A puddle forms,☀️ The Sun comes out,💨 The puddle dries up','A puddle needs rain first.','Rain makes the puddle, then the Sun dries it up.')
+];
+const HABITAT_BANK=sciBank(`
+What do we call the place where an animal lives?|Its habitat|Its menu|Its shadow|Its colour
+Which animal carries its baby in a pouch?|Kangaroo|Dog|Cat|Eagle
+Which group of animals has feathers?|Birds|Fish|Insects|Mammals
+Which animals breathe through gills?|Fish|Dogs|Birds|Cats
+Which group do frogs belong to?|Amphibians|Mammals|Birds|Insects
+Which group do snakes and lizards belong to?|Reptiles|Mammals|Birds|Fish
+How many legs does an insect have?|Six|Four|Eight|Ten
+How many legs does a spider have?|Eight|Six|Four|Ten
+Which group of animals feeds its babies milk?|Mammals|Reptiles|Fish|Insects
+What do we call an animal that eats only plants?|Herbivore|Carnivore|Omnivore|Predator
+What do we call an animal that eats only meat?|Carnivore|Herbivore|Producer|Plant
+What do we call an animal that eats both plants and meat?|Omnivore|Herbivore|Carnivore|Producer
+What is the first living thing in a food chain?|A plant|A fox|An eagle|A snake
+Where does the energy in a food chain first come from?|The Sun|The Moon|Rocks|Soil
+What do we call an animal that hunts other animals for food?|A predator|Prey|A producer|A plant
+What do we call an animal that is hunted for food?|Prey|A predator|A producer|A hunter
+Which sea animal is a mammal?|Whale|Shark|Tuna|Octopus
+Why do camels store fat in their humps?|For energy when food is hard to find|To look funny|To stay dry|To fly
+Why do polar bears have thick fur?|To keep warm in the cold|To keep cool|To climb trees|To dig holes
+Why do some animals have camouflage?|To hide from predators or prey|To look pretty|To sing|To fly
+Which animal digs a burrow to live in?|Rabbit|Eagle|Dolphin|Parrot
+Where does a koala live?|In gum trees|In the ocean|In the desert sand|Under the ice
+Which animal lives in the Australian desert?|Thorny devil|Penguin|Polar bear|Seal
+Which Australian mammal lays eggs?|Platypus|Kangaroo|Koala|Wombat
+What do we call animals that are awake at night and sleep in the day?|Nocturnal|Diurnal|Migrating|Hibernating
+What do we call it when animals travel a long way to find food or warmth?|Migration|Camouflage|Hibernation|Evaporation
+What do we call it when an animal sleeps through the cold winter?|Hibernation|Migration|Camouflage|Evaporation
+Which animal is an arachnid?|Spider|Ant|Beetle|Bee
+How do fish breathe underwater?|With gills|With lungs|With a nose|With feathers
+What do we call living things that break down dead plants and animals?|Decomposers|Predators|Producers|Herbivores
+`);
+const HABITAT_SORTS=[
+ sciS('Where does each animal live? Sort them.',['Lives in water','🌊'],['Lives on land','🌳'],'🐟 fish,🐋 whale,🐬 dolphin,🐙 octopus,🦀 crab,🦈 shark','🦘 kangaroo,🐨 koala,🐘 elephant,🦁 lion,🐇 rabbit,🐕 dog','Think about where the animal finds its home.','Fish, whales and sharks live in water. Kangaroos, koalas and lions live on land.'),
+ sciS('What does each animal eat? Sort them.',['Plant eaters','🌿'],['Meat eaters','🍖'],'🐄 cow,🐇 rabbit,🦘 kangaroo,🐘 elephant,🐑 sheep,🦒 giraffe','🦁 lion,🦈 shark,🐍 snake,🦅 eagle,🐊 crocodile,🐺 wolf','Plant eaters have flat teeth. Meat eaters hunt.','Cows and rabbits are herbivores. Lions and sharks are carnivores.'),
+ sciS('Does it have fur or feathers? Sort them.',['Has fur','🐾'],['Has feathers','🪶'],'🐕 dog,🐈 cat,🐨 koala,🦘 kangaroo,🐻 bear,🐇 rabbit','🦜 parrot,🐧 penguin,🦆 duck,🦅 eagle,🦉 owl,🐓 rooster','Mammals have fur or hair. Birds have feathers.','Mammals have fur and birds have feathers.')
+];
+const HABITAT_ORDERS=[
+ sciO('Put this food chain in order, starting with the plant.','🌱 Grass grows in the sun,🐛 A grasshopper eats the grass,🐸 A frog eats the grasshopper,🐍 A snake eats the frog','A food chain starts with a plant.','Grass is eaten by a grasshopper, then a frog, then a snake.'),
+ sciO('Put this ocean food chain in order.','🌿 Seaweed grows,🐠 A small fish eats it,🐟 A bigger fish eats the small fish,🦈 A shark eats the bigger fish','Start with the plant.','Seaweed, small fish, bigger fish, then shark.')
+];
+const LIGHT_BANK=sciBank(`
+What is the main source of light in our daytime sky?|The Sun|The Moon|Clouds|Planes
+Which of these makes its own light?|A torch|A mirror|The Moon|A book
+Why can we see the Moon?|It reflects light from the Sun|It makes its own light|It is on fire|It is a lamp
+What forms when something blocks light?|A shadow|A rainbow|An echo|A reflection
+Which one lets all light through?|A clear window|A wooden door|A brick wall|A metal tray
+What word describes something that blocks all light?|Opaque|Transparent|Clear|Shiny
+What word describes something you can see right through?|Transparent|Opaque|Solid|Rough
+What word describes something that lets some light through but looks blurry?|Translucent|Transparent|Opaque|Solid
+What does a mirror do with light?|Bounces it back|Soaks it up|Makes it disappear|Turns it into sound
+How many colours are in a rainbow?|Seven|Two|Three|Twelve
+What do we need to be able to see things?|Light|Noise|Cold|Wind
+How does light travel?|In straight lines|In circles only|Only downwards|It does not move
+What is sound made by?|Vibrations (shaking back and forth)|Colours|Shadows|Heat
+What do our ears do?|Collect sounds|Make sounds|Make light|Smell things
+Which of these is a loud sound?|A thunderclap|A whisper|A falling feather|A mouse tiptoeing
+What word tells how high or low a sound is?|Pitch|Volume|Echo|Beam
+What word tells how loud or soft a sound is?|Volume|Pitch|Echo|Beam
+What do we call a sound that bounces back off a wall?|An echo|A shadow|A rainbow|A vibration
+Can sound travel through space where there is no air?|No|Yes|Only when it is loud|Only when it is bright
+What happens to a guitar string when you pluck it?|It vibrates|It melts|It freezes|It glows
+Which instrument do you hit to make a sound?|Drum|Flute|Trumpet|Recorder
+Which instrument do you blow into?|Recorder|Drum|Triangle|Tambourine
+How can you make a drum sound louder?|Hit it harder|Hit it softer|Cover it up|Put it in water
+Which of these is the quietest?|A whisper|A siren|A jet plane|A fire alarm
+Why do people wear ear muffs near loud machines?|To protect their ears|To see better|To smell better|To taste better
+How does your voice make sound?|Air makes your vocal cords vibrate|Your eyes blink|Your hair moves|Your toes tap
+Which travels faster, light or sound?|Light|Sound|They are the same|Neither moves
+Why do we see lightning before we hear thunder?|Light travels faster than sound|Sound travels faster than light|Lightning is quieter|Thunder happens first
+What shape is a shadow?|The shape of the thing blocking the light|Always a circle|Always a square|Always a rainbow
+`);
+const LIGHT_SORTS=[
+ sciS('Does it make light or reflect light? Sort them.',['Makes light','💡'],['Reflects light','🪞'],'☀️ the Sun,🔦 a torch,💡 a lamp,🕯️ a candle,🔥 a campfire,⚡ lightning','🌙 the Moon,🪞 a mirror,🚲 a bike reflector,💿 a shiny CD,🥄 a shiny spoon,🪟 a shop window','Does it shine by itself?','The Sun, torches and candles make light. The Moon and mirrors only reflect it.'),
+ sciS('Is it loud or quiet? Sort the sounds.',['Loud','📣'],['Quiet','🤫'],'🚨 a siren,⛈️ thunder,🎺 a trumpet,🥁 a big drum,🚁 a helicopter,🎆 fireworks','🤫 a whisper,🐁 a mouse,📖 a turning page,🍃 a falling leaf,😴 a sleeping cat,🪶 a landing feather','Think about how loud it is.','Sirens and thunder are loud. Whispers and falling leaves are quiet.'),
+ sciS('Can you see through it? Sort them.',['See-through','🪟'],['Blocks light','🧱'],'🪟 window glass,🫙 a glass jar,🥽 goggles,🧴 clear plastic,🔍 a magnifying glass,🥛 a clear glass','🧱 a brick,🪵 wood,📕 a book,🥫 a tin can,🚪 a wooden door,🧸 a teddy','Look at whether light gets through.','Clear things let light through. Bricks, wood and books block it.')
+];
+const LIGHT_ORDERS=[
+ sciO('Put these in order: how you hear a bell.','🔔 A bell is hit and shakes,🌬️ The air around it shakes,👂 The sound reaches your ear,🧠 Your brain knows it is a bell','Sound starts with a shake.','The bell shakes, the air shakes, then your ear and brain hear it.'),
+ sciO('Put these in order: how a shadow forms.','🔦 A torch shines,🧸 A toy gets in the way,⬛ The light is blocked,🌑 A shadow appears','Light has to be blocked first.','Light shines, something blocks it and a shadow appears.')
+];
+const POWER_BANK=sciBank(`
+Which material does a magnet attract?|Iron|Wood|Plastic|Glass
+What are the two ends of a magnet called?|Poles|Wheels|Roots|Rods
+What happens when two north poles are pushed together?|They push apart|They stick|They melt|They spin
+What happens when a north pole and a south pole come close?|They pull together|They push apart|Nothing ever|They glow
+What are the two poles of a magnet?|North and south|Up and down|Hot and cold|Left and right
+Which of these is magnetic?|A steel paper clip|A rubber band|A wooden ruler|A plastic comb
+Which of these is NOT attracted to a magnet?|A wooden pencil|An iron nail|A steel paper clip|A steel screw
+What do we call the invisible area around a magnet where it can pull?|A magnetic field|A shadow|An echo|A rainbow
+What does a compass use to find north?|The Earth's magnetic field|The Sun|A battery|The wind
+What do we use electricity for?|To power lights and machines|To grow bones|To make wind|To hold things down
+What does a battery do?|Stores energy to power a circuit|Cools things|Measures time|Grows plants
+What do we call a complete path that electricity flows around?|A circuit|A rainbow|A habitat|A shadow
+What does a switch do in a circuit?|Opens or closes the path|Makes electricity|Stores water|Plays music
+What happens to a bulb if the circuit has a gap in it?|It goes out|It gets brighter|It melts|It plays a tune
+Which material lets electricity flow through it?|Copper wire|Rubber|Wood|Plastic
+Which material does NOT let electricity flow through it?|Rubber|Copper|Iron|Silver
+Why is plastic wrapped around wires?|To keep us safe from the electricity|To make them heavy|To make music|To hold water
+Which is a safe thing to do with electricity?|Ask an adult to plug things in|Poke a fork in a socket|Use a plug with wet hands|Touch a fallen power line
+Which is dangerous?|Putting a metal object in a power socket|Turning off a light|Using a torch|Reading a book
+Where does most of our electricity come from?|Power stations|Rain|Clouds|Birds
+Which energy source will never run out?|The Sun and wind|Coal|Oil|Natural gas
+What do solar panels collect?|Sunlight|Wind|Rain|Snow
+What do wind turbines use to make electricity?|Wind|Coal|Oil|Gas
+What can you use to power a torch?|A battery|A bucket|A feather|A pencil
+What happens to a bulb when you add a second battery to the circuit?|It gets brighter|It goes out|It turns cold|It grows
+What does a speaker make?|Sound|Wind|Water|Food
+What do we call machines like fans and toasters that use electricity?|Appliances|Habitats|Seeds|Planets
+Why should we turn off lights we are not using?|To save electricity|To make them cold|To make them grow|To make them louder
+What does a magnet do to a steel pin?|Pulls it towards the magnet|Melts it|Makes it float|Turns it wooden
+Which part of a torch stores the energy?|The battery|The lid|The switch|The handle
+`);
+const POWER_SORTS=[
+ sciS('Would a magnet pick it up? Sort them.',['Magnetic','🧲'],['Not magnetic','🚫'],'🔩 an iron nail,📎 a steel paper clip,🥫 a steel can,🧷 a safety pin,🪛 a steel screw,🔧 a steel spanner','🪵 a wooden block,🥤 a plastic cup,🧸 a teddy,📘 a book,🫙 a glass jar,🧦 a sock','Magnets pull iron and steel.','Iron and steel things are magnetic. Wood, plastic, glass and cloth are not.'),
+ sciS('Does it need electricity? Sort them.',['Needs electricity','🔌'],['Does not','🚲'],'📺 a TV,💡 a lamp,🧊 a fridge,💻 a laptop,🍞 a toaster,🔊 a speaker','🪁 a kite,🚲 a bike,🔨 a hammer,🥄 a spoon,🧹 a broom,📚 a book','Does it plug in or use a battery?','TVs, lamps and fridges use electricity. Kites, hammers and brooms do not.'),
+ sciS('Does electricity flow through it? Sort them.',['Conductor','⚡'],['Insulator','🛡️'],'🔩 an iron nail,🪙 a coin,🥄 a metal spoon,📎 a paper clip,🧵 a copper wire,🔑 a metal key','🥤 a plastic cup,🪵 a wooden stick,🧦 a woolly sock,🧽 a rubber eraser,🫙 a glass jar,📄 paper','Metals let electricity through.','Metals are conductors. Plastic, wood, rubber and glass are insulators.')
+];
+const POWER_ORDERS=[
+ sciO('Put these in order: making a bulb light up.','🔋 Put in a battery,🔌 Join the wires in a loop,🔘 Press the switch,💡 The bulb lights up','The circuit must be joined up first.','Battery, wires in a loop, switch on and the bulb lights up.')
+];
+const ROCKS_BANK=sciBank(`
+What are rocks made of?|Minerals|Plastic|Paint|Wool
+What is soil made of?|Tiny rock pieces and bits of dead plants and animals|Only sand|Only water|Plastic
+Which of these is a very hard rock?|Granite|Chalk|Mud|Sand
+Which soft rock can write on a blackboard?|Chalk|Granite|Quartz|Marble
+Which soil drains water the fastest?|Sandy soil|Clay soil|Wet mud|Swamp soil
+What do we call the remains of a plant or animal found in rock that lived long ago?|A fossil|A gem|A seed|A pebble
+Where are fossils usually found?|In rock|In clouds|In the Sun|In the wind
+How long does it take for a fossil to form?|Millions of years|A few minutes|One week|One day
+What do we call a scientist who studies fossils?|A palaeontologist|A chef|A pilot|A dentist
+What do fossils tell us about?|Living things from long ago|The weather tomorrow|The price of food|The time of day
+What do we call rock being slowly worn away by wind and water?|Erosion|Evaporation|Melting|Freezing
+What can slowly wear away a rock?|Wind and water|Light|Sound|Colours
+What do we call hot melted rock that comes out of a volcano?|Lava|Sand|Ice|Soup
+What is the top layer of soil that plants grow in called?|Topsoil|Bedrock|Lava|Sand
+What is a gem?|A shiny precious stone|A type of seed|A kind of wood|A soft cloth
+What do builders use rocks like granite and sandstone for?|Buildings and roads|Making clothes|Making food|Making water
+Which of these is a natural resource from the ground?|Coal|Plastic bags|Plastic cups|Paper plates
+What do worms do for soil?|Help air and water get in|Turn it to rock|Make it hot|Make it blue
+What do plants get from soil?|Water and nutrients|Sunlight|Sound|Air only
+Which of these is the biggest?|A boulder|A pebble|A grain of sand|A speck of dust
+Which of these is the smallest?|A grain of sand|A pebble|A boulder|A brick
+What do we call the outer layer of the Earth that we stand on?|The crust|The core|The sky|The clouds
+What is in the very centre of the Earth?|The core|The crust|The air|The ocean
+What shape is the Earth?|Like a ball|Flat like a plate|Like a cube|Like a triangle
+What do we call a mountain that can erupt with lava?|A volcano|A lake|A river|A cave
+What do we call it when the ground shakes?|An earthquake|A rainbow|A flood|A sunrise
+How can we look after soil?|Plant trees and plants to hold it in place|Dig it all up|Cover it with rubbish|Leave it bare
+What can you make from clay?|Pots and bricks|Ice|Wind|Light
+Which is a rock?|Sandstone|Cotton|Butter|Paper
+Which one is made from sand?|Glass|Wool|Paper|Rubber
+`);
+const ROCKS_SORTS=[
+ sciS('Is it hard or soft? Sort them.',['Hard','🪨'],['Soft','🧸'],'🪨 granite,💎 a diamond,🧱 a brick,🔩 an iron nail,🪵 a hard wooden block,⚙️ a steel cog','🧽 a sponge,🧸 a teddy,🍞 fresh bread,🧶 wool,🪶 a feather,🧈 butter','Can you scratch it or squash it?','Rocks, bricks and metal are hard. Sponges, wool and feathers are soft.')
+];
+const ROCKS_ORDERS=[
+ sciO('Put these in order: how a fossil forms.','🦕 A dinosaur dies,🌊 Mud and sand cover its bones,🪨 The mud slowly turns to rock,🦴 Scientists dig up the fossil','Start with the living animal.','The animal dies, is buried, the mud becomes rock and scientists find the fossil millions of years later.'),
+ sciO('Put these in order from the biggest to the smallest.','⛰️ a boulder,🪨 a rock,🔘 a pebble,⏳ a grain of sand','Start with the biggest.','A boulder is bigger than a rock, then a pebble, then a grain of sand.'),
+ sciO('Put these soil layers in order from the top down.','🌱 Topsoil with plants,🟫 Subsoil and clay,🪨 Broken rock,⛰️ Solid bedrock','The top layer is where plants grow.','From the top: topsoil, subsoil, broken rock, bedrock.')
+];
+TOPICS.push(
+  {id:'body',sub:'science',name:'Body and senses',glyph:'👀',desc:'Senses, bones, teeth and healthy habits',tc:'#FFB8D0',gen:sciGen(BODY_BANK,'Think about your body.',BODY_SORTS,BODY_ORDERS)},
+  {id:'weather',sub:'science',name:'Weather and water',glyph:'⛅',desc:'Rain, clouds and the water cycle',tc:'#9FD8FF',gen:sciGen(WEATHER_BANK,'Think about the weather and water.',WEATHER_SORTS,WEATHER_ORDERS)},
+  {id:'habitat',sub:'science',name:'Animals and habitats',glyph:'🦘',desc:'Year 3: animal groups, food chains and homes (2x carrots)',tc:'#B6EBA6',gen:sciGen(HABITAT_BANK,'Think about how animals live.',HABITAT_SORTS,HABITAT_ORDERS)},
+  {id:'light',sub:'science',name:'Light and sound',glyph:'💡',desc:'Year 3: shadows, mirrors, vibrations and pitch (2x carrots)',tc:'#FFE27A',gen:sciGen(LIGHT_BANK,'Think about light and sound.',LIGHT_SORTS,LIGHT_ORDERS)},
+  {id:'power',sub:'science',name:'Magnets and electricity',glyph:'🧲',desc:'Year 3: poles, circuits and safe power (2x carrots)',tc:'#FFA3A3',gen:sciGen(POWER_BANK,'Think about magnets and electricity.',POWER_SORTS,POWER_ORDERS)},
+  {id:'rocks',sub:'science',name:'Rocks, soil and fossils',glyph:'🪨',desc:'Year 3: rocks, layers of the Earth and fossils (2x carrots)',tc:'#D9C2A3',gen:sciGen(ROCKS_BANK,'Think about rocks and soil.',ROCKS_SORTS,ROCKS_ORDERS)}
+);
+
 /* ---------- extra maths question makers: far more variety for the thinner topics ---------- */
 const seqVis=(cells,hide)=>'<div class="seq">'+cells.map((v,i)=>i===hide?'<span class="cell blank">?</span>':`<span class="cell">${v}</span>`).join('')+'</div>';
 function gSkip2(){
@@ -3016,8 +3277,8 @@ function planFor(id,n=10){
     return shuffle(['read',...rest]).map(mk);
   }
   if(id==='daily:science'){
-    /* one question from each of the five science topics, in a new order every day */
-    return shuffle(['living','forces','materials','change','earth']).map(mk);
+    /* five different science topics out of all of them, in a new order every day */
+    return shuffle(TOPICS.filter(t=>t.sub==='science').map(t=>t.id)).slice(0,5).map(mk);
   }
   if(id==='daily'){const n=pick([2,3,4,5,6,7,8,9,10,11,12]);return [{tid:'tt',mk:()=>gTT(n)},mk('addsub'),mk(pick(['place','skip'])),mk(pick(['multi','frac','money','time','length','shapes','data'])),mk(pick(['div','big','time3','pull','dec','graphs']))]}
   return Array.from({length:n},()=>mk(id));
@@ -4574,7 +4835,7 @@ document.addEventListener('keydown',e=>{
 
 /* ======================= v9 additions ======================= */
 /* ---------- double carrots for Year 3 and 4 work ---------- */
-const Y34=[4,6,7,8,9,11,12],Y3IDS=['div','big','time3','pull','dec','graphs'];
+const Y34=[4,6,7,8,9,11,12],Y3IDS=['div','big','time3','pull','dec','graphs','habitat','light','power','rocks'];
 const isY34=q=>!!q&&(Y3IDS.includes(q.tid)||(q.tid==='tt'&&Y34.includes(q.tt)));
 function nudgeHtml(){
   if(S.y3n||S.mode!=='topic'||S.mainN<1)return '';
