@@ -3356,7 +3356,7 @@ function home(){
   ${subTabs()}${dailyCard()}${writeCard()}${reviewCard()}${fixCard()}${playBanner()}
   ${subBody()}
   ${weekCard()}${burrowCard()}
-  <p class="foot">Questions are made fresh every round and follow the Australian Curriculum (Version 9) for Year 2 Maths, English and Science, with Year 3 and 4 times tables for stretch. Progress is saved to Srimaa\u2019s account, so it follows her to every device. <span class="syncst">${syncText()}</span> <button class="link" data-act="gate">Grown-ups corner</button></p>`;
+  <p class="foot">Questions are made fresh every round and follow the Australian Curriculum (Version 9) for Year 2 Maths, English and Science, with Year 3 times tables for stretch. Progress is saved to Srimaa\u2019s account, so it follows her to every device. <span class="syncst">${syncText()}</span> <button class="link" data-act="gate">Grown-ups corner</button></p>`;
 }
 const SUBS={maths:'Maths',english:'English',science:'Science'};
 function subTabs(){const sub=SAVE.sub||'maths';return `<div class="subtabs" role="tablist" aria-label="Subjects">${Object.keys(SUBS).map(x=>`<button class="subtab${x===sub?' on':''}" role="tab" aria-selected="${x===sub}" data-act="subject" data-s="${x}">${SUBS[x]}</button>`).join('')}</div>`}
@@ -3856,7 +3856,7 @@ function report(){
     </div>
 
     <h3>How the app teaches</h3>
-    <p class="sub">Every answer gets instant feedback with a worked explanation and a picture (arrays for times tables, bar models for adding and taking away). Missed facts return in Cookie's Review after 1, 2, 4, 8 and 16 days, a method called spaced repetition that helps memory last. After a mistake, Try one like it gives a fresh question on the same idea. Hints are optional and reduce the combo bonus. Daily Challenges, streaks, stars, carrots and stickers reward effort rather than speed, and the Speed Round has no penalties. Content follows the Australian Curriculum (Version 9) for Year 2 Maths, English and Science, with Year 3 and 4 maths stretch topics. English and Science use tapping, sorting, ordering and sliding activities, not only multiple choice.</p>
+    <p class="sub">Every answer gets instant feedback with a worked explanation and a picture (arrays for times tables, bar models for adding and taking away). Missed facts return in Cookie's Review after 1, 2, 4, 8 and 16 days, a method called spaced repetition that helps memory last. After a mistake, Try one like it gives a fresh question on the same idea. Hints are optional and reduce the combo bonus. Daily Challenges, streaks, stars, carrots and stickers reward effort rather than speed, and the Speed Round has no penalties. Content follows the Australian Curriculum (Version 9) for Year 2 Maths, English and Science, with Year 3 maths stretch topics. English and Science use tapping, sorting, ordering and sliding activities, not only multiple choice.</p>
     <div class="actions noprint"><button class="btn alt" data-act="home">Back to the fun</button></div>
   </section>`;
 }
@@ -4934,7 +4934,7 @@ function nudgeHtml(){
   if(!(isTT||(t&&!t.sub&&!t.y)))return '';
   if(Math.round(S.score/S.mainN*10)<9)return '';
   const go=isTT?'tt:4':'div';
-  return `<div class="nudge"><span>Super score! Ready for more? Year 3 and 4 work earns double carrots.</span><button class="btn small sun" data-act="start" data-id="${go}">${isTT?'Try the 4 times table':'Try Division facts'}</button></div>`;
+  return `<div class="nudge"><span>Super score! Ready for more? Year 3 work earns double carrots.</span><button class="btn small sun" data-act="start" data-id="${go}">${isTT?'Try the 4 times table':'Try Division facts'}</button></div>`;
 }
 
 /* ---------- subject themes ---------- */
@@ -5910,12 +5910,12 @@ const V3T=[
  ['oc','o_read','Reading comprehension','📖','Short passages with thinking questions','#FFE3B8',gComp]
 ];
 V3T.forEach(([sub,id,name,glyph,desc,tc,gen])=>{TOPICS.push({id,sub,name,glyph,desc,tc,gen});Y3IDS.push(id)});
-SUBS.y34='Year 3 & 4';SUBS.oc='OC Prep';
-DAILY_BLURB.y34='5 Year 3 and 4 challenges from different topics.';
+SUBS.y34='Year 3';SUBS.oc='OC Prep';
+DAILY_BLURB.y34='5 Year 3 challenges from different topics.';
 DAILY_BLURB.oc='5 OC style thinking, reasoning and reading questions.';
 const V3themeSub=themeSub;themeSub=()=>{const t=V3themeSub();return t==='y34'||t==='oc'?'maths':t};
 const V3subBody=subBody;subBody=()=>{const s=SAVE.sub;if(s!=='y34'&&s!=='oc')return V3subBody();
-  const i=s==='oc'?['OC Prep Summit','Thinking skills, mathematical reasoning and reading for the Opportunity Class test. Double carrots!','#E9E0FF']:['Year 3 & 4 Peak','A step up in maths, English and science. Double carrots on everything!','#BDF0D6'];
+  const i=s==='oc'?['OC Prep Summit','Thinking skills, mathematical reasoning and reading for the Opportunity Class test. Double carrots!','#E9E0FF']:['Year 3 Peak','A step up in maths, English and science. Double carrots on everything!','#BDF0D6'];
   return `<div class="mix subm" style="background-color:${i[2]}"><div><h2>${i[0]}</h2><p>${i[1]}</p></div><button class="btn alt" data-act="start" data-id="mix:${s}">Surprise mix</button></div><h2 class="sec">${SUBS[s]} topics</h2><div class="grid">${TOPICS.filter(t=>t.sub===s).map(tile).join('')}</div>`};
 
 /* ---------- save helpers ---------- */

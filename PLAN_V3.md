@@ -10,10 +10,10 @@
 
 | Part | Before | v3 (this release) | Later ideas |
 |---|---|---|---|
-| Subjects | Maths, English, Science (Year 2 plus stretch) | Add **Year 3 & 4** and **OC Prep** worlds | Year 5 extension, NAPLAN practice |
+| Subjects | Maths, English, Science (Year 2 plus stretch) | Add **Year 3** and **OC Prep** worlds | Year 5 extension, NAPLAN practice |
 | Maths | Year 2 topics, tables | Place value, 3 and 4 digit sums, x and ÷, fractions, money, area and perimeter, time, data, rounding | Measurement lab, angles with pictures |
 | English | Year 2 | Grammar, punctuation, homophones, synonyms and antonyms, reading passages | Longer comprehension sets, spelling lists by pattern |
-| Science | Year 2 labs | Year 3 & 4 facts: matter, living things, forces, Earth and space | Interactive labs for Year 3 & 4 |
+| Science | Year 2 labs | Year 3 facts: matter, living things, forces, Earth and space | Interactive labs for Year 3 |
 | OC Prep | none | Mathematical reasoning, thinking skills, reading comprehension, vocabulary analogies | Timed mock tests, score history |
 | Lessons | one worked lesson | **Lesson Library**: how-to cards with worked examples, each leading to practice | Step by step animations |
 | Games | 5 | 9: Bubble Burst, Carrot Stack, Carrot Merge, Cookie Says | Burrow racing, word games |

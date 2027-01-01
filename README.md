@@ -37,7 +37,7 @@ curl -X POST https://YOUR-SITE.vercel.app/api/reset -H "content-type: applicatio
 ```
 
 ## Carrots and the burrow
-- Every right answer earns **3 carrots** (6 on Year 3 and 4 work). The Carrot Windmill upgrade adds more.
+- Every right answer earns **3 carrots** (6 on Year 3 work). The Carrot Windmill upgrade adds more.
 - Burrow shop: hats, clothes, furniture, pets, wall and floor paints. **Garden upgrades** (carrot patch, wishing well, windmill, pet treehouse, star greenhouse, rainbow bridge) are unlocked and upgraded with carrots.
 - New save fields all have safe defaults, so existing progress loads unchanged.
 
