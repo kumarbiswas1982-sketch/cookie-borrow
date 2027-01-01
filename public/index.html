@@ -595,6 +595,43 @@ html.big .gtab.main{font-size:1.2rem}
 .pots button{background:none;border:0;padding:4px;display:flex;flex-direction:column;align-items:center;font-family:var(--display);font-weight:800}
 .pots button.sel .pot{outline:6px solid var(--grape);outline-offset:3px}
 .mix.talkc{background:#D8F0FF}
+/* ===== v3 look ===== */
+.tile,.shopc,.world,.mix,.rank{background-image:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
+.tile:hover,.world:hover{transform:translateY(-3px) rotate(-.5deg)}
+.tile,.world,.btn{transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+.subtabs{flex-wrap:wrap}.subtab{flex:1 1 130px;font-size:1.25rem}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.world{display:flex;flex-direction:column;align-items:center;gap:4px;background-color:var(--tc);border:3px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:12px;font-family:var(--display)}
+.world b{font-size:1.25rem}.world small{font-family:var(--body);font-size:.85rem}
+.wart{height:70px;width:80px;display:grid;place-items:center;font-size:3rem}.wart svg{width:70px;height:70px}
+.sqstage{align-items:center;text-align:center;background:linear-gradient(#FFE9F3,#E9F5FF)}
+.sqstage .ptop{width:100%}
+.sqbig{width:min(260px,70vw);background:none;border:0;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;transform-origin:50% 90%;cursor:grab}
+.sqbig svg,.sqp svg,.sqmini svg{width:100%;height:auto;display:block;overflow:visible}
+.sqname{font-family:var(--display);font-weight:800;font-size:1.6rem}
+.sqp{width:90px}.sqshelf{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;background:#F6E2C8;border:3px solid var(--ink);border-radius:22px;padding:12px}
+.sqmini{width:76px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:6px}.sqmini.on{background:var(--sun)}
+.lesson3 .lhead{display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:0;font-family:var(--display);font-weight:800;font-size:1.4rem;min-height:48px;align-items:center}
+.bgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:420px}
+.bub3{aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle at 32% 28%,#fff 0 10%,var(--bc) 30%);padding:0;min-width:0}
+canvas#stk{height:auto;width:100%;max-width:360px;touch-action:none}
+.m4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;touch-action:none;background:#C98F5B;border:3px solid var(--ink);border-radius:18px;padding:8px}
+.m4c{aspect-ratio:1;display:grid;place-items:center;background:var(--mc);border:3px solid var(--ink);border-radius:12px;font-family:var(--display);font-weight:800;font-size:1.7rem}
+.says{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:320px}
+.pad4{aspect-ratio:1;border:4px solid var(--ink);border-radius:28px;background:var(--pc);opacity:.55;box-shadow:0 6px 0 var(--ink)}.pad4.lit{opacity:1;transform:scale(1.07)}
+#toast3{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;border-radius:16px;padding:10px 18px;z-index:60;font-family:var(--display);font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:90vw}
+#toast3.on{transform:translate(-50%,0);opacity:1}
+.combo3{position:fixed;left:50%;top:40%;z-index:55;pointer-events:none;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,9vw,4.5rem);color:var(--sun);-webkit-text-stroke:3px var(--ink);white-space:nowrap;animation:combo3 1.4s ease both}
+@keyframes combo3{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}30%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}80%{transform:translate(-50%,-60%) scale(1);opacity:1}100%{transform:translate(-50%,-110%);opacity:0}}
+html[data-look="sunset"] body{background:#FFD1A1}html[data-look="sunset"] .sky{background:linear-gradient(180deg,#FF9A8B,#FFD1A1 55%,#FFF0D9)}
+html[data-look="ocean"] body{background:#A8E6F0}html[data-look="ocean"] .sky{background:linear-gradient(180deg,#5EC8F2,#A8E6F0 55%,#E3FBFA)}
+html[data-look="mint"] body{background:#D5F7DD}html[data-look="mint"] .sky{background:linear-gradient(180deg,#9BE8B4,#D5F7DD 55%,#F4FFF4)}
+html[data-look="candy"] body{background:#FFD3F0}html[data-look="candy"] .sky{background:linear-gradient(180deg,#FF9ECF,#FFD3F0 45%,#CFF3FF)}
+html[data-look="lavender"] body{background:#DDD0FF}html[data-look="lavender"] .sky{background:linear-gradient(180deg,#B9A2F5,#DDD0FF 55%,#F6F1FF)}
+html[data-look="stars"] body{background:#C3B8FF}html[data-look="stars"] .sky{background:radial-gradient(circle,#fff 0 2px,transparent 3px) 0 0/90px 90px,linear-gradient(180deg,#8E8CF0,#C3B8FF 55%,#F1E4FF)}
+html[data-look="rainbow"] body{background:#FFF3D6}html[data-look="rainbow"] .sky{background:linear-gradient(180deg,#FFC2BD,#FFE9A8 25%,#C7F2C4 50%,#BFE6FF 75%,#E4CFFF)}
+html[data-look="gold"] body{background:#FFEDB0}html[data-look="gold"] .sky{background:linear-gradient(180deg,#FFD45E,#FFEDB0 55%,#FFFBE8)}
+
 </style>
 
 <div class="sky" aria-hidden="true">
@@ -2543,7 +2580,7 @@ EXTRA.skip=gSkip2;EXTRA.frac=gFrac2;EXTRA.money=gMoney2;EXTRA.time=gTime2;EXTRA.
 /* every topic with an extra maker now mixes it with the original questions */
 TOPICS.forEach(t=>{const e=EXTRA[t.id],g=t.gen;if(e)t.gen=()=>R(0,99)<60?e():g()});
 
-const topicName=id=>id==='mix:english'?'English mix':id==='mix:science'?'Science mix':id==='daily'?"Cookie's Maths Daily Challenge":id==='daily:english'?"Cookie's English Daily Challenge":id==='daily:science'?"Cookie's Science Daily Challenge":id==='review'?"Cookie's Review":id==='fixit'?"Cookie's Fix-it Box":id==='mixed'?'Surprise Mix':id.startsWith('tt:')?(id==='tt:all'?'Times tables mix':`The ${id.slice(3)} times table`):TOPICS.find(t=>t.id===id).name;
+const topicName=id=>id==='mix:english'?'English mix':id==='mix:science'?'Science mix':id==='daily'?"Cookie's Maths Daily Challenge":id==='daily:english'?"Cookie's English Daily Challenge":id==='daily:science'?"Cookie's Science Daily Challenge":id.startsWith('daily:')?`Cookie's ${SUBS[id.slice(6)]} Daily Challenge`:id.startsWith('mix:')?`${SUBS[id.slice(4)]} mix`:id==='review'?"Cookie's Review":id==='fixit'?"Cookie's Fix-it Box":id==='mixed'?'Surprise Mix':id.startsWith('tt:')?(id==='tt:all'?'Times tables mix':`The ${id.slice(3)} times table`):TOPICS.find(t=>t.id===id).name;
 
 /* ---------- save data (one save per player) ---------- */
 const PKEY='y2m-profiles-v1',LEGACY='y2m-save-v2';
@@ -3276,9 +3313,9 @@ function planFor(id,n=10){
     const rest=shuffle(['spell','sounds','grammar','punct','vocab','build']).slice(0,4);
     return shuffle(['read',...rest]).map(mk);
   }
-  if(id==='daily:science'){
+  if(id.startsWith('daily:')&&id!=='daily:english'){
     /* five different science topics out of all of them, in a new order every day */
-    return shuffle(TOPICS.filter(t=>t.sub==='science').map(t=>t.id)).slice(0,5).map(mk);
+    return shuffle(TOPICS.filter(t=>t.sub===id.slice(6)).map(t=>t.id)).slice(0,5).map(mk);
   }
   if(id==='daily'){const n=pick([2,3,4,5,6,7,8,9,10,11,12]);return [{tid:'tt',mk:()=>gTT(n)},mk('addsub'),mk(pick(['place','skip'])),mk(pick(['multi','frac','money','time','length','shapes','data'])),mk(pick(['div','big','time3','pull','dec','graphs']))]}
   return Array.from({length:n},()=>mk(id));
@@ -5750,6 +5787,341 @@ function reportFetchSnaps(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPull();else if(SYNC.dirty)syncPush()});
 window.addEventListener('online',()=>syncPush());
 setInterval(()=>{if(!document.hidden)syncPull()},45000);
+/* ======================= v3: worlds, lessons, shops, squishies, games ======================= */
+const V3C=(q,c,wr,hint,why,vis='')=>choice(q,sOpts(c,wr),c,hint,why,vis);
+const V3F=n=>n.toLocaleString('en-AU');
+const V3bag={};
+/* deals a bank out in a shuffled order so nothing repeats until every item has been used */
+const V3deal=(k,arr)=>{if(!V3bag[k]||!V3bag[k].length)V3bag[k]=shuffle(arr.map((_,i)=>i));return arr[V3bag[k].pop()]};
+const V3bank=(k,list,hint)=>()=>{const [q,c,wr,why]=V3deal(k,list);return V3C(q,c,wr,hint,why)};
+const NAMES=['Ava','Ben','Cleo','Dev','Ella','Finn','Gia','Hugo','Isla','Jai','Kira','Leo','Mia','Noah'];
+const who3=()=>shuffle(NAMES).slice(0,4);
+
+/* ---------- Year 3 and 4 maths ---------- */
+const gPlace4=()=>{const d=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4),n=+d.join(''),names=['thousands','hundreds','tens','ones'],i=R(0,3),val=d[i]*10**(3-i),t=R(0,2);
+  if(t===0)return num(`What is the value of the digit ${d[i]} in ${V3F(n)}?`,val,'Which column is the digit in: thousands, hundreds, tens or ones?',`The ${d[i]} is in the ${names[i]} column, so it is worth ${V3F(val)}.`);
+  if(t===1)return num(`${d[0]*1000} + ${d[1]*100} + ${d[2]*10} + ${d[3]} = ?`,n,'Put each part in its own column.',`Together they make ${V3F(n)}.`);
+  const s=pick([10,100,1000]),m=R(1100,8800);return num(`What is ${V3F(s)} more than ${V3F(m)}?`,m+s,`Start at the ${s===10?'tens':s===100?'hundreds':'thousands'} column and watch for a carry.`,`${V3F(m)} + ${V3F(s)} = ${V3F(m+s)}.`)};
+const gAdd4=()=>{const a=R(120,4800),b=R(110,4600);return R(0,1)?num(`${V3F(a)} + ${V3F(b)} = ?`,a+b,'Add the ones first, then tens, hundreds, thousands.',`${V3F(a)} + ${V3F(b)} = ${V3F(a+b)}.`):num(`${V3F(a+b)} − ${V3F(b)} = ?`,a,'Line up the columns and trade when you need to.',`${V3F(a+b)} − ${V3F(b)} = ${V3F(a)}.`)};
+const gMult=()=>{const a=R(12,99),b=R(3,9),t=R(0,2);
+  if(t===0)return num(`${a} × ${b} = ?`,a*b,`Split ${a} into tens and ones.`,`${a-a%10} × ${b} = ${(a-a%10)*b} and ${a%10} × ${b} = ${(a%10)*b}. Total ${a*b}.`);
+  if(t===1)return num(`${a*b} ÷ ${b} = ?`,a,`How many ${b}s fit into ${a*b}?`,`${b} × ${a} = ${a*b}, so the answer is ${a}.`);
+  const q=R(4,12),r=R(1,b-1),n=b*q+r;return num(`${n} ÷ ${b} leaves what remainder?`,r,`Find the biggest number of ${b}s that fits.`,`${b} × ${q} = ${b*q}, and ${n} − ${b*q} = ${r}.`)};
+const gFrac4=()=>{const t=R(0,2),d=pick([2,3,4,5,6,8,10]),n=R(1,d-1);
+  if(t===0){const w=d*R(2,12);return num(`What is ${n}/${d} of ${w}?`,w/d*n,`Find 1/${d} first, then take ${n} of them.`,`${w} ÷ ${d} = ${w/d}, and ${w/d} × ${n} = ${w/d*n}.`)}
+  if(t===1){const k=R(2,4);return V3C(`Which fraction is equal to ${n}/${d}?`,`${n*k}/${d*k}`,[`${n+k}/${d+k}`,`${n*k+1}/${d*k}`,`${n*k}/${d*k+1}`],'Multiply the top and the bottom by the same number.',`${n}/${d} × ${k}/${k} = ${n*k}/${d*k}.`)}
+  const m=R(1,d-1);return V3C(`${n}/${d} + ${m}/${d} = ?`,`${n+m}/${d}`,[`${n+m}/${d+d}`,`${n+m+1}/${d}`,`${n*m}/${d*d+1}`],'The bottom number stays the same.',`Add the tops: ${n} + ${m} = ${n+m}, so ${n+m}/${d}.`)};
+const gMoney4=()=>{const a=R(2,9)*50+R(0,1)*25,k=R(2,5),cost=a*k,paid=Math.ceil((cost+1)/500)*500,f=c=>'$'+(c/100).toFixed(2);
+  return V3C(`${k} tickets cost ${f(a)} each. You pay with ${f(paid)}. How much change?`,f(paid-cost),[f(paid-cost+50),f(paid-a),f(cost)],'Find the total cost first, then take it from what you paid.',`${k} × ${f(a)} = ${f(cost)}, and ${f(paid)} − ${f(cost)} = ${f(paid-cost)}.`)};
+const gArea=()=>{const w=R(3,15),h=R(2,12),t=R(0,2),vis=`<svg viewBox="0 0 220 130" style="width:240px;max-width:100%"><rect x="30" y="10" width="160" height="90" fill="#FFF0B3" stroke="#22304A" stroke-width="4"/><text x="110" y="124" text-anchor="middle" font-size="18" font-weight="700">${w} m</text><text x="0" y="60" font-size="16" font-weight="700">${h} m</text></svg>`;
+  if(t===2)return num(`A rectangle has an area of ${w*h} square metres and one side is ${w} m. How long is the other side (m)?`,h,'Area = side × side.',`${w*h} ÷ ${w} = ${h}.`);
+  const q=t?num('What is the perimeter of this rectangle (m)?',2*(w+h),'Perimeter is the distance all the way around.',`${w} + ${h} + ${w} + ${h} = ${2*(w+h)} m.`):num('What is the area of this rectangle (square metres)?',w*h,'Area = length × width.',`${w} × ${h} = ${w*h}.`);q.vis=vis;return q};
+const gTime4=()=>{const h=R(1,9),m=R(0,11)*5,d=R(4,30)*5,tot=h*60+m+d,f=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
+  if(R(0,2)===0){const k=R(2,9);return num(`How many minutes are in ${k} hours?`,k*60,'One hour is 60 minutes.',`${k} × 60 = ${k*60}.`)}
+  return V3C(`A movie starts at ${f(h*60+m)} and runs for ${d} minutes. When does it end?`,f(tot),[f(tot+10),f(tot-10),f(tot+60)],'Jump to the next hour first, then add what is left.',`${f(h*60+m)} plus ${d} minutes is ${f(tot)}.`)};
+const gRound=()=>{const n=R(1004,8996),to=pick([10,100,1000]),r=Math.round(n/to)*to;return num(`Round ${V3F(n)} to the nearest ${V3F(to)}.`,r,'Look at the digit just to the right. 5 or more rounds up.',`${V3F(n)} is closest to ${V3F(r)}.`)};
+const gData4=()=>{const f=['Mon','Tue','Wed','Thu'],v=f.map(()=>R(3,24)),vis=`<table class="dtab"><tr><th>Day</th>${f.map(d=>`<th>${d}</th>`).join('')}</tr><tr><td>Books read</td>${v.map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+  const hi=Math.max(...v),lo=Math.min(...v),sum=v.reduce((a,b)=>a+b),q=R(0,1)?num('How many books were read altogether?',sum,'Add all four numbers.',`${v.join(' + ')} = ${sum}.`):num('How many more books were read on the busiest day than on the quietest day?',hi-lo,'Find the biggest and smallest numbers.',`${hi} − ${lo} = ${hi-lo}.`);q.vis=vis;return q};
+
+/* ---------- OC Prep ---------- */
+const gReason=()=>{const [a,b]=who3(),t=R(0,5);
+  if(t===0){const x=R(3,15),k=R(2,5),add=R(2,20);return num(`I think of a number. I multiply it by ${k} and then add ${add}. I get ${x*k+add}. What is my number?`,x,'Work backwards: undo the last step first.',`${x*k+add} − ${add} = ${x*k}, and ${x*k} ÷ ${k} = ${x}.`)}
+  if(t===1){const x=R(6,30),d=R(2,12);return num(`${a} and ${b} have ${2*x+d} marbles altogether. ${a} has ${d} more than ${b}. How many does ${b} have?`,x,'Take away the extra first, then share equally.',`${2*x+d} − ${d} = ${2*x}, and half of that is ${x}.`)}
+  if(t===2){const h=R(2,9),r=R(2,9),heads=h+r,legs=2*h+4*r;return num(`A farm has hens and rabbits. There are ${heads} heads and ${legs} legs. How many rabbits are there?`,r,'If every animal were a hen, how many legs would there be?',`${heads} hens would have ${2*heads} legs. The ${legs-2*heads} extra legs make ${r} rabbits.`)}
+  if(t===3){const box=R(4,9),n=box*R(5,12)+R(1,box-1),need=Math.ceil(n/box);return num(`Each box holds ${box} eggs. What is the fewest boxes needed for ${n} eggs?`,need,'A part-full box still counts.',`${n} ÷ ${box} needs ${need} boxes.`)}
+  if(t===4){const k=R(5,14);return num(`A fence is ${k*3} m long with a post every 3 m, including one at each end. How many posts are there?`,k+1,'Draw a short fence and count the posts.',`There are ${k} gaps, so ${k+1} posts.`)}
+  const p=R(2,6),c=R(2,6),mp=R(6,14),ap=R(2,5);return num(`An apple costs ${ap} coins and a melon costs ${mp} coins. How many coins do ${p} apples and ${c} melons cost?`,p*ap+c*mp,'Work out each fruit on its own.',`${p} × ${ap} + ${c} × ${mp} = ${p*ap+c*mp}.`)};
+const gSeq=()=>{const t=R(0,4);let s,why;
+  if(t===0){const a=R(2,30),d=R(3,12);s=[0,1,2,3,4].map(i=>a+i*d);why=`Add ${d} each time.`}
+  else if(t===1){const a=R(1,5),k=pick([2,3]);s=[0,1,2,3,4].map(i=>a*k**i);why=`Multiply by ${k} each time.`}
+  else if(t===2){const a=R(1,20),d=R(1,4);s=[a];for(let i=0;i<4;i++)s.push(s[i]+d+i);why=`The jump grows by 1: +${d}, +${d+1}, +${d+2}, +${d+3}.`}
+  else if(t===3){const a=R(1,6),b=R(2,8);s=[a,b];for(let i=2;i<6;i++)s.push(s[i-1]+s[i-2]);why='Each number is the two before it added together.'}
+  else{const a=R(2,20),b=R(40,70);s=[a,b,a+3,b-5,a+6,b-10];why='Two patterns take turns: one goes up 3, the other down 5.'}
+  const ans=s.pop();return num(`What comes next?  ${s.join(', ')}, ?`,ans,'Look at the jumps between numbers. Maybe two patterns take turns.',why)};
+const L26='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const gCode=()=>{const k=pick([1,2,3,-1,-2]),move=(w,n)=>w.split('').map(c=>L26[(L26.indexOf(c)+n+26)%26]).join(''),[a,b]=shuffle(['CAT','DOG','SUN','HAT','PIG','BUS','CUP','FOX','BED','MAP','OWL','ANT','KEY','JAM']).slice(0,2),right=move(b,k);
+  return V3C(`In a secret code, ${a} is written as ${move(a,k)}. How is ${b} written?`,right,[move(b,-k),right.split('').reverse().join(''),move(b,k+1)],'Count how far each letter moved in the alphabet.',`Each letter moves ${Math.abs(k)} ${k>0?'forward':'back'}, so ${b} becomes ${right}.`)};
+const gLogic=()=>{const n=who3(),t=R(0,3);
+  if(t===0){const [a,b,c]=n,w=pick([['taller','shortest','tallest'],['faster','slowest','fastest'],['older','youngest','oldest']]),top=R(0,1);
+    return V3C(`${a} is ${w[0]} than ${b}. ${b} is ${w[0]} than ${c}. Who is the ${top?w[2]:w[1]}?`,top?a:c,[top?c:a,b,'We cannot tell'],'Put the names in a line.',`The order is ${a}, then ${b}, then ${c}.`)}
+  if(t===1){const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],i=R(0,6),k=R(8,30),ans=days[(i+k)%7];
+    return V3C(`Today is ${days[i]}. What day will it be in ${k} days?`,ans,shuffle(days.filter(d=>d!==ans)).slice(0,3),'Every 7 days lands on the same day again.',`${k} days is ${Math.floor(k/7)} weeks and ${k%7} days, which lands on ${ans}.`)}
+  if(t===2){const [a,b,c]=n,pets=shuffle(['cat','dog','fish']);
+    return V3C(`${a}, ${b} and ${c} each have one different pet: a cat, a dog or a fish. ${a} has the ${pets[0]}. ${b} does not have the ${pets[2]}. What does ${c} have?`,`the ${pets[2]}`,[`the ${pets[0]}`,`the ${pets[1]}`,'We cannot tell'],'Cross off what each person cannot have.',`${a} has the ${pets[0]}, so ${b} must have the ${pets[1]}. ${c} gets the ${pets[2]}.`)}
+  const [g,s1]=pick([['blips','red'],['zogs','furry'],['mips','round']]),nm=pick(n),one=g.slice(0,-1);
+  return V3C(`All ${g} are ${s1}. ${nm}'s pet is a ${one}. What must be true?`,`The pet is ${s1}.`,[`Every ${s1} thing is a ${one}.`,`The pet is not ${s1}.`,`${nm} has two pets.`],'Only choose what has to be true.',`If all ${g} are ${s1}, then this ${one} is ${s1}.`)};
+const gAnalogy=V3bank('ana',[['Bird is to nest as bee is to …','hive',['honey','wing','flower'],'A nest is a bird\u2019s home, a hive is a bee\u2019s home.'],['Hand is to glove as foot is to …','sock',['toe','leg','walk'],'A glove covers a hand, a sock covers a foot.'],['Puppy is to dog as cub is to …','bear',['den','kitten','horse'],'A cub is a young bear.'],['Hot is to cold as early is to …','late',['soon','morning','quick'],'They are opposites.'],['Pen is to write as knife is to …','cut',['fork','sharp','kitchen'],'It is what the tool does.'],['Page is to book as petal is to …','flower',['garden','leaf','stem'],'A part and its whole.'],['Doctor is to hospital as teacher is to …','school',['lesson','student','chalk'],'Where each one works.'],['Eye is to see as ear is to …','hear',['sound','head','music'],'What each body part does.'],['Tree is to forest as star is to …','galaxy',['night','moon','light'],'Many trees make a forest; many stars make a galaxy.'],['Author is to book as composer is to …','music',['paint','stage','piano'],'What each one creates.'],['Thermometer is to temperature as ruler is to …','length',['pencil','line','weight'],'What each tool measures.'],['Caterpillar is to butterfly as tadpole is to …','frog',['fish','pond','egg'],'What each grows into.']],'How are the first two connected? Use the same link.');
+const gOdd=V3bank('odd',[['Which one does not belong?','whale',['salmon','trout','tuna'],'A whale is a mammal; the others are fish.'],['Which one does not belong?','carrot',['apple','banana','mango'],'A carrot is a root vegetable; the others are fruit.'],['Which one does not belong?','violin',['trumpet','flute','clarinet'],'A violin has strings; the others are blown.'],['Which number does not belong?','27',['16','24','32'],'27 is odd; the others are multiples of 8.'],['Which number does not belong?','20',['9','16','25'],'9, 16 and 25 are square numbers.'],['Which number does not belong?','15',['7','11','13'],'7, 11 and 13 are prime.'],['Which one does not belong?','Sydney',['Australia','Japan','Kenya'],'Sydney is a city; the others are countries.'],['Which one does not belong?','triangle',['cube','sphere','cone'],'A triangle is flat; the others are solid.'],['Which one does not belong?','whisper',['table','window','pillow'],'A whisper is not an object you can touch.'],['Which one does not belong?','quickly',['bright','heavy','gentle'],'Quickly is an adverb; the others are adjectives.']],'Find what three of them share.');
+const PASSG=[
+ ['The Night Shift','When the sun sets, most birds tuck their heads under their wings. The tawny frogmouth is only just waking. All day it has sat on a branch, eyes shut, beak pointed up, looking exactly like a broken stump. At dusk it swoops on beetles and moths.',[['How does the frogmouth stay hidden by day?','It looks like a broken stump',['It digs a burrow','It hides under leaves','It flies very high'],'The passage says it looks exactly like a broken stump.'],['When does it hunt?','At dusk and at night',['At midday','Only in winter','Just after breakfast'],'It wakes at sunset and swoops at dusk.'],['What is the best title for this passage?','A bird that wakes as others sleep',['How to build a nest','Why moths fly','Trees of Australia'],'The passage is about a night bird.'],['The word "dusk" means …','the time just after sunset',['the early morning','a dusty place','a strong wind'],'It follows "when the sun sets".']]],
+ ['The Lopsided Cake','Priya measured the flour twice, but she forgot to check the oven shelf. The cake rose high on one side and sank on the other. Her brother stared at it. "It is a ski slope," he said. Priya thought for a moment, then reached for the white icing and a tiny plastic skier.',[['Why did the cake come out uneven?','The oven shelf was not checked',['There was too much flour','Her brother bumped it','The icing was heavy'],'She forgot to check the shelf.'],['What will Priya most likely do next?','Decorate it as a ski slope',['Throw it away','Bake a pie','Hide it from everyone'],'She reaches for white icing and a skier.'],['Which word best describes Priya?','resourceful',['careless','gloomy','rude'],'She turns a mistake into something good.'],['Her brother thought the cake looked like …','a ski slope',['a mountain goat','a boat','a pillow'],'He says so.']]],
+ ['Why Ice Floats','Most things take up less space when they freeze. Water is unusual. As it turns to ice it spreads out, so a block of ice weighs less than the same amount of liquid water. That is why ice floats. In winter a lid of ice covers a pond, while fish keep swimming in the water below.',[['Why does ice float?','It is lighter than the same amount of water',['It is full of fish','It is warmer than water','Wind holds it up'],'Water spreads out as it freezes.'],['The word "unusual" means …','not like most others',['very cold','easy to see','broken'],'Most things shrink, but water does not.'],['How does floating ice help fish?','They can keep living in the water underneath',['It gives them food','It makes the pond deeper','It warms the air'],'Fish keep swimming below the lid.'],['This passage is mainly …','explaining a fact about nature',['telling a funny story','giving a recipe','selling something'],'It explains why ice floats.']]],
+ ['The Last Stop','Tom pressed his nose to the bus window. The shops had gone, then the houses, then even the footpath. Only paddocks remained, gold in the late light. "Last stop," called the driver. Tom gripped the letter in his pocket and stood up. Somewhere down that red dirt road lived a grandfather he had never met.',[['How is Tom probably feeling?','nervous but hopeful',['bored','angry','sleepy'],'He grips the letter as he goes to meet someone new.'],['Where is the bus?','far out in the country',['in the middle of a city','at an airport','beside the sea'],'Shops and houses are gone; there are paddocks.'],['What do we know about the grandfather?','Tom has never met him',['He drives the bus','He owns a shop','He is visiting Tom'],'The last sentence says so.'],['"Gripped" means …','held tightly',['dropped','read aloud','folded neatly'],'Gripping is holding hard.']]],
+ ['Bees Talk by Dancing','A honey bee that finds flowers does not keep the news to herself. Back in the hive she runs in a figure of eight, waggling her body along the middle line. The direction of the waggle shows which way to fly, and the longer she waggles, the farther away the flowers are.',[['What does a longer waggle mean?','The flowers are farther away',['The flowers are red','It is going to rain','The hive is full'],'The passage says so.'],['Why does the bee dance?','to tell others where flowers are',['to keep warm','to scare birds','to clean the hive'],'She shares the news.'],['The waggle direction shows …','which way to fly',['the time of day','how many bees to send','the colour of pollen'],'Direction shows the way.'],['"Does not keep the news to herself" means …','she shares it',['she forgets it','she hides it','she writes it down'],'She tells the others.']]],
+ ['The Quiet Team','Our netball team lost the first three games. Nobody shouted at anyone. Instead, on Tuesday, Mei suggested we each name one thing another player did well. It felt silly at first. By Saturday, though, we were calling to each other on the court, and passes that used to drop began to stick.',[['What was Mei\u2019s idea?','naming things others did well',['training every day','changing coaches','shouting more'],'She suggested praise.'],['What changed by Saturday?','The players communicated and passed better',['The team stopped playing','Mei left','They got new uniforms'],'They called to each other and passes stuck.'],['The lesson of this story is that …','encouragement can help a team',['winning is all that matters','silence is best','netball is silly'],'Praise led to better play.'],['"Passes began to stick" means …','players started catching them',['the ball was glued','the game stopped','the court was muddy'],'They no longer dropped.']]]
+];
+const PQ=PASSG.flatMap(([title,text,qs])=>qs.map(q=>[title,text,...q]));
+const gComp=()=>{const [t,x,q,c,w,why]=V3deal('pass',PQ);return V3C(q,c,w,'Read the passage again and find the sentence that answers it.',why,`<div class="passage"><h3>${t}</h3>${x}</div>`)};
+
+/* ---------- Year 3 and 4 English and science ---------- */
+const gGram=V3bank('gram',[['Yesterday we … to the beach.','went',['go','gone','going'],'"Yesterday" needs the past tense.'],['She has … her lunch.','eaten',['ate','eat','eating'],'After "has" use "eaten".'],['The dogs … barking all night.','were',['was','is','be'],'"Dogs" is plural.'],['Which word is the adverb? "The tortoise walked slowly home."','slowly',['tortoise','walked','home'],'It tells how it walked.'],['I was hungry, … I made a sandwich.','so',['but','or','because'],'"So" shows the result.'],['We stayed inside … it was raining.','because',['so','but','or'],'"Because" gives the reason.'],['Which sentence uses the apostrophe correctly?','The girl\u2019s hat is blue.',['The girls hat\u2019s are blue.','The dog chased it\u2019s tail.','I like banana\u2019s.'],'The hat belongs to the girl.'],['… going to the park after school.','They\u2019re',['Their','There','Theirs'],'They\u2019re means they are.'],['Put … bags over there.','your',['you\u2019re','yore','you'],'"Your" shows belonging.'],['The puppy chased … own tail.','its',['it\u2019s','its\u2019','it is'],'"Its" shows belonging; "it\u2019s" means it is.'],['Which word is a pronoun? "Sam lost her shoe."','her',['Sam','lost','shoe'],'It stands in place of a name.'],['Which sentence is punctuated correctly?','"Wait for me!" called Ana.',['"Wait for me"! called Ana.','Wait for me!" called Ana.','"Wait for me!" Called Ana'],'The mark sits inside the speech marks.'],['"We need eggs milk and flour." What goes after "eggs"?','a comma',['a full stop','a question mark','an apostrophe'],'Commas separate items in a list.'],['He is the … runner in our class.','fastest',['faster','most fast','more faster'],'Comparing more than two uses -est.']],'Read the whole sentence aloud in your head.');
+const VOC=[['enormous','huge','tiny'],['ancient','very old','brand new'],['generous','giving','stingy'],['timid','shy','bold'],['rapid','quick','slow'],['fragile','breakable','sturdy'],['scarce','rare','plentiful'],['commence','begin','finish'],['permit','allow','forbid'],['expand','grow','shrink'],['conceal','hide','reveal'],['cautious','careful','reckless'],['victory','win','defeat'],['arrive','reach','depart'],['accurate','correct','wrong'],['brief','short','lengthy'],['vacant','empty','crowded'],['assist','help','hinder']];
+const gVoc=()=>{const [w,s,a]=V3deal('voc',VOC),op=R(0,1),oth=shuffle(VOC.filter(x=>x[0]!==w)).slice(0,2).map(x=>x[op?2:1]);
+  return V3C(op?`Which word means the opposite of "${w}"?`:`Which word means nearly the same as "${w}"?`,op?a:s,[op?s:a,...oth],op?'Think what it means, then flip it.':'Try each word in a sentence.',`"${w}" means ${s}; the opposite is ${a}.`)};
+const gMatter=V3bank('matter',[['Water turning into ice is called …','freezing',['melting','boiling','evaporating'],'Liquid to solid is freezing.'],['A puddle dries up in the sun. This is …','evaporation',['condensation','freezing','melting'],'Liquid becomes water vapour.'],['Drops form on a cold glass. This is …','condensation',['evaporation','melting','boiling'],'Vapour cools into liquid.'],['Which is a gas?','steam',['ice','juice','wood'],'Water vapour spreads to fill space.'],['Which keeps its own shape?','a solid',['a liquid','a gas','air'],'Solids hold their shape.'],['At what temperature does pure water freeze?','0 °C',['100 °C','50 °C','10 °C'],'Water freezes at 0 °C.'],['At sea level, water boils at …','100 °C',['0 °C','37 °C','200 °C'],'Water boils at 100 °C.'],['Melting chocolate is a change that …','can be reversed',['can never be reversed','makes a new gas','burns it'],'It sets again when cooled.']],'Think solid, liquid or gas.');
+const gLife=V3bank('life',[['Most plants make their food in their …','leaves',['roots','petals','seeds'],'Leaves use sunlight to make food.'],['An animal that eats only plants is a …','herbivore',['carnivore','omnivore','producer'],'Herbivores eat plants.'],['In a food chain, plants are …','producers',['consumers','predators','decomposers'],'They produce their own food.'],['Which is a decomposer?','fungus',['eagle','grass','kangaroo'],'Fungi break down dead things.'],['A platypus is a mammal that …','lays eggs',['has feathers','breathes with gills','has six legs'],'It is a monotreme.'],['How many legs does an adult insect have?','six',['four','eight','ten'],'Adult insects have six legs.'],['A frog starts life as an egg that hatches into a …','tadpole',['joey','caterpillar','chick'],'Eggs hatch into tadpoles.'],['Which of these carries pollen between flowers?','bees',['rocks','roots','fish'],'Bees pollinate.']],'Picture the living thing and what it does.');
+const gForce=V3bank('force',[['What slows a ball rolling across grass?','friction',['light','sound','colour'],'Rubbing surfaces make friction.'],['Which surface gives the least friction?','smooth ice',['carpet','sand','gravel'],'Smooth surfaces rub less.'],['Which is a non-contact force?','magnetism',['kicking','pushing a door','pulling a rope'],'A magnet pulls without touching.'],['What pulls a dropped spoon down?','gravity',['friction','wind','magnetism'],'Gravity pulls toward Earth.'],['Two north poles of magnets will …','push apart',['stick together','melt','do nothing'],'Like poles repel.'],['A stronger push on a trolley makes it …','speed up more',['get heavier','change colour','stop'],'More force, more change in speed.']],'Is something touching it or not?');
+const gSpace=V3bank('space',[['Earth spins once in about …','one day',['one week','one month','one year'],'That spin makes day and night.'],['Earth goes around the Sun in about …','one year',['one day','one month','ten years'],'One orbit is a year.'],['The Moon shines because it …','reflects sunlight',['is on fire','makes its own light','is very hot'],'It bounces the Sun\u2019s light.'],['Which of these is a star?','the Sun',['the Moon','Mars','Earth'],'The Sun is our star.'],['Wind and water carrying away worn rock is …','erosion',['condensation','pollination','evaporation'],'Erosion moves worn rock.'],['Which planet is closest to the Sun?','Mercury',['Venus','Mars','Jupiter'],'Mercury is first.'],['Which is the largest planet?','Jupiter',['Saturn','Earth','Neptune'],'Jupiter is biggest.'],['Most of Earth\u2019s surface is covered by …','water',['desert','forest','ice'],'About 70% is water.']],'Picture the Sun, Earth and Moon.');
+
+const V3T=[
+ ['y34','y_place','Place value to 9,999','1000','Thousands, hundreds, tens and ones','#CFE9FF',gPlace4],
+ ['y34','y_add','Big adding and taking','+−','3 and 4 digit sums','#BDF0D6',gAdd4],
+ ['y34','y_mult','Times and share','×÷','2 digit × 1 digit and remainders','#FFD6E8',gMult],
+ ['y34','y_frac','Fraction power','¾','Equal fractions and fractions of amounts','#FFF0B3',gFrac4],
+ ['y34','y_money','Money and change','$','Totals and change','#E9E0FF',gMoney4],
+ ['y34','y_area','Area and perimeter','▭','Rectangles, sides and space','#FFC9C2',gArea],
+ ['y34','y_time','Time puzzles','⏱','Start times, end times and minutes','#C5F1F5',gTime4],
+ ['y34','y_round','Rounding','≈','Nearest 10, 100 and 1,000','#FFE3B8',gRound],
+ ['y34','y_data','Tables of data','▤','Read a table and answer','#D5E0EE',gData4],
+ ['y34','y_gram','Grammar and punctuation','“”','Tense, joining words, apostrophes','#FFD28A',gGram],
+ ['y34','y_voc','Synonyms and antonyms','Aa','Same and opposite meanings','#FFD6E8',gVoc],
+ ['y34','y_matter','Solids, liquids, gases','💧','Changes of state','#BDE7FF',gMatter],
+ ['y34','y_life','Living things','🌿','Food chains and life cycles','#BDF0D6',gLife],
+ ['y34','y_force','Forces','🧲','Push, pull, friction, magnets','#FFF0B3',gForce],
+ ['y34','y_space','Earth and space','🪐','Sun, Moon, planets, erosion','#E9E0FF',gSpace],
+ ['oc','o_reason','Mathematical reasoning','?=','Multi-step word problems','#FFF0B3',gReason],
+ ['oc','o_seq','Number patterns','1·2','Find the next number','#CFE9FF',gSeq],
+ ['oc','o_logic','Logic puzzles','∴','Who, what and what must be true','#E9E0FF',gLogic],
+ ['oc','o_code','Secret codes','A→B','Crack the letter code','#BDF0D6',gCode],
+ ['oc','o_ana','Word analogies','∷','This is to that','#FFD6E8',gAnalogy],
+ ['oc','o_odd','Odd one out','≠','Which does not belong?','#FFC9C2',gOdd],
+ ['oc','o_read','Reading comprehension','📖','Short passages with thinking questions','#FFE3B8',gComp]
+];
+V3T.forEach(([sub,id,name,glyph,desc,tc,gen])=>{TOPICS.push({id,sub,name,glyph,desc,tc,gen});Y3IDS.push(id)});
+SUBS.y34='Year 3 & 4';SUBS.oc='OC Prep';
+DAILY_BLURB.y34='5 Year 3 and 4 challenges from different topics.';
+DAILY_BLURB.oc='5 OC style thinking, reasoning and reading questions.';
+const V3themeSub=themeSub;themeSub=()=>{const t=V3themeSub();return t==='y34'||t==='oc'?'maths':t};
+const V3subBody=subBody;subBody=()=>{const s=SAVE.sub;if(s!=='y34'&&s!=='oc')return V3subBody();
+  const i=s==='oc'?['OC Prep Summit','Thinking skills, mathematical reasoning and reading for the Opportunity Class test. Double carrots!','#E9E0FF']:['Year 3 & 4 Peak','A step up in maths, English and science. Double carrots on everything!','#BDF0D6'];
+  return `<div class="mix subm" style="background-color:${i[2]}"><div><h2>${i[0]}</h2><p>${i[1]}</p></div><button class="btn alt" data-act="start" data-id="mix:${s}">Surprise mix</button></div><h2 class="sec">${SUBS[s]} topics</h2><div class="grid">${TOPICS.filter(t=>t.sub===s).map(tile).join('')}</div>`};
+
+/* ---------- save helpers ---------- */
+const own3=()=>Array.isArray(SAVE.own3)?SAVE.own3:(SAVE.own3=[]);
+const eq3=()=>SAVE.eq3||(SAVE.eq3={});
+function v3toast(t){let el=document.getElementById('toast3');if(!el){el=document.createElement('div');el.id='toast3';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el.tm);el.tm=setTimeout(()=>el.classList.remove('on'),2400)}
+function v3buy(id,price){
+  if(own3().includes(id))return true;
+  if(SAVE.coins<price){snd.no();v3toast(`You need ${V3F(price-SAVE.coins)} more carrots. Keep going!`);return false}
+  SAVE.coins-=price;own3().push(id);persist();snd.fan();return true;
+}
+
+/* ---------- Magic Shop: every purchase changes the app ---------- */
+const MAGIC={
+  theme:{name:'Page looks',list:[['sunset','Sunset sky',300,'🌇'],['ocean','Under the sea',500,'🐠'],['mint','Mint meadow',500,'🍃'],['candy','Candy land',800,'🍭'],['lavender','Lavender dream',1000,'💜'],['stars','Starry galaxy',1800,'🌌'],['rainbow','Rainbow world',2500,'🌈'],['gold','Golden palace',5000,'👑']]},
+  fx:{name:'Answer effects',list:[['hearts','Heart burst',250,'💖'],['carrots','Carrot rain',350,'🥕'],['stars','Star shower',500,'⭐'],['bubbles','Bubble pop',700,'🫧'],['flowers','Flower bloom',900,'🌸'],['unicorn','Unicorn magic',2000,'🦄'],['party','Mega party',3000,'🎉'],['diamonds','Diamond storm',4500,'💎']]},
+  snd:{name:'Winning sounds',list:[['bells','Fairy bells',300,'🔔'],['arcade','Arcade beeps',400,'🕹️'],['space','Space zoom',600,'🚀'],['harp','Royal harp',1500,'🎼']]},
+  title:{name:'Titles by your name',list:[['Number Ninja',200,'🥷'],['Word Wizard',400,'🧙'],['Science Star',600,'🔬'],['Puzzle Boss',900,'🧩'],['Carrot Millionaire',3000,'💰'],['OC Champion',4000,'🏆'],['Legend of the Burrow',8000,'🐇']].map(([n,p,e])=>[n,n,p,e])}
+};
+const FXE={hearts:['💖','💗','💕'],carrots:['🥕'],stars:['⭐','🌟','✨'],bubbles:['🫧','⚪'],flowers:['🌸','🌼','🌷'],unicorn:['🦄','🌈','✨'],party:['🎉','🎈','🎊','🍰'],diamonds:['💎','✨','👑']};
+const V3conf=confetti;
+confetti=(x,y,n=28,spread=240)=>{
+  const e=FXE[eq3().fx];if(!e||calm())return V3conf(x,y,n,spread);
+  for(let i=0;i<Math.min(n,34);i++){
+    const p=document.createElement('i');p.className='cf';p.textContent=pick(e);
+    p.style.cssText=`left:${x}px;top:${y}px;font-style:normal;font-size:${R(18,34)}px`;document.body.appendChild(p);
+    const dx=R(-spread,spread),dy=R(-Math.round(spread*1.1),-50);
+    p.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(1.2) rotate(${R(-90,90)}deg)`,opacity:1,offset:.45},{transform:`translate(${Math.round(dx*1.2)}px,${dy+340}px) scale(.8)`,opacity:0}],{duration:R(1100,1700),easing:'ease-out'}).onfinish=()=>p.remove();
+  }
+};
+const SNDS={bells:[[1047,1319,1568,2093],'sine'],arcade:[[392,523,659,784,1047],'square'],space:[[220,440,880,1760],'sawtooth'],harp:[[523,587,659,784,880,1047],'triangle']};
+const V3yes=snd.yes;
+snd.yes=()=>{const s=SNDS[eq3().snd];if(!s)return V3yes();s[0].forEach((f,i)=>tone(f,i*.07,.22,s[1],s[1]==='square'||s[1]==='sawtooth'?.08:.18))};
+
+function magic(){
+  $v.innerHTML=`<div class="qhead">${mascotBtn('cheer','',false)}${bubble('Welcome to the Magic Shop! Everything here changes your whole app.')}</div>
+  ${Object.entries(MAGIC).map(([k,g])=>`<h2 class="sec shophead">${g.name}</h2><div class="shop">${g.list.map(([id,name,price,em])=>{const has=own3().includes(k+':'+id),on=eq3()[k]===id;
+    return `<div class="shopc${on?' on':''}"><span class="bem" aria-hidden="true">${em}</span><b>${name}</b><button class="btn small${has?' alt':''}" data-act="mbuy" data-k="${k}" data-id="${esc(id)}" data-p="${price}">${on?'Take off':has?'Use':`${icon('carrot')} ${V3F(price)}`}</button></div>`}).join('')}</div>`).join('')}`;
+}
+
+/* ---------- Squishy Shop ---------- */
+const SQSH=[['bun','Bunny','#FFF1F5'],['peach','Peach','#FFB7A1'],['cat','Kitty','#FFD9A8'],['frog','Froggy','#B6E8A4'],['mochi','Mochi','#FFD6E8'],['panda','Panda','#FFFFFF'],['berry','Strawberry','#FF8C94'],['cloud','Cloud','#DCEFFF'],['donut','Donut','#F5C089'],['avo','Avocado','#CDE8A0'],['dump','Dumpling','#FFF3D6'],['octo','Octopus','#D9B8F5'],['star','Star','#FFE27A'],['chick','Chick','#FFF07A'],['toast','Toast','#F2CE93'],['jelly','Jellyfish','#B8E8F0']];
+const SQED=[['classic','',150,40],['glitter','Glitter ',600,60],['galaxy','Galaxy ',1500,80],['gold','Golden Jumbo ',4000,150]];
+const SQ=SQSH.flatMap(([s,n,c],i)=>SQED.map(([e,pre,base,step])=>({id:'sq:'+s+':'+e,s,e,c,name:pre+n,price:base+i*step})));
+const sqById=id=>SQ.find(x=>x.id===id);
+let SQN=0;
+function sqSvg(q){
+  const I='stroke="#22304A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+  /* a fresh gradient id per drawing: the same squishy appears more than once on a page */
+  const uid='sqg'+(++SQN),fill=q.e==='galaxy'||q.e==='gold'?`url(#${uid})`:q.c;
+  const defs=q.e==='galaxy'?`<linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A63F2"/><stop offset=".55" stop-color="#3FA7F5"/><stop offset="1" stop-color="#FF78AD"/></linearGradient>`:q.e==='gold'?`<linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".5" stop-color="#FFC933"/><stop offset="1" stop-color="#E69A00"/></linearGradient>`:'';
+  const P=`fill="${fill}" ${I}`,blob=`<path d="M60 22C94 22 108 50 108 74s-16 34-48 34S12 98 12 74s14-52 48-52z" ${P}/>`;
+  const body={
+    bun:`<ellipse cx="42" cy="26" rx="11" ry="24" ${P}/><ellipse cx="78" cy="26" rx="11" ry="24" ${P}/>${blob}`,
+    peach:`${blob}<path d="M60 22q-6 18 0 32" fill="none" ${I}/><path d="M60 22q10-16 26-10-8 16-26 10z" fill="#7FCB6B" ${I}/>`,
+    cat:`<path d="M22 50L20 10l30 20zM98 50l2-40-30 20z" ${P}/>${blob}`,
+    frog:`<circle cx="36" cy="30" r="16" ${P}/><circle cx="84" cy="30" r="16" ${P}/>${blob}`,
+    mochi:`<path d="M10 92c0-36 18-58 50-58s50 22 50 58c0 18-100 18-100 0z" ${P}/>`,
+    panda:`<circle cx="26" cy="32" r="15" fill="#22304A"/><circle cx="94" cy="32" r="15" fill="#22304A"/>${blob}<ellipse cx="41" cy="66" rx="12" ry="14" fill="#C7D0E0"/><ellipse cx="79" cy="66" rx="12" ry="14" fill="#C7D0E0"/>`,
+    berry:`<path d="M60 112C28 96 12 72 14 50c2-18 24-24 46-16 22-8 44-2 46 16 2 22-14 46-46 62z" ${P}/><path d="M36 30l14 2 10-18 10 18 14-2-12 14H48z" fill="#5DB85D" ${I}/>`,
+    cloud:`<path d="M30 100c-26 0-26-38 0-36-4-30 36-40 46-16 22-12 44 8 30 28 18 6 10 24-8 24z" ${P}/>`,
+    donut:`${blob}<path d="M18 66c2-30 24-40 42-40s40 10 42 40c-10 12-18-4-28 6s-20-6-30 2-18-6-26-8z" fill="#FF9EC4" ${I}/><circle cx="60" cy="44" r="9" fill="#FFF9EA" ${I}/>`,
+    avo:`<path d="M60 10c22 0 24 30 36 50s4 52-36 52-48-32-36-52S38 10 60 10z" ${P}/><circle cx="60" cy="92" r="14" fill="#B5773E" ${I}/>`,
+    dump:`<path d="M8 90c0-30 24-48 38-56q14-22 28 0c14 8 38 26 38 56 0 20-104 20-104 0z" ${P}/><path d="M46 38q4 8 0 14M60 30v18M74 38q-4 8 0 14" fill="none" ${I}/>`,
+    octo:`<path d="M20 70C20 38 36 18 60 18s40 20 40 52c0 12 14 22 4 30s-14-6-18 0-4 14-13 10-7-12-13-12-4 8-13 12-9-4-13-10-8 8-18 0 4-18 4-30z" ${P}/>`,
+    star:`<path d="M60 8l16 33 36 5-26 25 6 36-32-17-32 17 6-36L8 46l36-5z" ${P}/>`,
+    chick:`<path d="M52 24q4-16 14-16-4 8 2 14" fill="none" ${I}/>${blob}`,
+    toast:`<path d="M24 110V58C4 46 14 18 40 22q20-10 40 0c26-4 36 24 16 36v52z" ${P}/>`,
+    jelly:`<path d="M14 68C14 34 34 18 60 18s46 16 46 50z" ${P}/><path d="M28 70q-8 18 2 38M48 70q8 18-2 40M72 70q-8 18 2 40M92 70q8 18-2 38" fill="none" ${I}/>`
+  }[q.s];
+  const low=q.s==='jelly'?-18:q.s==='avo'?-14:0;
+  const face=`<g transform="translate(0,${low})"><circle cx="42" cy="66" r="6" fill="#22304A"/><circle cx="78" cy="66" r="6" fill="#22304A"/><circle cx="44" cy="64" r="2" fill="#fff"/><circle cx="80" cy="64" r="2" fill="#fff"/><path d="M52 76q8 9 16 0" fill="none" ${I}/><ellipse cx="31" cy="77" rx="7" ry="4" fill="#FF78AD" opacity=".6"/><ellipse cx="89" cy="77" rx="7" ry="4" fill="#FF78AD" opacity=".6"/></g>`;
+  const spark=q.e==='classic'?'':[[20,42],[100,54],[36,98],[90,94],[60,38]].map(([x,y])=>`<path d="M${x} ${y-6}l2 4 5 2-5 2-2 4-2-4-5-2 5-2z" fill="#fff"/>`).join('');
+  const crown=q.e==='gold'?`<path d="M42 22l-4-20 12 9 10-11 10 11 12-9-4 20z" fill="#FFC933" ${I}/>`:'';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true" overflow="visible"><defs>${defs}</defs>${body}${face}${spark}${crown}</svg>`;
+}
+let SQF='classic';
+function squish(){
+  const mine=own3().filter(x=>sqById(x)),buddy=sqById(eq3().sq)||sqById(mine[mine.length-1]);
+  $v.innerHTML=`<section class="card sqstage"><div class="ptop"><h2>Squishy Shop</h2><span class="lvl">${mine.length} / ${SQ.length} collected</span></div>
+  ${buddy?`<button class="sqbig" id="sqbig" aria-label="Squish ${buddy.name}">${sqSvg(buddy)}</button><p class="sqname">${buddy.name}</p><p class="sub">Tap to squish. Drag to stretch! Squishes: <b id="sqn">${(SAVE.st||{}).squish||0}</b></p>`:'<p class="sub">Buy your first squishy below, then squish it here!</p>'}</section>
+  ${mine.length?`<h2 class="sec shophead">Your shelf</h2><div class="sqshelf">${mine.map(id=>{const q=sqById(id);return `<button class="sqmini${buddy&&buddy.id===id?' on':''}" data-act="sqpick" data-id="${id}" aria-label="Play with ${q.name}">${sqSvg(q)}</button>`}).join('')}</div>`:''}
+  <div class="gtabs">${SQED.map(([e,p])=>`<button class="gtab${SQF===e?' on':''}" data-act="sqf" data-f="${e}">${p.trim()||'Classic'}</button>`).join('')}</div>
+  <div class="shop sqgrid">${SQ.filter(q=>q.e===SQF).map(q=>{const has=own3().includes(q.id);return `<div class="shopc${has?' on':''}"><span class="sqp">${sqSvg(q)}</span><b>${q.name}</b><button class="btn small${has?' alt':''}" data-act="${has?'sqpick':'sqbuy'}" data-id="${q.id}">${has?'Squish':`${icon('carrot')} ${V3F(q.price)}`}</button></div>`}).join('')}</div>`;
+  const b=document.getElementById('sqbig');if(b)sqHandlers(b);
+}
+function sqHandlers(b){
+  let st=null;
+  const end=()=>{if(!st)return;st=null;const from=b.style.transform||'scale(1.25,.72)';b.style.transform='';
+    if(!calm())b.animate([{transform:from},{transform:'scale(.82,1.2)'},{transform:'scale(1.12,.9)'},{transform:'scale(.95,1.05)'},{transform:'scale(1)'}],{duration:700,easing:'ease-out'});
+    tone(420,0,.18,'sine',.2,760);
+    SAVE.st=SAVE.st||{};SAVE.st.squish=(SAVE.st.squish||0)+1;persist();const n=document.getElementById('sqn');if(n)n.textContent=SAVE.st.squish;
+    if(SAVE.st.squish%25===0)confettiAt(b,30)};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}st={x:e.clientX,y:e.clientY};b.style.transform='scale(1.25,.72)';tone(300,0,.14,'sine',.2,140)});
+  b.addEventListener('pointermove',e=>{if(!st)return;const c=v=>Math.max(-140,Math.min(140,v)),dx=c(e.clientX-st.x),dy=c(e.clientY-st.y);b.style.transform=`translate(${dx*.3}px,${dy*.3}px) scale(${1.2+Math.abs(dx)/300-Math.abs(dy)/600},${.78+Math.abs(dy)/300-Math.abs(dx)/600})`});
+  b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();st={x:0,y:0};end()}});
+}
+
+/* ---------- Lesson Library ---------- */
+const LESS=[
+ ['y_place','Place value',['Each place is worth 10 times the place to its right.','In 4,725: the 4 means 4,000, the 7 means 700, the 2 means 20, the 5 means 5.','To add 100, change the hundreds digit.']],
+ ['y_add','Adding big numbers',['Line up ones under ones, tens under tens.','Start at the ones. If a column makes 10 or more, carry 1 to the next.','Example: 348 + 275. Ones 13, write 3 carry 1. Tens 12, write 2 carry 1. Hundreds 6. Answer 623.']],
+ ['y_mult','Split to multiply',['Break the big number into tens and ones.','47 × 6 = 40 × 6 + 7 × 6.','240 + 42 = 282.']],
+ ['y_frac','Fractions',['The bottom number says how many equal parts. The top says how many you take.','3/4 of 20: one quarter is 5, so three quarters is 15.','Multiply top and bottom by the same number and the fraction stays equal: 1/2 = 3/6.']],
+ ['y_area','Area and perimeter',['Perimeter is the walk around the edge: add all sides.','Area is the space inside: length × width.','A 5 m by 3 m room: perimeter 16 m, area 15 square metres.']],
+ ['y_round','Rounding',['Find the place you are rounding to.','Look one digit to the right. 5 or more goes up, 4 or less stays.','3,462 to the nearest hundred is 3,500.']],
+ ['y_gram','Apostrophes',['An apostrophe can show belonging: the dog\u2019s bone.','It can show a missing letter: do not becomes don\u2019t.','its shows belonging. it\u2019s means it is.']],
+ ['o_reason','Work backwards',['When you know the end, undo each step in reverse order.','"Times 3, then add 4, get 19": take away 4 to get 15, divide by 3 to get 5.','Check by doing the steps forwards.']],
+ ['o_seq','Crack a pattern',['Write the jump between each pair of numbers.','If jumps are the same, keep adding. If they grow, see how they grow.','Still stuck? Look at every second number: two patterns may take turns.']],
+ ['o_logic','Logic puzzles',['Read every clue once before you answer.','Make a line or a table and cross off what cannot be true.','"Must be true" means true every single time, not just maybe.']],
+ ['o_read','Reading like a detective',['Read the question, then hunt for the sentence that answers it.','For "how does someone feel", look at what the person does.','Rule out choices the passage never says.']],
+ ['o_ana','Analogies',['Say the link between the first pair as a sentence.','"A bird lives in a nest."','Use the same sentence for the second pair: "A bee lives in a …" hive.']]
+];
+function lib(){
+  $v.innerHTML=`<div class="qhead">${mascotBtn('think','',false)}${bubble('Pick a lesson. Learn the trick, then practise it!')}</div>
+  ${LESS.map(([tid,name,steps],i)=>`<section class="card lesson3"><button class="lhead" data-act="lopen" data-i="${i}" aria-expanded="${S.lopen===i}"><span>${name}</span><span aria-hidden="true">${S.lopen===i?'−':'+'}</span></button>${S.lopen===i?`<ol class="steps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="actions"><button class="btn" data-act="start" data-id="${tid}">Practise this</button><button class="btn alt small" data-act="say3" data-i="${i}">Read to me</button></div>`:''}</section>`).join('')}`;
+}
+
+/* ---------- four new games ---------- */
+function gameBubble(el){
+  const C=['#FF6B5E','#FFC933','#2DBE7B','#3FA7F5','#8A63F2'],W=8,H=9;let g=Array.from({length:W*H},()=>R(0,4)),score=0;
+  el.innerHTML=`<div class="gscore">Score: <b id="gs">0</b> <span class="sub">Best: ${SAVE.hi.bubble||0}</span></div><div class="bgrid" id="bg"></div><p class="sub">Tap two or more bubbles of the same colour. Bigger groups score much more!</p>`;
+  const bg=el.querySelector('#bg'),draw=()=>{bg.innerHTML=g.map((c,i)=>`<button class="bub3" style="--bc:${C[c]}" data-i="${i}" aria-label="bubble colour ${c+1}"></button>`).join('')};
+  bg.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const s=+b.dataset.i,c=g[s],seen=new Set([s]),q=[s];
+    while(q.length){const i=q.pop(),x=i%W;[x>0?i-1:-1,x<W-1?i+1:-1,i-W,i+W].forEach(j=>{if(j>=0&&j<W*H&&!seen.has(j)&&g[j]===c){seen.add(j);q.push(j)}})}
+    if(seen.size<2){snd.tap();return}
+    const n=seen.size;score+=n*(n-1);tone(300+n*60,0,.15,'sine',.2,800);if(n>=5)confettiAt(b,n*3,120);
+    for(let x=0;x<W;x++){const col=[];for(let y=H-1;y>=0;y--){const i=y*W+x;if(!seen.has(i))col.push(g[i])}while(col.length<H)col.push(R(0,4));for(let y=H-1;y>=0;y--)g[y*W+x]=col[H-1-y]}
+    el.querySelector('#gs').textContent=score;hiSet('bubble',score);draw()};
+  draw();
+}
+function gameStack(el){
+  el.innerHTML=`<div class="gscore">Blocks: <b id="gs">0</b> <span class="sub">Best: ${SAVE.hi.stack||0}</span></div><canvas id="stk" class="arena" width="360" height="420" aria-label="Tap to drop the block"></canvas>`;
+  const cv=el.querySelector('#stk'),x=cv.getContext('2d'),col=['#FF78AD','#FFC933','#2DBE7B','#3FA7F5','#8A63F2','#FF6B5E'];
+  let st,cur,dir,over,n;
+  const reset=()=>{st=[{x:90,w:180}];n=0;over=false;dir=1;cur={x:0,w:180};el.querySelector('#gs').textContent=0};
+  const draw=()=>{x.clearRect(0,0,360,420);const top=Math.max(0,st.length-11);x.strokeStyle='#22304A';x.lineWidth=3;
+    st.slice(top).forEach((b,i)=>{x.fillStyle=col[(i+top)%6];x.fillRect(b.x,420-(i+1)*32,b.w,30);x.strokeRect(b.x,420-(i+1)*32,b.w,30)});
+    if(!over){const y=420-(st.length-top+1)*32;x.fillStyle=col[st.length%6];x.fillRect(cur.x,y,cur.w,30);x.strokeRect(cur.x,y,cur.w,30)}else{x.fillStyle='#22304A';x.font='800 28px sans-serif';x.textAlign='center';x.fillText('Tap to play again',180,40)}};
+  const loop=()=>{if(!over){cur.x+=dir*Math.min(7,2.4+n*.12);if(cur.x+cur.w>=360){cur.x=360-cur.w;dir=-1}if(cur.x<=0){cur.x=0;dir=1}}draw();G.raf=requestAnimationFrame(loop)};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(over){reset();return}const p=st[st.length-1];let a=Math.max(cur.x,p.x),b=Math.min(cur.x+cur.w,p.x+p.w);
+    if(b-a<=2){over=true;snd.boing();return}
+    if(Math.abs(cur.x-p.x)<5){a=p.x;b=p.x+p.w;tone(900,0,.2,'triangle',.2)}else tone(500,0,.1,'triangle',.18);
+    st.push({x:a,w:b-a});n++;cur={x:dir>0?0:360-(b-a),w:b-a};el.querySelector('#gs').textContent=n;hiSet('stack',n);if(n%5===0)confettiAt(cv,30)});
+  reset();loop();
+}
+function gameMerge(el){
+  let g,score;const EM={2:'#FFF3D6',4:'#FFE3B8',8:'#FFC27A',16:'#FF9A3C',32:'#FF6B5E',64:'#FF78AD',128:'#B79CFF',256:'#3FA7F5',512:'#2DBE7B',1024:'#FFC933',2048:'#FFC933'};
+  el.innerHTML=`<div class="gscore">Score: <b id="gs">0</b> <span class="sub">Best: ${SAVE.hi.merge||0}</span></div><div class="m4" id="m4"></div><div class="actions">${[['l','◀'],['u','▲'],['d','▼'],['r','▶']].map(([d,s])=>`<button class="btn alt small" data-d="${d}" aria-label="Move ${d}">${s}</button>`).join('')}<button class="btn small" data-d="n">New game</button></div><p class="sub">Slide to join two matching numbers and double them.</p>`;
+  const m=el.querySelector('#m4'),draw=()=>{m.innerHTML=g.map(v=>`<div class="m4c" style="--mc:${EM[v]||'#fff'}">${v||''}</div>`).join('');el.querySelector('#gs').textContent=score};
+  const add=()=>{const f=g.map((v,i)=>v?-1:i).filter(i=>i>=0);if(f.length)g[pick(f)]=Math.random()<.9?2:4};
+  const reset=()=>{g=Array(16).fill(0);score=0;add();add();draw()};
+  const move=d=>{if(d==='n'){reset();return}const at=(i,j)=>d==='l'?i*4+j:d==='r'?i*4+3-j:d==='u'?j*4+i:(3-j)*4+i;let moved=false;
+    for(let i=0;i<4;i++){const r=[0,1,2,3].map(j=>g[at(i,j)]).filter(Boolean),o=[];for(let k=0;k<r.length;k++){if(r[k]===r[k+1]){o.push(r[k]*2);score+=r[k]*2;k++}else o.push(r[k])}
+      [0,1,2,3].forEach(j=>{const v=o[j]||0;if(g[at(i,j)]!==v)moved=true;g[at(i,j)]=v})}
+    if(moved){add();tone(440,0,.08,'sine',.14);hiSet('merge',score);draw()}};
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>move(b.dataset.d));
+  let s=null;m.addEventListener('pointerdown',e=>{s=[e.clientX,e.clientY];try{m.setPointerCapture(e.pointerId)}catch(_){}});
+  m.addEventListener('pointerup',e=>{if(!s)return;const dx=e.clientX-s[0],dy=e.clientY-s[1];s=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?dx>0?'r':'l':dy>0?'d':'u')});
+  reset();
+}
+function gameSays(el){
+  const C=['#FF6B5E','#FFC933','#2DBE7B','#3FA7F5'],F=[330,392,494,587];let seq=[],at=0,busy=true;
+  el.innerHTML=`<div class="gscore">Round: <b id="gs">0</b> <span class="sub">Best: ${SAVE.hi.says||0}</span></div><div class="says">${C.map((c,i)=>`<button class="pad4" style="--pc:${c}" data-i="${i}" aria-label="Pad ${i+1}"></button>`).join('')}</div><div class="actions"><button class="btn" id="go4">Start</button></div>`;
+  const pads=[...el.querySelectorAll('.pad4')],go=el.querySelector('#go4'),lit=i=>{pads[i].classList.add('lit');tone(F[i],0,.3,'triangle',.22);gTimer(()=>pads[i].classList.remove('lit'),320)};
+  const round=()=>{busy=true;at=0;seq.push(R(0,3));el.querySelector('#gs').textContent=seq.length;seq.forEach((p,k)=>gTimer(()=>lit(p),600+k*520));gTimer(()=>busy=false,600+seq.length*520)};
+  go.onclick=()=>{seq=[];go.disabled=true;round()};
+  pads.forEach(p=>p.onclick=()=>{if(busy)return;const i=+p.dataset.i;lit(i);
+    if(i!==seq[at]){busy=true;snd.no();go.disabled=false;go.textContent='Play again';return}
+    if(++at===seq.length){hiSet('says',seq.length);busy=true;gTimer(round,500)}});
+}
+GAMES.push(
+  {id:'bubble',name:'Bubble Burst',tag:'Pop big groups of bubbles.',fn:gameBubble},
+  {id:'stack',name:'Carrot Stack',tag:'Tap to drop each block. Build it high!',fn:gameStack},
+  {id:'merge',name:'Carrot Merge',tag:'Join matching numbers and reach 2048.',fn:gameMerge},
+  {id:'says',name:'Cookie Says',tag:'Watch the colours, then copy them.',fn:gameSays}
+);
+
+/* ---------- views, home, effects ---------- */
+const V3V={magic,squish,lib};
+function v3decorate(){
+  const look=eq3().theme;if(look)document.documentElement.dataset.look=look;else delete document.documentElement.dataset.look;
+  if(S.view!=='home')return;
+  const rank=$v.querySelector('.rank');if(!rank)return;
+  const t=eq3().title;if(t)rank.querySelector('h2').insertAdjacentHTML('afterend',`<span class="lvl">${esc(t)}</span>`);
+  const b=sqById(eq3().sq)||SQ[0];
+  rank.insertAdjacentHTML('afterend',`<nav class="worlds" aria-label="Places to visit">
+    ${[['squish','Squishy Shop',sqSvg(b),'#FFD6E8',`${SQ.length} squishies to collect`],['magic','Magic Shop','<span>✨</span>','#E9E0FF','Looks, effects, sounds'],['lib','Lesson Library','<span>📚</span>','#BDF0D6','Learn the trick first']].map(([v,n,art,c,d])=>`<button class="world" style="--tc:${c}" data-act="go3" data-v="${v}"><span class="wart" aria-hidden="true">${art}</span><b>${n}</b><small>${d}</small></button>`).join('')}</nav>`);
+}
+const V3render=render;
+render=()=>{
+  const own=V3V[S.view];
+  if(own){applyTheme();renderTop();stopGame();clearInterval(SPT);SPT=0;own()}else V3render();
+  v3decorate();
+};
+function flyCarrots(){
+  const to=document.querySelector('#top [data-act="burrow"]'),from=$v.querySelector('.ansbox')||$v.querySelector('.opt.right')||$v.querySelector('.fb');
+  if(!to||!from||calm())return;const a=from.getBoundingClientRect(),z=to.getBoundingClientRect();
+  for(let i=0;i<6;i++){const p=document.createElement('i');p.className='cf';p.textContent='🥕';p.style.cssText=`left:${a.left+a.width/2}px;top:${a.top}px;font-style:normal;font-size:28px`;document.body.appendChild(p);
+    p.animate([{transform:'translate(0,0)'},{transform:`translate(${R(-80,80)}px,${R(-90,-30)}px)`,offset:.3},{transform:`translate(${z.left-a.left-a.width/2+20}px,${z.top-a.top}px) scale(.6)`,opacity:.8}],{duration:800+i*70,easing:'ease-in'}).onfinish=()=>{p.remove();tone(900+i*80,0,.06,'sine',.1)}}
+}
+function banner(t){if(calm())return;const d=document.createElement('div');d.className='combo3';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+const V3settle=settle;
+settle=ok=>{V3settle(ok);if(!ok)return;flyCarrots();const n=S.streak,m={3:'Combo x3!',5:'SUPER x5!',7:'AMAZING x7!',10:'LEGENDARY x10!'}[n];if(m){banner(m);if(n>=5)rain()}};
+
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,y=window.scrollY;
+  const again=()=>{render();window.scrollTo(0,y)};
+  if(a==='go3'){S.view=b.dataset.v;S.lopen=null;snd.tap();render();window.scrollTo(0,0)}
+  else if(a==='mbuy'){const k=b.dataset.k,id=b.dataset.id;if(!v3buy(k+':'+id,+b.dataset.p))return;eq3()[k]=eq3()[k]===id?'':id;persist();again();if(eq3()[k]){if(k==='snd')snd.yes();rain()}}
+  else if(a==='sqbuy'){const q=sqById(b.dataset.id);if(!v3buy(q.id,q.price))return;eq3().sq=q.id;persist();render();window.scrollTo(0,0);rain()}
+  else if(a==='sqpick'){eq3().sq=b.dataset.id;persist();snd.tap();render();window.scrollTo(0,0)}
+  else if(a==='sqf'){SQF=b.dataset.f;snd.tap();again()}
+  else if(a==='lopen'){const i=+b.dataset.i;S.lopen=S.lopen===i?null:i;snd.tap();again()}
+  else if(a==='say3')speakText(LESS[+b.dataset.i][2].join(' '));
+});
+
 S.sync='ok';
 if(AUTH&&!PROF.active)bootLoad();
 else if(AUTH){syncPull()}
