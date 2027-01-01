@@ -3828,12 +3828,45 @@ const BB=[
     what:'Finish a round with most answers right to get bonus carrots.',perk:l=>`+${3*l} bonus carrots after a good round and crops give ${l*10}% more`,up:'Everything is blooming!'},
   {id:'plots',name:'More Garden Plots',glyph:'🪴',max:6,costs:[30,60,100,160,240,360],what:'Room to plant more crops at once.',perk:l=>`${3+l} plots to plant in`,up:'More room to grow!'},
   {id:'bridge',name:'Rainbow Bridge',glyph:'🌈',max:1,costs:[200],
-    what:'Just for fun! A rainbow over the whole garden.',perk:()=>'Makes the garden extra pretty',up:'So colourful!'}
+    what:'Just for fun! A rainbow over the whole garden.',perk:()=>'Makes the garden extra pretty',up:'So colourful!'},
+  {id:'fence',name:'Picket Fence',glyph:'🚧',max:2,costs:[70,150],what:'A neat little fence around the garden.',perk:l=>l>1?'A golden-topped fence':'A white picket fence',up:'So neat!'},
+  {id:'beds',name:'Flower Beds',glyph:'🌷',max:3,costs:[80,140,220],what:'Rows of tulips in the garden.',perk:l=>`${l*4} tulips`,up:'They smell lovely!'},
+  {id:'lights',name:'Fairy Lights',glyph:'✨',max:2,costs:[90,180],what:'Twinkly lights over the garden.',perk:l=>l>1?'Two strings of lights':'One string of lights',up:'Twinkle twinkle!'},
+  {id:'fly',name:'Butterfly Friends',glyph:'🦋',max:3,costs:[100,170,260],what:'Butterflies come to visit.',perk:l=>`${l*2} butterflies`,up:'Flutter flutter!'},
+  {id:'gnome',name:'Gnome Family',glyph:'🍄',max:3,costs:[110,190,280],what:'Friendly gnomes guard the carrots.',perk:l=>`${l} gnome${l>1?'s':''}`,up:'Hello, little gnome!'},
+  {id:'picnic',name:'Picnic Blanket',glyph:'🧺',max:1,costs:[120],what:'A cosy spot for a snack.',perk:()=>'A picnic for Cookie',up:'Snack time!'},
+  {id:'hive',name:'Beehive',glyph:'🐝',max:2,costs:[130,230],what:'Busy bees buzz about.',perk:l=>`${l*3} bees`,up:'Buzz buzz!'},
+  {id:'pond',name:'Duck Pond',glyph:'🦆',max:3,costs:[150,250,400],what:'A splashy pond with ducks.',perk:l=>`A pond with ${l} duck${l>1?'s':''}`,up:'Quack quack!'},
+  {id:'orchard',name:'Apple Orchard',glyph:'🍎',max:3,costs:[200,320,450],what:'Apple trees on the hill.',perk:l=>`${l} apple tree${l>1?'s':''}`,up:'Juicy apples!'},
+  {id:'balloon',name:'Hot Air Balloon',glyph:'🎈',max:1,costs:[500],what:'A big balloon floating above the garden.',perk:()=>'A balloon in the sky',up:'Up, up and away!'},
+  {id:'fount',name:'Golden Fountain',glyph:'⛲',max:1,costs:[600],what:'The fanciest thing a garden can have.',perk:()=>'A sparkling golden fountain',up:'So shiny!'}
 ];
+/* repeatable: one flower per buy, so spare carrots always have somewhere to go */
+const FLOWER_COST=5;
+const blooms=()=>Math.max(0,((SAVE.bb||{}).lv||{}).blooms|0);
 function bbLv(id){return Math.max(0,Math.min(9,((SAVE.bb||{}).lv||{})[id]|0))}
 const bbDone=id=>((SAVE.bb||{}).got||{})[id]===todayTag();
 const bbReady=()=>BB.filter(p=>p.daily&&bbLv(p.id)&&!bbDone(p.id));
 const maxPets=()=>3+bbLv('tree');
+function gardenExtras(){
+  const L=bbLv,n=k=>Array.from({length:k},(_,i)=>i),c=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${e}/>`;
+  const flower=(x,y,col)=>`<path d="M${x} ${y} v7" stroke="#2F8F55" stroke-width="1.6"/>`+c(x,y,3.4,col,' stroke-width="1.4"')+c(x,y,1.2,'#FFE08A',' stroke="none"');
+  let back='',front='';
+  if(L('balloon'))back+=`<path d="M196 66 L202 82 M220 66 L214 82" fill="none" stroke-width="1.6"/><ellipse cx="208" cy="44" rx="22" ry="25" fill="#FF6B5E"/><path d="M208 19 Q192 44 208 69 Q224 44 208 19Z" fill="#FFC933"/><rect x="201" y="82" width="14" height="10" rx="2" fill="#B5773E"/>`;
+  n(L('orchard')).forEach(i=>{const x=[160,240,382][i];back+=`<rect x="${x-3}" y="140" width="6" height="22" fill="#8B5E3C"/>`+c(x,132,15,'#3FA85B')+c(x-6,129,3,'#FF4F4F',' stroke-width="1.4"')+c(x+6,134,3,'#FF4F4F',' stroke-width="1.4"')+c(x,140,3,'#FF4F4F',' stroke-width="1.4"')});
+  if(L('fence'))back+=n(21).map(i=>`<path d="M${6+i*19} 180 v-13 l4 -5 l4 5 v13z" fill="#fff" stroke-width="1.6"/>`+(L('fence')>1?c(10+i*19,161,2.4,'#FFC933',' stroke-width="1.2"'):'')).join('')+'<path d="M2 173 H398" stroke-width="2"/>';
+  n(L('lights')).forEach(k=>{const y=60+k*22;back+=`<path d="M70 ${y} Q200 ${y+30} 336 ${y}" fill="none" stroke-width="1.4"/>`+n(11).map(i=>{const t=(i+.5)/11;return c(+(70+266*t).toFixed(1),+(y+60*t*(1-t)+4).toFixed(1),3.2,['#FFE08A','#FF78AD','#8FD3FF'][(i+k)%3],' stroke-width="1.2"')}).join('')});
+  n(Math.min(30,blooms())).forEach(i=>{front+=flower(10+(i*67)%380,174+(i*11)%14,['#FF78AD','#fff','#FFC933','#8A63F2','#FF6B5E'][i%5])});
+  if(L('fount'))front+=`<ellipse cx="378" cy="196" rx="18" ry="6" fill="#FFC933"/><rect x="374" y="174" width="8" height="20" fill="#FFC933"/><ellipse cx="378" cy="174" rx="11" ry="4" fill="#FFC933"/><path d="M378 172 V160 M378 162 Q368 158 366 170 M378 162 Q388 158 390 170" fill="none" stroke="#3FA7F5" stroke-width="2.4"/>`;
+  if(L('pond'))front+=`<ellipse cx="256" cy="196" rx="28" ry="9" fill="#8FD3FF"/>`+n(L('pond')).map(i=>{const x=240+i*15;return `<ellipse cx="${x}" cy="194" rx="6" ry="4" fill="#FFD21F" stroke-width="1.4"/>`+c(x+4,189,3,'#FFD21F',' stroke-width="1.4"')+`<path d="M${x+7} 189 l4 1 l-4 2z" fill="#FF9A3C" stroke-width="1"/>`}).join('');
+  if(L('picnic'))front+=`<path d="M132 192 h34 l6 10 h-46z" fill="#FF6B5E"/><path d="M143 192 l-3 10 M155 192 l3 10 M129 197 h40" stroke="#fff" stroke-width="2"/>`+c(150,193,4,'#F6D9B0',' stroke-width="1.4"');
+  n(L('beds')*4).forEach(i=>{front+=flower(i<6?92+i*8:296+(i-6)*8,190+(i%2)*3,['#FF4F6B','#C9AEFF','#FF9A3C'][i%3])});
+  n(L('gnome')).forEach(i=>{const x=[302,316,60][i];front+=`<path d="M${x-5} 200 v-7 h10 v7z" fill="#3FA7F5" stroke-width="1.4"/>`+c(x,190,4.4,'#F6C9A0',' stroke-width="1.4"')+`<path d="M${x-6} 188 L${x} 175 L${x+6} 188z" fill="#FF4F4F" stroke-width="1.4"/><path d="M${x-4} 192 Q${x} 200 ${x+4} 192z" fill="#fff" stroke-width="1"/>`});
+  if(L('hive'))front+=`<path d="M360 150 q0-18 13-18 t13 18z" fill="#FFC933"/><path d="M362 144 h22 M365 138 h16" stroke-width="1.4"/>`+c(373,146,3,'#3a2a1c',' stroke="none"')+n(L('hive')*3).map(i=>{const x=[348,358,392,340,366,388][i],y=[128,116,122,142,104,108][i];return `<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="#FFD21F" stroke-width="1.2"/><path d="M${x} ${y-3} v6" stroke-width="1.4"/><ellipse cx="${x}" cy="${y-4}" rx="2.6" ry="1.8" fill="#fff" stroke-width=".8"/>`}).join('');
+  n(L('fly')*2).forEach(i=>{const x=[120,282,60,312,150,258][i],y=[96,92,52,62,40,110][i],col=['#FF78AD','#8A63F2','#FF9A3C'][i%3];front+=`<ellipse cx="${x-4}" cy="${y}" rx="4.5" ry="3.4" fill="${col}" stroke-width="1.2"/><ellipse cx="${x+4}" cy="${y}" rx="4.5" ry="3.4" fill="${col}" stroke-width="1.2"/><path d="M${x} ${y-4} v8" stroke-width="2"/>`});
+  const g=x=>`<g stroke="#22304A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${x}</g>`;
+  return {back:g(back),front:g(front)};
+}
 function groundsSvg(){
   const I='#22304A',L=bbLv,op=id=>L(id)?1:.28;
   const cook=mascot('happy').replace('<svg viewBox="0 0 120 130" aria-hidden="true">','<svg x="176" y="122" width="48" height="52" viewBox="0 0 120 130" overflow="visible">');
@@ -3841,13 +3874,14 @@ function groundsSvg(){
   const sails=(c)=>[0,90,180,270].map(r=>`<rect x="-3" y="-38" width="9" height="32" rx="2" fill="${c}" transform="rotate(${r})"/>`).join('');
   const crots=[];const n=L('patch')*4;
   for(let i=0;i<20;i++){const x=34+i*17.6;crots.push(i<n?`<path d="M${x} 210 L${x-4} 198 L${x+4} 198Z" fill="#FF9A3C" stroke-width="1.6"/><path d="M${x} 198 Q${x-5} 191 ${x-3} 188 M${x} 198 Q${x+5} 191 ${x+3} 188 M${x} 198 V189" fill="none" stroke="#3FA85B" stroke-width="2"/>`:`<ellipse cx="${x}" cy="209" rx="4" ry="2" fill="#6E4A2E" stroke="none"/>`)}
-  const th=L('tree'),gh=L('green'),wl=L('well');
+  const th=L('tree'),gh=L('green'),wl=L('well'),ex=gardenExtras();
   return `<svg class="scene-svg" viewBox="0 0 400 230" role="img" aria-label="Cookie's garden"><rect width="400" height="230" fill="#BFE6FF"/>
   <circle cx="354" cy="32" r="16" fill="#FFE08A" stroke="${I}" stroke-width="3"/><ellipse cx="70" cy="34" rx="26" ry="9" fill="#fff"/><ellipse cx="88" cy="28" rx="18" ry="8" fill="#fff"/><ellipse cx="270" cy="48" rx="22" ry="8" fill="#fff"/>
   <g opacity="${L('bridge')?1:.18}"${L('bridge')?'':' stroke-dasharray="3 5"'}>${rb}</g>
   <g stroke="${I}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <path d="M0 168 Q100 128 200 162 T400 156 V230 H0Z" fill="#8FD694"/>
   <path d="M0 190 Q120 166 230 188 T400 182 V230 H0Z" fill="#5DCB7A"/>
+  ${ex.back}
   <g opacity="${op('tree')}"><rect x="36" y="108" width="15" height="82" fill="#8B5E3C"/><circle cx="44" cy="88" r="27" fill="#3FA85B"/><circle cx="22" cy="106" r="17" fill="#5DCB7A"/><circle cx="67" cy="106" r="17" fill="#5DCB7A"/>
    <rect x="28" y="94" width="30" height="24" fill="#FFC933"/><path d="M24 94 L43 78 L62 94Z" fill="#FF6B5E"/><rect x="38" y="102" width="10" height="16" fill="#8B5E3C" stroke-width="2"/>${th>=2?'<path d="M43 78 V62" fill="none"/><path d="M43 62 L58 68 L43 74Z" fill="#8A63F2" stroke-width="2"/><path d="M62 110 Q80 118 84 140" fill="none" stroke-width="4"/>':''}</g>
   <g opacity="${op('green')}"><rect x="90" y="150" width="54" height="36" fill="rgba(207,239,255,.75)"/><path d="M85 150 L117 126 L149 150Z" fill="rgba(207,239,255,.9)"/><path d="M117 126 V186 M104 150 V186 M130 150 V186" fill="none" stroke-width="2"/>
@@ -3856,13 +3890,15 @@ function groundsSvg(){
   <g opacity="${op('well')}"><rect x="260" y="162" width="30" height="24" rx="3" fill="${wl>=3?'#E8D9FF':'#B8BCC8'}"/><path d="M262 162 V144 M288 162 V144" fill="none" stroke-width="3"/><path d="M256 146 L275 130 L294 146Z" fill="${wl>=3?'#FFC933':'#FF6B5E'}"/><path d="M275 146 V158" fill="none" stroke-width="2"/><rect x="271" y="157" width="8" height="7" fill="#B5773E" stroke-width="2"/>${wl>=2?'<path d="M300 150 l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#FFC933" stroke-width="1.4"/>':''}</g>
   <g opacity="${op('mill')}"><path d="M322 190 L330 120 H344 L352 190Z" fill="#F6E2C8"/><path d="M326 120 L337 104 L348 120Z" fill="#FF6B5E"/><rect x="333" y="150" width="9" height="16" rx="3" fill="#8B5E3C" stroke-width="2"/><g transform="translate(337 116)"><g class="sail">${sails(L('mill')>=3?'#FFC933':L('mill')>=2?'#FF78AD':'#fff')}<circle r="4" fill="#B5773E" stroke-width="2"/></g></g></g>
   </g>
+  ${ex.front}
   ${cook}
   <g stroke="${I}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="203" width="372" height="22" rx="8" fill="#8B5E3C" opacity="${L('patch')?1:.35}"/><g opacity="${L('patch')?1:.35}">${crots.join('')}</g></g>
   </svg>`;
 }
 function bbCards(){
-  const poor=c=>SAVE.coins<c;
-  return BB.map(p=>{
+  const poor=c=>SAVE.coins<c,nf=blooms();
+  const fc=`<div class="shopc bbc${nf?' on':''}"><div class="bbh"><span class="bbg" aria-hidden="true">🌸</span><b>Plant a Flower</b></div><p class="bnow">${nf?`You have planted ${nf} flower${nf>1?'s':''}!`:'Plant as many as you like.'}</p><p class="bnext">Every flower shows in your garden.</p><div class="bbbtns"><button class="btn small sun" data-act="bbflower"${poor(FLOWER_COST)?' disabled':''}>${icon('carrot')}<span>Plant ${FLOWER_COST}</span></button></div></div>`;
+  return fc+BB.map(p=>{
     const lv=bbLv(p.id),full=lv>=p.max,cost=full?0:p.costs[lv];
     const pips=Array.from({length:p.max},(_,i)=>`<i class="lvpip${i<lv?' on':''}"></i>`).join('');
     const now=lv?`<p class="bnow">Now: ${p.perk(lv)}</p>`:`<p class="bnow">${p.what}</p>`;
@@ -3873,6 +3909,12 @@ function bbCards(){
   }).join('');
 }
 function bbAct(a,b){
+  if(a==='bbflower'){
+    if(SAVE.coins<FLOWER_COST){snd.no();return}
+    const y=window.scrollY;SAVE.bb=SAVE.bb||{lv:{},got:{}};SAVE.bb.lv=SAVE.bb.lv||{};
+    SAVE.coins-=FLOWER_COST;SAVE.bb.lv.blooms=blooms()+1;S.burrowLine='A new flower bloomed in the garden!';snd.yes();
+    persist();render();window.scrollTo(0,y);return;
+  }
   const id=b.dataset.id,p=BB.find(x=>x.id===id);if(!p)return;
   SAVE.bb=SAVE.bb||{lv:{},got:{}};SAVE.bb.lv=SAVE.bb.lv||{};SAVE.bb.got=SAVE.bb.got||{};
   const y=window.scrollY,lv=bbLv(id);
@@ -4720,7 +4762,7 @@ document.body.addEventListener('click',e=>{
   if(accountAct(a,b))return;
   if(a.startsWith('lab')&&labAct(a,b))return;
   if(a==='petbuy'||a==='petout'||a==='petpat'){petAct(a,b);return}
-  if(a==='bbbuy'||a==='bbget'){bbAct(a,b);return}
+  if(a==='bbbuy'||a==='bbget'||a==='bbflower'){bbAct(a,b);return}
   if(a==='v2'){v2Act(b);return}
   if(a==='wr'){writeAct(b);return}
   if(a==='lesson'){snd.tap();lessonStart();return}
