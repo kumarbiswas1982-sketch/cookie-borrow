@@ -629,6 +629,8 @@ canvas#stk{height:auto;width:100%;max-width:360px;touch-action:none}
 .lesson3 svg{margin-inline:auto}
 @media (max-width:560px){.top{gap:6px;padding-block:8px}.top .chips{gap:6px}.top .chip,.top .brand{min-height:44px;min-width:44px;font-size:1rem;padding:2px 9px}.card>.gtabs{flex-wrap:nowrap;overflow-x:auto;padding-block:2px 8px}.card>.gtabs .gtab{flex:none}}
 .btn:disabled{opacity:.5}
+#slimecv{width:min(100%,380px);height:auto;touch-action:none;cursor:grab}
+.slp{width:96px;display:block}.slp svg,.wart svg{width:100%;height:auto;display:block}
 #toast3{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;border-radius:16px;padding:10px 18px;z-index:60;font-family:var(--display);font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:90vw}
 #toast3.on{transform:translate(-50%,0);opacity:1}
 .combo3{position:fixed;left:50%;top:40%;z-index:55;pointer-events:none;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,9vw,4.5rem);color:var(--sun);-webkit-text-stroke:3px var(--ink);white-space:nowrap;animation:combo3 1.4s ease both}
@@ -6280,6 +6282,76 @@ document.body.addEventListener('click',e=>{
   const i=+b.dataset.i,t=S.try3,y=window.scrollY;
   if(!t||t.i!==i||t.step>1)S.try3={i,step:0,q:topic3(LESS[i][0]).gen()};else t.step++;
   snd.tap();render();window.scrollTo(0,y);
+});
+
+/* ======================= Slime Shop: poke, stretch and collect ======================= */
+const SLIME=[['green','Gooey Green',300,['#B6F26B','#5CC43A'],''],['pink','Bubblegum',400,['#FFC1DC','#FF6FAE'],''],['blue','Blue Lagoon',500,['#BDEBFF','#3FA7F5'],''],['lemon','Lemon Butter',600,['#FFF7B0','#FFD22E'],''],
+['cloud','Cloud Fluff',800,['#FFFFFF','#CFE3FF'],'○'],['berry','Berry Crunch',1000,['#FFB3C1','#E0446B'],'●'],['choc','Choc Chip',1200,['#E8C39E','#A8693C'],'♦'],['mint','Mint Sprinkle',1400,['#D3FBE6','#49D3A0'],'▮'],
+['ocean','Ocean Pearl',1700,['#A6F0E8','#1D8FC4'],'○'],['love','Love Heart',2000,['#FFD6E8','#FF4F8B'],'♥'],['flower','Flower Garden',2300,['#E9FFD6','#8FD16A'],'✿'],['butter','Butterfly Wings',2600,['#E4D4FF','#8A63F2'],'ʚɞ'],
+['star','Starry Night',3000,['#8F8CF5','#2E2A6E'],'★'],['rain','Rainbow Swirl',3500,['#FF8A80','#FFD54A','#6BD68A','#5AB8FF','#B48CFF'],''],['uni','Unicorn Dream',4000,['#FFE1F5','#C6B4FF','#AEEBFF'],'✦'],['lava','Lava Glow',4500,['#FFE066','#FF5A36'],'✺'],
+['ice','Frozen Crystal',5000,['#FFFFFF','#9BD8F5'],'❄'],['galaxy','Galaxy Goo',6000,['#FF78AD','#6A4BD1','#141B4D'],'✦'],['diamond','Diamond Slime',8000,['#FFFFFF','#BFF3FF','#D9C8FF'],'◆'],['gold','Royal Gold',10000,['#FFF6C2','#FFC933','#D98E00'],'♛']
+].map(([id,name,price,col,bit])=>({id,name,price,col,bit}));
+const slimeById=id=>SLIME.find(s=>s.id===id);
+let SLN=0;
+const slimeSvg=s=>{const u='slg'+(++SLN);return `<svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1">${s.col.map((c,i)=>`<stop offset="${i/(s.col.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs><path d="M14 74C6 52 26 48 30 32S58 8 76 22s36 22 32 46c10 22-26 26-48 22s-40 2-46-16z" fill="url(#${u})" stroke="#22304A" stroke-width="4"/><ellipse cx="44" cy="34" rx="12" ry="6" fill="#fff" opacity=".7" transform="rotate(-28 44 34)"/>${s.bit?[[40,62],[70,46],[82,70],[58,76]].map(([x,y])=>`<text x="${x}" y="${y}" font-size="13" text-anchor="middle" fill="#fff" stroke="#22304A" stroke-width=".6">${s.bit}</text>`).join(''):''}</svg>`};
+
+/* a ring of points on springs; the finger pulls the nearest ones and the rest follow */
+function slimePlay(cv,s){
+  const x=cv.getContext('2d'),N=36,C=180,still=calm();
+  const rest=i=>{const a=i/N*Math.PI*2;return [C+Math.cos(a)*120,C+14+Math.sin(a)*(Math.sin(a)>0?88:104)]};
+  const P=Array.from({length:N},(_,i)=>{const [px,py]=rest(i);return {x:px,y:py,vx:0,vy:0,w:0}});
+  const bits=s.bit?Array.from({length:22},()=>({i:R(0,N-1),f:Math.sqrt(Math.random())*.82,z:R(14,24)})):[];
+  let grab=null,last=0,t=0;
+  const at=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*360/r.height]};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    const [mx,my]=at(e);grab={x:mx,y:my,sx:mx,sy:my};
+    /* a poke squashes the goo away from the finger */
+    P.forEach(p=>{const d=Math.hypot(p.x-mx,p.y-my);p.w=Math.exp(-d*d/9000);p.ox=p.x;p.oy=p.y;p.vx+=(p.x-mx)*p.w*.12;p.vy+=(p.y-my)*p.w*.12});
+    tone(190,0,.13,'sine',.22,80)});
+  cv.addEventListener('pointermove',e=>{if(!grab)return;const [mx,my]=at(e);grab.x=mx;grab.y=my;const d=Math.hypot(mx-grab.sx,my-grab.sy);if(d-last>45){last=d;tone(240+d,0,.08,'sine',.12,120)}});
+  const up=()=>{if(!grab)return;grab=null;last=0;tone(120,0,.28,'sine',.2,340);
+    SAVE.st=SAVE.st||{};SAVE.st.slime=(SAVE.st.slime||0)+1;persist();const n=document.getElementById('sln');if(n)n.textContent=SAVE.st.slime;if(SAVE.st.slime%20===0)confettiAt(cv,30)};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  const frame=()=>{
+    t+=.03;
+    P.forEach((p,i)=>{
+      let [tx,ty]=rest(i);if(!still){tx+=Math.sin(t+i*.7)*2;ty+=Math.cos(t+i*.5)*2}
+      if(grab){tx+=((p.ox+(grab.x-grab.sx)*1.05)-tx)*p.w;ty+=((p.oy+(grab.y-grab.sy)*1.05)-ty)*p.w}
+      const a=P[(i+N-1)%N],b=P[(i+1)%N];
+      p.vx+=(tx-p.x)*.045+((a.x+b.x)/2-p.x)*.16;p.vy+=(ty-p.y)*.045+((a.y+b.y)/2-p.y)*.16;
+      p.vx*=still?.6:.84;p.vy*=still?.6:.84});
+    P.forEach(p=>{p.x=Math.max(6,Math.min(354,p.x+p.vx));p.y=Math.max(6,Math.min(354,p.y+p.vy))});
+    const cx=P.reduce((a,p)=>a+p.x,0)/N,cy=P.reduce((a,p)=>a+p.y,0)/N;
+    x.clearRect(0,0,360,360);x.beginPath();
+    x.moveTo((P[N-1].x+P[0].x)/2,(P[N-1].y+P[0].y)/2);
+    P.forEach((p,i)=>{const q=P[(i+1)%N];x.quadraticCurveTo(p.x,p.y,(p.x+q.x)/2,(p.y+q.y)/2)});
+    x.closePath();const g=x.createLinearGradient(60,60,300,320);s.col.forEach((c,i)=>g.addColorStop(i/(s.col.length-1),c));
+    x.fillStyle=g;x.fill();x.lineWidth=5;x.strokeStyle='#22304A';x.stroke();
+    x.textAlign='center';x.textBaseline='middle';x.lineWidth=2;
+    bits.forEach(b=>{const p=P[b.i],bx=cx+(p.x-cx)*b.f,by=cy+(p.y-cy)*b.f;x.font=b.z+'px sans-serif';x.strokeText(s.bit,bx,by);x.fillStyle='#fff';x.fillText(s.bit,bx,by)});
+    x.fillStyle='rgba(255,255,255,.65)';x.beginPath();x.ellipse(cx-48,cy-52,28,13,-.5,0,7);x.fill();x.beginPath();x.arc(cx-8,cy-68,6,0,7);x.fill();
+    G.raf=requestAnimationFrame(frame)};
+  frame();
+}
+function slimeShop(){
+  const mine=SLIME.filter(s=>own3().includes('sl:'+s.id)),cur=mine.find(s=>s.id===eq3().slime)||mine[mine.length-1];
+  $v.innerHTML=`<section class="card sqstage"><div class="ptop"><h2>Slime Shop</h2><span class="lvl">${mine.length} / ${SLIME.length} collected</span></div>
+  ${cur?`<canvas id="slimecv" width="360" height="360" role="img" aria-label="${cur.name}. Drag to stretch it"></canvas><p class="sqname">${cur.name}</p><p class="sub">Poke it, pull it, let it go! Plays: <b id="sln">${(SAVE.st||{}).slime||0}</b></p>`:'<p class="sub">Buy your first slime below, then play with it here!</p>'}</section>
+  <div class="shop">${SLIME.map(s=>{const has=mine.includes(s),on=cur===s;return `<div class="shopc${on?' on':''}"><span class="slp">${slimeSvg(s)}</span><b>${s.name}</b><button class="btn small${has?' alt':''}" data-act="slime" data-id="${s.id}">${on?'Playing':has?'Play':`${icon('carrot')} ${V3F(s.price)}`}</button></div>`}).join('')}</div>`;
+  const cv=document.getElementById('slimecv');if(cv)slimePlay(cv,cur);
+}
+V3V.slime=slimeShop;
+const V3render2=render;
+render=()=>{
+  V3render2();
+  const w=S.view==='home'&&$v.querySelector('.worlds');
+  if(w)w.insertAdjacentHTML('afterbegin',`<button class="world" style="--tc:#D3FBE6" data-act="go3" data-v="slime"><span class="wart" aria-hidden="true">${slimeSvg(slimeById(eq3().slime)||SLIME[0])}</span><b>Slime Shop</b><small>${SLIME.length} slimes to stretch</small></button>`);
+};
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act="slime"]');if(!b)return;
+  const s=slimeById(b.dataset.id),had=own3().includes('sl:'+s.id);
+  if(!v3buy('sl:'+s.id,s.price))return;
+  eq3().slime=s.id;persist();snd.tap();render();window.scrollTo(0,0);if(!had)rain();
 });
 
 S.sync='ok';
