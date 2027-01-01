@@ -23,6 +23,12 @@
 | Progress | stars, ranks, medals | Titles, collection counter | Parent view per subject |
 | Safety | sync and backups | Merge support for the new fields, question self-check | Automated test file |
 
+## Done in v3.1
+- Much larger question banks for analogies, odd one out, grammar, science and reading.
+- Levels 1 to 3 for adding, times, rounding and number patterns.
+- A picture and a worked "try one" in every lesson.
+- A face for each squishy shape, and phone layout fixes.
+
 ## Build order
 1. Save and merge fields.
 2. Question generators and passages, checked by sampling thousands of questions.

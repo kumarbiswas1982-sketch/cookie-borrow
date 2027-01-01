@@ -619,6 +619,16 @@ canvas#stk{height:auto;width:100%;max-width:360px;touch-action:none}
 .m4c{aspect-ratio:1;display:grid;place-items:center;background:var(--mc);border:3px solid var(--ink);border-radius:12px;font-family:var(--display);font-weight:800;font-size:1.7rem}
 .says{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:320px}
 .pad4{aspect-ratio:1;border:4px solid var(--ink);border-radius:28px;background:var(--pc);opacity:.55;box-shadow:0 6px 0 var(--ink)}.pad4.lit{opacity:1;transform:scale(1.07)}
+.fc{display:none}.sqbig.down .fo{display:none}.sqbig.down .fc{display:inline}
+.sqbig svg{animation:breathe 3s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes breathe{50%{transform:scale(1.04,.96)}}
+.lpic{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-family:var(--display);font-weight:800}
+.lbox{display:inline-flex;flex-direction:column;align-items:center;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-size:1.25rem}
+.lbox small{font-family:var(--body);font-size:.75rem;font-weight:700}
+.lpre{font:800 2rem/1.3 ui-monospace,monospace;margin:0 auto}
+.lesson3 svg{margin-inline:auto}
+@media (max-width:560px){.top{gap:6px;padding-block:8px}.top .chips{gap:6px}.top .chip,.top .brand{min-height:44px;min-width:44px;font-size:1rem;padding:2px 9px}.card>.gtabs{flex-wrap:nowrap;overflow-x:auto;padding-block:2px 8px}.card>.gtabs .gtab{flex:none}}
+.btn:disabled{opacity:.5}
 #toast3{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;border-radius:16px;padding:10px 18px;z-index:60;font-family:var(--display);font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:90vw}
 #toast3.on{transform:translate(-50%,0);opacity:1}
 .combo3{position:fixed;left:50%;top:40%;z-index:55;pointer-events:none;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,9vw,4.5rem);color:var(--sun);-webkit-text-stroke:3px var(--ink);white-space:nowrap;animation:combo3 1.4s ease both}
@@ -3325,7 +3335,7 @@ function start(id){
   const build=()=>{
     const seen=new Set(),qs=[];
     const known=(isDailyId(id)||id==='review'||id==='fixit'||id.startsWith('tt:'))?null:new Set(seenList());
-    planFor(id).forEach(p=>{let q,g=0;do{q=p.mk();q.tid=p.tid;if(!q.mk)q.mk=p.mk}while((seen.has(q.q+q.vis)||(known&&p.tid!=='tt'&&known.has(qKey(q))))&&g++<40);seen.add(q.q+q.vis);qs.push(q)});
+    planFor(id).forEach(p=>{let q,g=0;do{q=p.mk();q.tid=p.tid;if(!q.mk)q.mk=p.mk}while((seen.has(q.q+q.vis+q.show)||(known&&p.tid!=='tt'&&known.has(qKey(q))))&&g++<40);seen.add(q.q+q.vis+q.show);qs.push(q)});
     return qs;
   };
   const qs=isDailyId(id)?withSeed(id+dayStr(new Date()),build):build();
@@ -5975,7 +5985,10 @@ function sqSvg(q){
     jelly:`<path d="M14 68C14 34 34 18 60 18s46 16 46 50z" ${P}/><path d="M28 70q-8 18 2 38M48 70q8 18-2 40M72 70q-8 18 2 40M92 70q8 18-2 38" fill="none" ${I}/>`
   }[q.s];
   const low=q.s==='jelly'?-18:q.s==='avo'?-14:0;
-  const face=`<g transform="translate(0,${low})"><circle cx="42" cy="66" r="6" fill="#22304A"/><circle cx="78" cy="66" r="6" fill="#22304A"/><circle cx="44" cy="64" r="2" fill="#fff"/><circle cx="80" cy="64" r="2" fill="#fff"/><path d="M52 76q8 9 16 0" fill="none" ${I}/><ellipse cx="31" cy="77" rx="7" ry="4" fill="#FF78AD" opacity=".6"/><ellipse cx="89" cy="77" rx="7" ry="4" fill="#FF78AD" opacity=".6"/></g>`;
+  const k=SQSH.findIndex(x=>x[0]===q.s)%4,dot=x=>`<circle cx="${x}" cy="66" r="6" fill="#22304A"/><circle cx="${x+2}" cy="64" r="2" fill="#fff"/>`,arc=x=>`<path d="M${x-7} 69q7-10 14 0" fill="none" ${I}/>`,big=x=>`<circle cx="${x}" cy="65" r="9" fill="#22304A"/><circle cx="${x+3}" cy="62" r="3.5" fill="#fff"/><circle cx="${x-3}" cy="68" r="1.5" fill="#fff"/>`;
+  const eyes=[dot(42)+dot(78),arc(42)+arc(78),dot(42)+arc(78),big(42)+big(78)][k];
+  const mouth=['M52 76q8 9 16 0','M50 76q5 7 10 0q5 7 10 0','M52 75q8 14 16 0z','M55 78h10'][(k+(q.s.length%2))%4];
+  const face=`<g transform="translate(0,${low})"><g class="fo">${eyes}<path d="${mouth}" fill="${mouth.endsWith('z')?'#FF6B5E':'none'}" ${I}/></g><g class="fc"><path d="M35 59l13 7-13 7M85 59l-13 7 13 7" fill="none" ${I}/><ellipse cx="60" cy="80" rx="6" ry="7" fill="#22304A"/></g><ellipse cx="31" cy="77" rx="7" ry="4" fill="#FF78AD" opacity=".6"/><ellipse cx="89" cy="77" rx="7" ry="4" fill="#FF78AD" opacity=".6"/></g>`;
   const spark=q.e==='classic'?'':[[20,42],[100,54],[36,98],[90,94],[60,38]].map(([x,y])=>`<path d="M${x} ${y-6}l2 4 5 2-5 2-2 4-2-4-5-2 5-2z" fill="#fff"/>`).join('');
   const crown=q.e==='gold'?`<path d="M42 22l-4-20 12 9 10-11 10 11 12-9-4 20z" fill="#FFC933" ${I}/>`:'';
   return `<svg viewBox="0 0 120 120" aria-hidden="true" overflow="visible"><defs>${defs}</defs>${body}${face}${spark}${crown}</svg>`;
@@ -5992,12 +6005,12 @@ function squish(){
 }
 function sqHandlers(b){
   let st=null;
-  const end=()=>{if(!st)return;st=null;const from=b.style.transform||'scale(1.25,.72)';b.style.transform='';
+  const end=()=>{if(!st)return;st=null;b.classList.remove('down');const from=b.style.transform||'scale(1.25,.72)';b.style.transform='';
     if(!calm())b.animate([{transform:from},{transform:'scale(.82,1.2)'},{transform:'scale(1.12,.9)'},{transform:'scale(.95,1.05)'},{transform:'scale(1)'}],{duration:700,easing:'ease-out'});
     tone(420,0,.18,'sine',.2,760);
     SAVE.st=SAVE.st||{};SAVE.st.squish=(SAVE.st.squish||0)+1;persist();const n=document.getElementById('sqn');if(n)n.textContent=SAVE.st.squish;
     if(SAVE.st.squish%25===0)confettiAt(b,30)};
-  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}st={x:e.clientX,y:e.clientY};b.style.transform='scale(1.25,.72)';tone(300,0,.14,'sine',.2,140)});
+  b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}st={x:e.clientX,y:e.clientY};b.classList.add('down');b.style.transform='scale(1.25,.72)';tone(300,0,.14,'sine',.2,140)});
   b.addEventListener('pointermove',e=>{if(!st)return;const c=v=>Math.max(-140,Math.min(140,v)),dx=c(e.clientX-st.x),dy=c(e.clientY-st.y);b.style.transform=`translate(${dx*.3}px,${dy*.3}px) scale(${1.2+Math.abs(dx)/300-Math.abs(dy)/600},${.78+Math.abs(dy)/300-Math.abs(dx)/600})`});
   b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
   b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();st={x:0,y:0};end()}});
@@ -6087,6 +6100,7 @@ GAMES.push(
 const V3V={magic,squish,lib};
 function v3decorate(){
   const look=eq3().theme;if(look)document.documentElement.dataset.look=look;else delete document.documentElement.dataset.look;
+  if(S.view==='play'){const on=$v.querySelector('.card>.gtabs .on');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-20}
   if(S.view!=='home')return;
   const rank=$v.querySelector('.rank');if(!rank)return;
   const t=eq3().title;if(t)rank.querySelector('h2').insertAdjacentHTML('afterend',`<span class="lvl">${esc(t)}</span>`);
@@ -6120,6 +6134,152 @@ document.body.addEventListener('click',e=>{
   else if(a==='sqf'){SQF=b.dataset.f;snd.tap();again()}
   else if(a==='lopen'){const i=+b.dataset.i;S.lopen=S.lopen===i?null:i;snd.tap();again()}
   else if(a==='say3')speakText(LESS[+b.dataset.i][2].join(' '));
+});
+
+/* ======================= v3.1: deep question banks, levels, picture lessons ======================= */
+const w3=s=>s.split(' ');
+const topic3=id=>TOPICS.find(t=>t.id===id);
+const mix3=(id,...gens)=>{const t=topic3(id),all=[t.gen,...gens];t.gen=()=>pick(all)()};
+const oth3=(list,not,n)=>shuffle(list.filter(x=>!not.includes(x))).slice(0,n);
+const cap3=s=>s[0].toUpperCase()+s.slice(1);
+
+/* ---------- analogies built from linked pairs ---------- */
+const REL3=[
+ ['A young one and the grown-up.','puppy:dog kitten:cat cub:bear joey:kangaroo calf:cow foal:horse lamb:sheep chick:hen tadpole:frog duckling:duck piglet:pig fawn:deer'],
+ ['An animal and its home.','bee:hive bird:nest spider:web rabbit:burrow horse:stable pig:sty dog:kennel bat:cave'],
+ ['A worker and the place they work.','teacher:school doctor:hospital chef:kitchen farmer:farm pilot:cockpit librarian:library scientist:laboratory actor:theatre'],
+ ['A tool and what it does.','pen:write knife:cut broom:sweep shovel:dig needle:sew key:unlock oven:bake brush:paint'],
+ ['They are opposites.','hot:cold early:late full:empty heavy:light wide:narrow deep:shallow rough:smooth noisy:quiet wet:dry young:old'],
+ ['A part and its whole.','page:book petal:flower wheel:car leaf:branch wing:bird string:guitar sail:yacht step:staircase'],
+ ['A body part and its sense.','eye:see ear:hear nose:smell tongue:taste skin:feel'],
+ ['An animal and its sound.','dog:bark cat:meow cow:moo sheep:baa duck:quack lion:roar snake:hiss owl:hoot']
+].map(([why,s])=>({why,p:w3(s).map(x=>x.split(':'))}));
+const gAna2=()=>{const r=pick(REL3),[[a,b],[c,d]]=shuffle(r.p),wr=shuffle(REL3.filter(x=>x!==r).flatMap(x=>x.p.map(p=>p[1]))).filter(w=>w!==d&&w!==b).slice(0,3);
+  return V3C(`${cap3(a)} is to ${b} as ${c} is to …`,d,wr,'Say the link between the first two as a sentence.',`${r.why} ${cap3(a)} goes with ${b}, and ${c} goes with ${d}.`)};
+
+/* ---------- odd one out built from clear groups ---------- */
+const GRP3=[['fruit','apple banana mango pear grape kiwi peach plum melon cherry'],['birds','eagle parrot magpie penguin owl emu swan pelican pigeon robin'],['fish','salmon trout tuna cod sardine barramundi flathead snapper'],['furniture','chair table sofa bed desk wardrobe stool bookcase'],['tools','hammer saw drill spanner screwdriver chisel pliers shovel'],['vehicles','bus truck train tram ferry bicycle scooter ambulance'],['clothing','shirt skirt jumper jacket sock scarf glove shorts'],['planets','Mercury Venus Mars Jupiter Saturn Uranus Neptune'],['instruments','violin flute trumpet drum piano cello harp clarinet'],['countries','Japan Kenya Brazil France India Canada Egypt Peru'],['vegetables','carrot potato onion broccoli spinach celery cabbage leek'],['insects','ant bee beetle moth butterfly dragonfly grasshopper ladybird']].map(([n,s])=>({n,w:w3(s)}));
+const gOdd2=()=>{const [a,b]=shuffle(GRP3),three=shuffle(a.w).slice(0,3),x=pick(b.w);
+  return V3C('Which one does not belong?',x,three,'What do three of them have in common?',`${three.join(', ')} are all ${a.n}. ${cap3(x)} is not.`)};
+
+/* ---------- vocabulary ---------- */
+'huge:gigantic:little|begin:start:stop|happy:joyful:miserable|angry:furious:calm|clever:intelligent:foolish|bright:shining:dim|brave:courageous:cowardly|silent:quiet:noisy|difficult:hard:easy|gather:collect:scatter|strange:unusual:ordinary|famous:well known:unknown|polite:courteous:rude|damp:moist:dry|wealthy:rich:poor|weary:tired:energetic|enemy:foe:friend|build:construct:destroy|answer:reply:question|increase:rise:decrease|careless:sloppy:careful|humble:modest:boastful|frequent:often:seldom|genuine:real:fake|reluctant:unwilling:eager|transparent:clear:cloudy|vanish:disappear:appear|praise:compliment:criticise|tranquil:peaceful:chaotic|diligent:hardworking:lazy|abundant:plentiful:meagre|feeble:weak:strong|accept:receive:refuse|private:secret:public|gloomy:dull:cheerful|peculiar:odd:normal|defend:protect:attack|liberate:free:capture|eternal:endless:temporary|fortunate:lucky:unlucky|immense:vast:minute'.split('|').forEach(v=>{const x=v.split(':');if(!VOC.some(y=>y[0]===x[0]))VOC.push(x)});
+
+/* ---------- grammar built from word lists ---------- */
+const VERB3=w3('go:went:gone eat:ate:eaten see:saw:seen take:took:taken give:gave:given write:wrote:written ride:rode:ridden fly:flew:flown grow:grew:grown know:knew:known throw:threw:thrown draw:drew:drawn swim:swam:swum drink:drank:drunk sing:sang:sung ring:rang:rung break:broke:broken speak:spoke:spoken choose:chose:chosen freeze:froze:frozen drive:drove:driven fall:fell:fallen hide:hid:hidden wear:wore:worn').map(x=>x.split(':'));
+const gVerb=()=>{const [b,p,pp]=pick(VERB3),bad=b+(b.endsWith('e')?'d':'ed');
+  return R(0,1)?V3C(`Which word fits? "I have already … ." (verb: to ${b})`,pp,[p,b,bad],'Use the form that goes after "have".',`We say "I have ${pp}".`)
+   :V3C(`What is the past tense of "${b}"?`,p,[bad,b+'ing',b+'s'],'Start a sentence with "Yesterday I …"',`Yesterday I ${p}.`)};
+const PLUR3=w3('child:children mouse:mice tooth:teeth foot:feet goose:geese man:men woman:women leaf:leaves knife:knives wolf:wolves shelf:shelves baby:babies city:cities story:stories box:boxes brush:brushes church:churches potato:potatoes tomato:tomatoes sheep:sheep key:keys monkey:monkeys half:halves life:lives').map(x=>x.split(':'));
+const gPlural=()=>{const [s,p]=pick(PLUR3);return V3C(`What is the plural of "${s}" (more than one)?`,p,[s+'s',s+'es',s+'ies',s+'ren'].filter(x=>x!==p).slice(0,3),'Say "two …" out loud.',`One ${s}, two ${p}.`)};
+const HOMO3=[['We walked … the tunnel.','through','threw'],['She … the ball to me.','threw','through'],['I can … the waves.','hear','here'],['Put the box over ….','here','hear'],['The wind … the leaves away.','blew','blue'],['The sky is bright ….','blue','blew'],['I ate the … cake.','whole','hole'],['There is a … in my sock.','hole','whole'],['He … the answer.','knew','new'],['I got … shoes.','new','knew'],['May I have a … of pie?','piece','peace'],['After the storm there was ….','peace','piece'],['We sailed across the ….','sea','see'],['I can … the moon.','see','sea'],['The dog wagged its ….','tail','tale'],['Grandpa told a funny ….','tale','tail'],['Please … your name.','write','right'],['Turn … at the corner.','right','write'],['The … shone all day.','sun','son'],['Wait for one … before you answer.','hour','our'],['This is … house.','our','hour'],['I want … come with you.','to','two'],['It is … hot to play.','too','to'],['She has … cats.','two','too']];
+const gHomo=()=>{const [s,c,w]=V3deal('homo',HOMO3);return V3C(s,c,[w,...oth3(HOMO3.map(h=>h[1]),[c,w],1)],'Think about what the sentence means.',`The sentence needs "${c}".`)};
+mix3('y_gram',gVerb,gPlural,gHomo);
+
+/* ---------- science built from groups ---------- */
+const pickOne=(q,good,bad,hint,why)=>{const c=pick(good);return V3C(q,c,shuffle(bad).slice(0,3),hint,why(c))};
+const SOL3=['brick','rock','coin','spoon','pencil','glass jar','wooden block','ice cube','key','book'],LIQ3=['milk','juice','water','honey','oil','shampoo','vinegar','soup'],GAS3=['steam','oxygen','helium','air','carbon dioxide'];
+const gState=()=>{const [n,good,bad]=pick([['a solid',SOL3,[...LIQ3,...GAS3]],['a liquid',LIQ3,[...SOL3,...GAS3]],['a gas',GAS3,[...SOL3,...LIQ3]]]);return pickOne(`Which of these is ${n}?`,good,bad,'Does it keep its shape, pour, or spread out?',c=>`${cap3(c)} is ${n}.`)};
+const HERB3=w3('kangaroo koala cow horse sheep rabbit giraffe wombat elephant deer'),CARN3=w3('lion tiger shark crocodile eagle dingo owl python'),MAMM3=w3('kangaroo whale bat dolphin koala horse platypus wombat'),REPT3=w3('crocodile python gecko turtle goanna iguana'),BIRD3=w3('emu penguin magpie kookaburra eagle parrot'),INSE3=w3('ant bee beetle moth dragonfly ladybird');
+const gAnimal=()=>{const g=pick([['a herbivore (eats plants)',HERB3,CARN3],['a carnivore (eats meat)',CARN3,HERB3],['a mammal',MAMM3,[...REPT3,...BIRD3,...INSE3]],['a reptile',REPT3,[...MAMM3,...BIRD3,...INSE3]],['a bird',BIRD3,[...MAMM3,...REPT3,...INSE3]],['an insect',INSE3,[...MAMM3,...REPT3,...BIRD3]]]);
+  return pickOne(`Which of these is ${g[0]}?`,g[1],g[2],'Think about its body and what it eats.',c=>`The ${c} is ${g[0]}.`)};
+const PLAN3=w3('Mercury Venus Earth Mars Jupiter Saturn Uranus Neptune');
+const gPlanet=()=>{const i=R(0,7),t=R(0,2),order=`In order: ${PLAN3.join(', ')}.`;
+  if(t===0)return V3C(`Which planet is number ${i+1} from the Sun?`,PLAN3[i],oth3(PLAN3,[PLAN3[i]],3),'Count out from the Sun, starting with Mercury.',order);
+  const k=R(1,6);if(t===1)return V3C(`Which planet is between ${PLAN3[k-1]} and ${PLAN3[k+1]}?`,PLAN3[k],oth3(PLAN3,[PLAN3[k-1],PLAN3[k],PLAN3[k+1]],3),'Say the planets in order.',order);
+  const far=Math.max(k,3);return V3C('Which of these planets is farthest from the Sun?',PLAN3[far],PLAN3.slice(0,3),'Neptune is the farthest of all.',order)};
+const gMagnet=()=>pickOne('Which of these will a magnet pick up?',['iron nail','steel paperclip','steel pin','iron filing','steel screw'],['plastic button','wooden block','glass marble','rubber band','paper cup','woollen sock','aluminium can'],'Magnets pull iron and steel.',c=>`A magnet pulls the ${c} because it contains iron.`);
+const gPushPull=()=>{const push=R(0,1),P=['kicking a ball','pressing a button','closing a drawer','pedalling a bike','hitting a tennis ball'],L=['opening a drawer','tugging a rope','picking a carrot from the ground','reeling in a fish','dragging a sled behind you'];
+  return pickOne(`Which of these is mainly a ${push?'push':'pull'}?`,push?P:L,push?L:P,'Is it moving away from you or towards you?',c=>`${cap3(c)} is a ${push?'push':'pull'}.`)};
+mix3('y_matter',gState);mix3('y_life',gAnimal,gAnimal);mix3('y_space',gPlanet);mix3('y_force',gMagnet,gPushPull);
+mix3('o_ana',gAna2,gAna2,gAna2);mix3('o_odd',gOdd2,gOdd2,gOdd2,gOdd2);
+
+/* ---------- twelve more reading passages ---------- */
+const P2=(t,x,...qs)=>qs.forEach(([q,c,w,why])=>PQ.push([t,x,q,c,w.split('/'),why]));
+P2('Seeds That Travel','A plant cannot walk, yet its seeds often land far away. Dandelion seeds drift on tiny parachutes. Burrs cling to the fur of passing animals. A coconut can float across the sea for weeks before washing up on a beach where it may sprout.',['How does a burr travel?','on animal fur',"by floating/by exploding/on the wind",'It clings to fur.'],['What is the passage mostly about?','how seeds get to new places','how to cook coconut/why animals have fur/how plants drink','Each sentence gives a way seeds travel.'],['"Drift" means …','float gently','sink fast/dig down/stick tightly','Parachutes float.'],['Why might travelling help a young plant?','It gets its own space to grow','It can walk home/It stays small/It never needs water','Far from the parent there is room.']);
+P2('The Borrowed Bike','Mo promised to have the bike back by five. At ten to five the chain slipped off. He could have left it by the shed and slipped away. Instead he knelt on the path, got black grease to his elbows, and knocked on Ana\u2019s door at a quarter past five.',['What went wrong?','The chain came off','The tyre burst/He lost the key/It began to rain','The chain slipped off.'],['What does this show about Mo?','He takes responsibility','He is careless/He is boastful/He is scared of bikes','He fixed it and faced Ana.'],['Was Mo on time?','No, he was 15 minutes late','Yes, he was early/Yes, exactly on time/No, he was an hour late','He promised five and knocked at a quarter past.'],['"Slipped away" here means …','left quietly','fell over/got wet/broke apart','He could have left without telling.']);
+P2('Lighthouse','Before satellites, a ship near the coast at night had only its crew\u2019s eyes. Lighthouses warned of rocks, and many flashed in their own pattern. By counting the seconds between flashes, a captain could tell which light it was and so work out where the ship was.',['Why did lighthouses flash differently?','so captains could tell them apart','to save oil/to scare birds/to look pretty','The pattern identified the light.'],['What did a captain count?','seconds between flashes','rocks/waves/stars','The passage says so.'],['"Before satellites" tells us this happened …','in earlier times','tomorrow/only in winter/under water','It was before modern tools.'],['Lighthouses mainly helped ships to …','stay safe and know where they were','go faster/catch fish/carry more','They warned and located.']);
+P2('The New Recipe','Dad\u2019s soup smelled wonderful until he reached for the jar marked SALT. Gran had refilled it with sugar the week before. Dad took one spoonful, closed his eyes, and announced that tonight we were having a very unusual dessert.',['What was really in the salt jar?','sugar','flour/pepper/rice','Gran filled it with sugar.'],['How did Dad react?','with humour','with rage/with tears/by leaving','He joked about dessert.'],['Why did the mistake happen?','The jar label no longer matched','The stove was too hot/Dad cannot cook/The spoon was dirty','The label said salt.'],['The soup probably tasted …','sweet','salty/sour/like nothing','Sugar makes it sweet.']);
+P2('Sleeping Through Winter','When food runs short and the air turns cold, some animals slow right down. A hibernating animal breathes slowly and its heart beats far less often than usual. It lives on fat stored during autumn, and wakes thin and hungry in spring.',['What does the animal live on?','stored fat','fresh leaves/snow/sunlight','It uses fat from autumn.'],['Why do they hibernate?','Food is short and it is cold','They are bored/It is too bright/To grow wings','The first sentence says so.'],['When do they wake?','in spring','in summer/at midnight/in autumn','They wake in spring.'],['"Stored" means …','saved for later','thrown out/shared/cooked','Saved up.']);
+P2('The Map in the Drawer','Rain cancelled the picnic. Lena pulled open the bottom drawer to find a deck of cards and found instead a yellowed map with her street drawn on it, except there was no school and no shops, only a creek running right where her bedroom now stood.',['What did Lena expect to find?','cards','a map/coins/a letter','She wanted a deck of cards.'],['The map is probably …','very old','brand new/of another planet/a game board','It is yellowed and missing buildings.'],['What was once where her bedroom is?','a creek','a school/a shop/a road','The map shows a creek.'],['How would you describe the mood at the end?','curious and surprised','angry/sleepy/frightened of rain','A discovery raises questions.']);
+P2('Why We Yawn','Nobody is completely sure why people yawn. One idea is that a big gulp of air helps cool the brain, which may keep us alert. We do know that yawns spread: seeing, hearing or even reading about one can set you off.',['What do we know for sure?','Yawns can spread','Yawns cool the brain/Only children yawn/Yawning is an illness','The passage says we do know that.'],['"One idea is" shows that the cooling explanation is …','not yet certain','proven/a joke/false','It is only an idea.'],['"Alert" means …','wide awake','asleep/hungry/cross','Ready and awake.'],['What might happen after reading this?','You might yawn','You might sneeze/You might grow/You might shiver','Reading about yawns can set you off.']);
+P2('Market Morning','By six the stalls were up. Mrs Tran stacked mangoes into a careful pyramid while her son chalked prices on a board. At nine the sign still read three dollars each; by two, with clouds rolling in, he rubbed it out and wrote three for five dollars.',['Why did the price most likely change?','to sell the fruit before the rain','the mangoes grew/the board broke/prices rise at night','Clouds were rolling in.'],['What shape was the fruit stack?','a pyramid','a circle/a square/a line','It says so.'],['Who wrote the prices?','Mrs Tran\u2019s son','Mrs Tran/a customer/the mayor','Her son chalked them.'],['The new price makes each mango …','cheaper','dearer/free/the same','Three for $5 is under $3 each.']);
+P2('Coral','A coral reef looks like a garden of stone, but much of it is alive. Tiny animals called polyps build hard cups around their soft bodies. Over hundreds of years the cups pile up, and the reef becomes a home for fish, crabs and turtles.',['What builds the reef?','tiny animals called polyps','fish/waves/turtles','Polyps build hard cups.'],['Why is a reef compared to a garden?','because of its shapes and colours','because vegetables grow there/because it is on land/because it is square','It looks like a garden but is hard.'],['How long does a reef take to pile up?','hundreds of years','one day/a week/a month','It says so.'],['Why is a reef important?','Many animals live there','It makes bricks for houses/It warms the sea/It stops rain','It is a home.']);
+P2('The Audition','Ruby had practised the song forty times in the bathroom, where it sounded enormous. On the stage it came out small. She stopped halfway, took a breath, looked at the clock on the back wall, and began again, this time singing to the clock.',['What helped Ruby start again?','singing to the clock','shouting at a judge/leaving the stage/reading the words','She focused on the clock.'],['Why did the song sound big in the bathroom?','Sound echoes in a small hard room','The tap was running/She shouted/The clock helped','Bathrooms echo.'],['How did Ruby feel at first on stage?','nervous','proud/bored/furious','Her voice came out small.'],['What does Ruby show?','determination','laziness/greed/jealousy','She tried again.']);
+P2('Night and Day','The Sun does not really travel across our sky. It is the Earth that turns, carrying us from west to east. As our side swings toward the Sun we call it morning, and as it swings away we watch the light sink and call it evening.',['What really moves to make day and night?','the Earth turns','the Sun circles us daily/the Moon blocks it/clouds move','The Earth turns.'],['Which way does the Earth carry us?','west to east','north to south/east to west/top to bottom','The passage says so.'],['When our side swings away it is …','evening','morning/noon/spring','The passage calls it evening.'],['The passage corrects the idea that …','the Sun moves across the sky by itself','the Earth is round/night is dark/morning is early','The first sentence says so.']);
+P2('The Lost Dog Poster','LOST: Biscuit, a small brown terrier with one white ear. Shy with strangers, loves cheese. Last seen near Fern Park on Sunday. Please do not chase him. Sit down, offer a treat and phone the number below.',['What should you do if you see Biscuit?','sit, offer a treat and phone','chase him/shout and run at him/take him home to keep','The poster asks this.'],['Which detail would best help you recognise him?','one white ear','he loves cheese/it was Sunday/there is a park','You can see it.'],['Why not chase him?','He is shy and may run further','He bites trees/Chasing is against sport rules/He is very large','He is shy.'],['This text is mainly written to …','ask for help finding a pet','sell a dog/tell a fairytale/explain terriers','It is a lost notice.']);
+
+/* ---------- levels: harder after right answers, easier after misses ---------- */
+const lvl3=()=>SAVE.lvl3||(SAVE.lvl3={});
+const levelOf=id=>{const p=lvl3()[id]||0;return p>=9?3:p>=4?2:1};
+const LV3={
+ y_add:L=>{const m=[90,900,4500][L-1],lo=Math.floor(m/9),a=R(lo,m),b=R(lo,m);return R(0,1)?num(`${V3F(a)} + ${V3F(b)} = ?`,a+b,'Add the ones first, then work left.',`${V3F(a)} + ${V3F(b)} = ${V3F(a+b)}.`):num(`${V3F(a+b)} − ${V3F(b)} = ?`,a,'Line up the columns and trade when needed.',`${V3F(a+b)} − ${V3F(b)} = ${V3F(a)}.`)},
+ y_mult:L=>{if(L<3){const a=L===1?R(2,10):R(11,30),b=R(2,L===1?5:6);return R(0,1)?num(`${a} × ${b} = ?`,a*b,`Think of ${b} groups of ${a}.`,`${a} × ${b} = ${a*b}.`):num(`${a*b} ÷ ${b} = ?`,a,`How many ${b}s make ${a*b}?`,`${b} × ${a} = ${a*b}.`)}return R(0,2)?gMult():(()=>{const a=R(101,199),b=R(4,9);return num(`${a} × ${b} = ?`,a*b,'Split into hundreds, tens and ones.',`${a} × ${b} = ${a*b}.`)})()},
+ y_round:L=>{const n=L===1?R(11,99):L===2?R(101,999):R(1001,9499),to=L===1?10:pick(L===2?[10,100]:[10,100,1000]),r=Math.round(n/to)*to;return num(`Round ${V3F(n)} to the nearest ${V3F(to)}.`,r,'Look one digit to the right. 5 or more rounds up.',`${V3F(n)} rounds to ${V3F(r)}.`)},
+ o_seq:L=>{if(L===3)return gSeq();const a=R(1,20),d=R(2,L===1?9:11),s=[0,1,2,3,4].map(i=>L===1?a+i*d:a+i*d+i*(i-1)/2),ans=s.pop();return num(`What comes next?  ${s.join(', ')}, ?`,ans,'Write down the jump between each pair.',L===1?`Add ${d} each time.`:'The jump grows by 1 each time.')}
+};
+Object.entries(LV3).forEach(([id,f])=>{topic3(id).gen=()=>f(levelOf(id))});
+const V3settle2=settle;
+settle=ok=>{
+  const q=S.qs[S.i],id=q&&q.tid;
+  if(id&&LV3[id]){const before=levelOf(id),p=lvl3();p[id]=Math.max(0,Math.min(12,(p[id]||0)+(ok?1:-2)));if(levelOf(id)>before)setTimeout(()=>banner('Level '+levelOf(id)+'!'),1500)}
+  V3settle2(ok);
+};
+const V3tile=tile;
+tile=t=>{const h=V3tile(t);return LV3[t.id]?h.replace('<span class="tstars"',`<span class="lvl">Level ${levelOf(t.id)} of 3</span><span class="tstars"`):h};
+
+/* ---------- picture lessons with a worked "try one" ---------- */
+const lb=(c,t)=>`<span class="lbox" style="background:${c}">${t}</span>`;
+const lr=(...x)=>`<div class="lpic">${x.join('')}</div>`;
+const CY='#FFF0B3',CB='#CFE9FF',CG='#BDF0D6',CK='#FFD6E8';
+LESS.push(
+ ['y_money','Money and change',['Find the total cost first.','Count up from the cost to the money you paid.','$3.50 paid with $5: up 50c to $4, then $1 more. Change $1.50.']],
+ ['y_time','Elapsed time',['Jump to the next whole hour.','Then add the minutes that are left.','3:45 plus 30 minutes: 15 minutes reaches 4:00, then 15 more is 4:15.']],
+ ['y_data','Reading a table',['Read the headings first.','Put your finger on the row and column you need.','"How many more" means take the smaller from the bigger.']],
+ ['y_voc','Same and opposite',['A synonym means nearly the same.','An antonym means the opposite.','Try the word in a sentence, then swap in each choice.']],
+ ['y_matter','Solids, liquids, gases',['A solid keeps its shape.','A liquid pours and takes the shape of its cup.','A gas spreads out to fill the whole space.']],
+ ['y_life','Food chains',['Plants make food from sunlight: they are producers.','Animals that eat plants or animals are consumers.','Fungi break down dead things: they are decomposers.']],
+ ['y_force','Forces',['A push moves something away, a pull brings it closer.','Friction slows things that rub.','Gravity and magnets work without touching.']],
+ ['y_space','Earth and space',['The Earth spins once a day.','It circles the Sun once a year.','The planets in order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.']],
+ ['o_code','Secret codes',['Write the alphabet.','Count how far the first letter moved.','Move every other letter the same way.']],
+ ['o_odd','Odd one out',['Ask what three of them share.','Name the group out loud.','The one that cannot join the group is the answer.']]
+);
+const PIC3={
+ y_place:lr(lb(CK,'4<small>thousands</small>'),lb(CY,'7<small>hundreds</small>'),lb(CG,'2<small>tens</small>'),lb(CB,'5<small>ones</small>')),
+ y_add:'<pre class="lpre">  348\n+ 275\n─────\n  623</pre>',
+ y_mult:lr(lb(CB,'40 × 6<small>240</small>'),lb(CK,'7 × 6<small>42</small>'),'<b>= 282</b>'),
+ y_frac:lr(lb(CG,'5'),lb(CG,'5'),lb(CG,'5'),lb('#fff','5'))+'<p>Three of the four parts of 20 make 15.</p>',
+ y_area:`<svg viewBox="0 0 160 96" style="width:220px;display:block"><g fill="#FFF0B3" stroke="#22304A" stroke-width="2">${Array.from({length:15},(_,i)=>`<rect x="${5+(i%5)*30}" y="${3+(i/5|0)*30}" width="30" height="30"/>`).join('')}</g></svg><p>5 across and 3 down makes 15 squares.</p>`,
+ y_round:lr(lb(CB,'3,400'),'→',lb(CK,'3,462'),'→→',lb(CG,'3,500<small>closer</small>')),
+ y_gram:lr(lb(CY,'the dog’s bone<small>belongs to the dog</small>'),lb(CB,'don’t<small>do not</small>')),
+ o_reason:lr(lb(CB,'5'),'×3 →',lb(CY,'15'),'+4 →',lb(CG,'19'))+'<p>Backwards: 19 − 4 = 15, then 15 ÷ 3 = 5.</p>',
+ o_seq:lr(lb(CB,'2'),'+3',lb(CB,'5'),'+4',lb(CB,'9'),'+5',lb(CG,'14')),
+ o_logic:lr(lb(CG,'tallest<small>Ava</small>'),lb(CY,'middle<small>Ben</small>'),lb(CK,'shortest<small>Cleo</small>')),
+ o_read:lr(lb(CY,'1. Read the question'),lb(CB,'2. Find the sentence'),lb(CG,'3. Check each choice')),
+ o_ana:lr(lb(CB,'bird → nest'),'same link',lb(CG,'bee → hive')),
+ y_money:lr(lb(CB,'$3.50'),'+50c',lb(CY,'$4'),'+$1',lb(CG,'$5'))+'<p>Change is $1.50.</p>',
+ y_time:lr(lb(CB,'3:45'),'+15 min',lb(CY,'4:00'),'+15 min',lb(CG,'4:15')),
+ y_data:'<table class="dtab"><tr><th>Pet</th><th>Votes</th></tr><tr><td>Dog</td><td>9</td></tr><tr><td>Cat</td><td>6</td></tr></table><p>9 − 6 = 3 more votes for dogs.</p>',
+ y_voc:lr(lb(CG,'big = large'),lb(CK,'big ≠ small')),
+ y_matter:lr(lb(CB,'🧊<small>solid</small>'),lb(CG,'💧<small>liquid</small>'),lb(CY,'💨<small>gas</small>')),
+ y_life:lr(lb(CY,'☀️'),'→',lb(CG,'🌿'),'→',lb(CB,'🦗'),'→',lb(CK,'🐸')),
+ y_force:lr(lb(CB,'👉<small>push</small>'),lb(CG,'🧲<small>magnet</small>'),lb(CK,'⬇️<small>gravity</small>')),
+ y_space:lr(lb(CY,'☀️'),lb(CB,'Mercury'),lb(CK,'Venus'),lb(CG,'Earth'),lb(CY,'Mars')),
+ o_code:lr(lb(CB,'C→D'),lb(CB,'A→B'),lb(CB,'T→U'),'<b>CAT = DBU</b>'),
+ o_odd:lr(lb(CG,'🍎'),lb(CG,'🍌'),lb(CG,'🍐'),lb(CK,'🪑<small>odd one</small>'))
+};
+V3V.lib=()=>{
+  const t=S.try3;
+  $v.innerHTML=`<div class="qhead">${mascotBtn('think','',false)}${bubble('Pick a lesson. See the picture, try one with me, then practise!')}</div>
+  ${LESS.map(([tid,name,steps],i)=>`<section class="card lesson3"><button class="lhead" data-act="lopen" data-i="${i}" aria-expanded="${S.lopen===i}"><span>${name}</span><span aria-hidden="true">${S.lopen===i?'−':'+'}</span></button>${S.lopen===i?`${PIC3[tid]||''}<ol class="steps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+  ${t&&t.i===i?`<div class="fb hint"><p><b>Try one:</b> ${t.q.q}</p>${t.q.vis||''}${t.q.kind==='choice'?`<p class="sub">Choices: ${t.q.options.map(o=>esc(o.label)).join(' · ')}</p>`:''}${t.step?`<p><b>Clue:</b> ${t.q.hint}</p>`:''}${t.step>1?`<p><b>Answer:</b> ${esc(t.q.show)}. ${t.q.why}</p>`:''}</div>`:''}
+  <div class="actions"><button class="btn alt small" data-act="try3" data-i="${i}">${!t||t.i!==i?'Try one with me':t.step===0?'Give me a clue':t.step===1?'Show the answer':'Another one'}</button><button class="btn" data-act="start" data-id="${tid}">Practise this</button><button class="btn alt small" data-act="say3" data-i="${i}">Read to me</button></div>`:''}</section>`).join('')}`;
+};
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act="try3"]');if(!b)return;
+  const i=+b.dataset.i,t=S.try3,y=window.scrollY;
+  if(!t||t.i!==i||t.step>1)S.try3={i,step:0,q:topic3(LESS[i][0]).gen()};else t.step++;
+  snd.tap();render();window.scrollTo(0,y);
 });
 
 S.sync='ok';
