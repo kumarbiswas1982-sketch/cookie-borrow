@@ -629,7 +629,46 @@ canvas#stk{height:auto;width:100%;max-width:360px;touch-action:none}
 .lesson3 svg{margin-inline:auto}
 @media (max-width:560px){.top{gap:6px;padding-block:8px}.top .chips{gap:6px}.top .chip,.top .brand{min-height:44px;min-width:44px;font-size:1rem;padding:2px 9px}.card>.gtabs{flex-wrap:nowrap;overflow-x:auto;padding-block:2px 8px}.card>.gtabs .gtab{flex:none}}
 .btn:disabled{opacity:.5}
-#slimecv{width:min(100%,380px);height:auto;touch-action:none;cursor:grab}
+/* ===== Slime Shop v5: juicy goo, mystery slimes ===== */
+body.myst-open{overflow:hidden}
+body.myst-open .wrap{position:relative;z-index:46}
+#slimecv,#slmrev{display:block;margin-inline:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#slimecv{width:min(100%,360px);height:auto}
+#slimecv:active,#slmrev:active{cursor:grabbing}
+#slimecv:focus-visible,#slmrev:focus-visible{border-radius:20px}
+.slmstage{align-items:center;text-align:center}
+.slm-wrap{position:relative;width:100%;display:flex;justify-content:center}
+.slm-desc{margin:2px 0 0;font-family:var(--display);font-weight:700;font-size:1.05rem;color:#4A3B63}
+.slmstage .sqname,.mrevcard .sqname{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.slm-rar{display:inline-block;font-family:var(--display);font-weight:800;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.35;color:var(--ink);background:var(--rc,#A9B8D0);border:2px solid var(--ink);border-radius:99px;padding:1px 9px;vertical-align:middle}
+.mystbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#2B1E5C,#5A3AA8 55%,#8A63F2);color:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);padding:14px 16px;margin:16px 0}
+.mystbox h3{margin:0;font-size:1.35rem;color:#fff}
+.mystbox p{margin:4px 0 0;font-size:.92rem;font-weight:600;line-height:1.35;color:#EFE8FF}
+.mystart{flex:none;width:74px;height:74px;background:radial-gradient(circle at 38% 30%,rgba(255,255,255,.35),transparent 62%);border-radius:20px;padding:4px;display:grid;place-items:center}
+.mystart svg{width:100%;height:auto;display:block;animation:mystbob 2.8s ease-in-out infinite}
+@keyframes mystbob{50%{transform:translateY(-4px) rotate(3deg)}}
+.mysttxt{flex:1 1 190px;min-width:170px}
+.mystpips{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.mystpip{display:block;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12)}
+.mystpip.on{background:var(--pc);border-color:#fff}
+.mystdone{font-family:var(--display);font-weight:800;font-size:1.1rem;background:rgba(255,255,255,.18);border:2px dashed rgba(255,255,255,.55);padding:8px 12px;border-radius:16px}
+.slm-open{flex:none;background:var(--sun)}
+.slm-myst{background:linear-gradient(180deg,#FFFDF4,#FFF1FA)}
+.slm-lock{background:linear-gradient(180deg,#3B3368,#231C4B);color:#fff}
+.slm-lock b{color:#fff}
+.slm-lock .slp{opacity:.96}
+.slm-locktag{font-family:var(--display);font-weight:800;font-size:.85rem;line-height:1.2;border:2px dashed rgba(255,255,255,.5);border-radius:12px;padding:7px 14px;color:#E9E1FF}
+.slm-sil{animation:silbob 3.4s ease-in-out infinite}
+@keyframes silbob{50%{transform:translateY(-3px)}}
+.mreveal{position:fixed;inset:0;z-index:80;background:rgba(27,20,58,.74);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mrevcard{width:min(100%,400px);margin:auto;background:linear-gradient(180deg,#fff,#FFF3FB);border:4px solid var(--ink);border-radius:28px;box-shadow:0 10px 0 var(--ink),0 0 0 7px var(--rc,#B48CFF);padding:16px 18px 18px;text-align:center;animation:mrevIn .38s cubic-bezier(.2,1.5,.4,1)}
+@keyframes mrevIn{0%{transform:scale(.55) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.mrevkicker{margin:0;font-family:var(--display);font-weight:800;font-size:1.05rem;color:#5A3AA8}
+#slmrev{width:min(100%,280px);height:auto;margin:2px auto 0}
+.mrevdesc{margin:6px 0 10px;font-weight:600;color:#4A3B63}
+.mrevcard .actions{justify-content:center;margin-top:6px}
+html.calm .mystart svg,html.calm .slm-sil,html.calm .mrevcard{animation:none}
+@media (max-width:480px){.mystbox{gap:10px;padding:12px}.mystart{width:58px;height:58px}.mystbox h3{font-size:1.2rem}.slm-open{width:100%}}
 .slp{width:96px;display:block}.slp svg,.wart svg{width:100%;height:auto;display:block}
 #toast3{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;border-radius:16px;padding:10px 18px;z-index:60;font-family:var(--display);font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:90vw}
 #toast3.on{transform:translate(-50%,0);opacity:1}
@@ -6381,75 +6420,779 @@ document.body.addEventListener('click',e=>{
 });
 
 /* ======================= Slime Shop: poke, stretch and collect ======================= */
+const SLIME_META={
+ green:['bubbles','Fresh, wobbly and extra squishy.'],
+ pink:['bubbles','Bouncy bubblegum goo with a sweet shine.'],
+ blue:['bubbles','Cool, glossy and ready for a big stretch.'],
+ lemon:['bubbles','Zingy sunshine goo that wobbles like jelly.'],
+ cloud:['cloud','Fluffy white fluff with soft little bubbles.'],
+ berry:['berries','Juicy berry goo dotted with ripe berries.'],
+ choc:['chips','Rich chocolate goo packed with choc chips.'],
+ mint:['sprinkles','Cool mint goo covered in rainbow sprinkles.'],
+ ocean:['pearls','Sparkling sea goo hiding shiny pearls.'],
+ love:['hearts','Pink love goo with floating little hearts.'],
+ flower:['flowers','A spring garden of petals and flowers.'],
+ butter:['butterflies','Dreamy pastel goo with fluttering wings.'],
+ star:['stars','Midnight goo twinkling with tiny stars.'],
+ rain:['rainbow','Five swirly colours that never stop flowing.'],
+ uni:['sparkle','Magical pastel goo with unicorn sparkles.'],
+ lava:['lava','Warm glowing goo with flickering embers.'],
+ ice:['crystal','Chilly crystal goo with frosty sparkles.'],
+ galaxy:['galaxy','Deep space goo swirling with faraway stars.'],
+ diamond:['diamond','Gemstone goo with dazzling crystal facets.'],
+ gold:['gold','Royal golden goo with a moving metal shine.']
+};
 const SLIME=[['green','Gooey Green',150,['#B6F26B','#5CC43A'],''],['pink','Bubblegum',190,['#FFC1DC','#FF6FAE'],''],['blue','Blue Lagoon',230,['#BDEBFF','#3FA7F5'],''],['lemon','Lemon Butter',270,['#FFF7B0','#FFD22E'],''],
 ['cloud','Cloud Fluff',310,['#FFFFFF','#CFE3FF'],'○'],['berry','Berry Crunch',350,['#FFB3C1','#E0446B'],'●'],['choc','Choc Chip',390,['#E8C39E','#A8693C'],'♦'],['mint','Mint Sprinkle',430,['#D3FBE6','#49D3A0'],'▮'],
 ['ocean','Ocean Pearl',470,['#A6F0E8','#1D8FC4'],'○'],['love','Love Heart',510,['#FFD6E8','#FF4F8B'],'♥'],['flower','Flower Garden',550,['#E9FFD6','#8FD16A'],'✿'],['butter','Butterfly Wings',590,['#E4D4FF','#8A63F2'],'ʚɞ'],
 ['star','Starry Night',630,['#8F8CF5','#2E2A6E'],'★'],['rain','Rainbow Swirl',670,['#FF8A80','#FFD54A','#6BD68A','#5AB8FF','#B48CFF'],''],['uni','Unicorn Dream',710,['#FFE1F5','#C6B4FF','#AEEBFF'],'✦'],['lava','Lava Glow',750,['#FFE066','#FF5A36'],'✺'],
 ['ice','Frozen Crystal',790,['#FFFFFF','#9BD8F5'],'❄'],['galaxy','Galaxy Goo',830,['#FF78AD','#6A4BD1','#141B4D'],'✦'],['diamond','Diamond Slime',865,['#FFFFFF','#BFF3FF','#D9C8FF'],'◆'],['gold','Royal Gold',900,['#FFF6C2','#FFC933','#D98E00'],'♛']
-].map(([id,name,price,col,bit])=>({id,name,price,col,bit}));
+].map(([id,name,price,col,bit])=>{const m=SLIME_META[id]||['bubbles',''];return{id,name,price,col,bit,mat:m[0],desc:m[1],myst:false}});
+const RART={common:['Common','#A9B8D0'],rare:['Rare','#5AB8FF'],epic:['Epic','#B48CFF'],legend:['Legendary','#FFC933']};
+const MYST_PRICE=320;
+const MYST=[
+ ['myst-ooze','Mystery Ooze',['#4A2C6F','#2FE0A8'],'?','common','mystery','A giggly swirl of sneaky purple goo.'],
+ ['myst-ghost','Phantom Goo',['#DFF9FF','#9BD8F5'],'✦','common','ghost','A chilly little ghost that wobbles when poked.'],
+ ['myst-potion','Potion Riddle',['#7A4BD6','#7BF25B'],'✺','rare','potion','Fizzy spell bubbles with a secret inside.'],
+ ['myst-holo','Holo Secret',['#FFB3E6','#AEEBFF','#FFF3A8','#C6B4FF'],'✧','rare','holo','Changes colour every way you stretch it.'],
+ ['myst-shadow','Shadow Slime',['#1B1642','#4B3A97'],'★','epic','shadow','Midnight goo with glowing secret sparkles.'],
+ ['myst-dragon','Dragon Egg',['#A6F26B','#1F8F6A','#FFD54A'],'✶','epic','dragon','Warm emerald goo with tiny golden scales.'],
+ ['myst-comet','Comet Clue',['#2B3A8F','#59C7FF','#FFE066'],'◆','epic','comet','A streaky space slime from the edge of the sky.'],
+ ['myst-royal','Secret Royal',['#FFF6C2','#FFC933','#FF78AD'],'♛','legend','royal','The rarest slime of all, hiding royal jewels.']
+].map(([id,name,col,bit,rar,mat,desc])=>({id,name,price:MYST_PRICE,col,bit,rar,mat,desc,myst:true}));
+SLIME.push(...MYST);
+const MYST_W={common:10,rare:6,epic:3,legend:1};
 const slimeById=id=>SLIME.find(s=>s.id===id);
-let SLN=0;
-const slimeSvg=s=>{const u='slg'+(++SLN);return `<svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1">${s.col.map((c,i)=>`<stop offset="${i/(s.col.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient></defs><path d="M14 74C6 52 26 48 30 32S58 8 76 22s36 22 32 46c10 22-26 26-48 22s-40 2-46-16z" fill="url(#${u})" stroke="#22304A" stroke-width="4"/><ellipse cx="44" cy="34" rx="12" ry="6" fill="#fff" opacity=".7" transform="rotate(-28 44 34)"/>${s.bit?[[40,62],[70,46],[82,70],[58,76]].map(([x,y])=>`<text x="${x}" y="${y}" font-size="13" text-anchor="middle" fill="#fff" stroke="#22304A" stroke-width=".6">${s.bit}</text>`).join(''):''}</svg>`};
+let SLF='all';let SLREV=null;
+const slmOwned=s=>own3().includes('sl:'+s.id);
 
-/* a ring of points on springs; the finger pulls the nearest ones and the rest follow */
-function slimePlay(cv,s){
-  const x=cv.getContext('2d'),N=36,C=180,still=calm();
-  const rest=i=>{const a=i/N*Math.PI*2;return [C+Math.cos(a)*120,C+14+Math.sin(a)*(Math.sin(a)>0?88:104)]};
-  const P=Array.from({length:N},(_,i)=>{const [px,py]=rest(i);return {x:px,y:py,vx:0,vy:0,w:0}});
-  const bits=s.bit?Array.from({length:22},()=>({i:R(0,N-1),f:Math.sqrt(Math.random())*.82,z:R(14,24)})):[];
-  let grab=null,last=0,t=0;
-  const at=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*360/r.height]};
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
-    const [mx,my]=at(e);grab={x:mx,y:my,sx:mx,sy:my};
-    /* a poke squashes the goo away from the finger */
-    P.forEach(p=>{const d=Math.hypot(p.x-mx,p.y-my);p.w=Math.exp(-d*d/9000);p.ox=p.x;p.oy=p.y;p.vx+=(p.x-mx)*p.w*.12;p.vy+=(p.y-my)*p.w*.12});
-    tone(190,0,.13,'sine',.22,80)});
-  cv.addEventListener('pointermove',e=>{if(!grab)return;const [mx,my]=at(e);grab.x=mx;grab.y=my;const d=Math.hypot(mx-grab.sx,my-grab.sy);if(d-last>45){last=d;tone(240+d,0,.08,'sine',.12,120)}});
-  const up=()=>{if(!grab)return;grab=null;last=0;tone(120,0,.28,'sine',.2,340);
-    SAVE.st=SAVE.st||{};SAVE.st.slime=(SAVE.st.slime||0)+1;persist();const n=document.getElementById('sln');if(n)n.textContent=SAVE.st.slime;if(SAVE.st.slime%20===0)confettiAt(cv,30)};
-  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  const frame=()=>{
-    t+=.03;
-    P.forEach((p,i)=>{
-      let [tx,ty]=rest(i);if(!still){tx+=Math.sin(t+i*.7)*2;ty+=Math.cos(t+i*.5)*2}
-      if(grab){tx+=((p.ox+(grab.x-grab.sx)*1.05)-tx)*p.w;ty+=((p.oy+(grab.y-grab.sy)*1.05)-ty)*p.w}
-      const a=P[(i+N-1)%N],b=P[(i+1)%N];
-      p.vx+=(tx-p.x)*.045+((a.x+b.x)/2-p.x)*.16;p.vy+=(ty-p.y)*.045+((a.y+b.y)/2-p.y)*.16;
-      p.vx*=still?.6:.84;p.vy*=still?.6:.84});
-    P.forEach(p=>{p.x=Math.max(6,Math.min(354,p.x+p.vx));p.y=Math.max(6,Math.min(354,p.y+p.vy))});
-    const cx=P.reduce((a,p)=>a+p.x,0)/N,cy=P.reduce((a,p)=>a+p.y,0)/N;
-    x.clearRect(0,0,360,360);x.beginPath();
-    x.moveTo((P[N-1].x+P[0].x)/2,(P[N-1].y+P[0].y)/2);
-    P.forEach((p,i)=>{const q=P[(i+1)%N];x.quadraticCurveTo(p.x,p.y,(p.x+q.x)/2,(p.y+q.y)/2)});
-    x.closePath();const g=x.createLinearGradient(60,60,300,320);s.col.forEach((c,i)=>g.addColorStop(i/(s.col.length-1),c));
-    x.fillStyle=g;x.fill();x.lineWidth=5;x.strokeStyle='#22304A';x.stroke();
-    x.textAlign='center';x.textBaseline='middle';x.lineWidth=2;
-    bits.forEach(b=>{const p=P[b.i],bx=cx+(p.x-cx)*b.f,by=cy+(p.y-cy)*b.f;x.font=b.z+'px sans-serif';x.strokeText(s.bit,bx,by);x.fillStyle='#fff';x.fillText(s.bit,bx,by)});
-    x.fillStyle='rgba(255,255,255,.65)';x.beginPath();x.ellipse(cx-48,cy-52,28,13,-.5,0,7);x.fill();x.beginPath();x.arc(cx-8,cy-68,6,0,7);x.fill();
-    G.raf=requestAnimationFrame(frame)};
-  frame();
+let SLN=0;
+const slimeSvg=s=>{
+  const n=++SLN,u='slg'+n,c='slc'+n,D='M14 74C6 52 26 48 30 32S58 8 76 22s36 22 32 46c10 22-26 26-48 22s-40 2-46-16z';
+  const col=(s&&Array.isArray(s.col)&&s.col.length?s.col:['#B6F26B','#5CC43A']).slice(0,5),k=col.length,last=col[k-1];
+  const lum=h=>{const x=String(h||'').replace('#','');const q=(x.length===3?x.replace(/./g,'$&$&'):x).padEnd(6,'0');const v=parseInt(q.slice(0,6),16)||0;return((v>>16&255)*.299+(v>>8&255)*.587+(v&255)*.114)/255};
+  const dark=lum(col[0])<.68,m=String((s&&s.mat)||'').toLowerCase(),bit=(s&&s.bit)||'';
+  let deco='';
+  if(m==='sprinkles')deco=`<g fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M35 46l6-4" stroke="#FF78AD"/><path d="M65 41l5 3" stroke="#FFC933"/><path d="M78 58l6-2" stroke="#5AB8FF"/><path d="M49 72l4 5" stroke="#fff"/><path d="M88 66l4 3" stroke="#FF78AD"/><path d="M69 76l5-3" stroke="#FFC933"/></g>`;
+  else if(m==='chips')deco=`<g fill="#5A3A22"><ellipse cx="36" cy="47" rx="4.3" ry="3" transform="rotate(-22 36 47)"/><ellipse cx="68" cy="42" rx="3.8" ry="2.8" transform="rotate(18 68 42)"/><ellipse cx="82" cy="65" rx="4.6" ry="3.2" transform="rotate(-12 82 65)"/><ellipse cx="49" cy="73" rx="4" ry="2.7" transform="rotate(28 49 73)"/><ellipse cx="87" cy="50" rx="3.2" ry="2.3" transform="rotate(40 87 50)"/></g>`;
+  else if(m==='berries')deco=`<g fill="#C2185B"><circle cx="36" cy="46" r="4.8"/><circle cx="69" cy="42" r="4.2"/><circle cx="83" cy="65" r="5"/><circle cx="51" cy="73" r="4.2"/></g><g fill="#fff" opacity=".85"><circle cx="37.5" cy="44.3" r="1.3"/><circle cx="70.4" cy="40.6" r="1.2"/><circle cx="84.6" cy="63.1" r="1.4"/><circle cx="52.4" cy="71.4" r="1.2"/></g>`;
+  else if(m==='pearls'||m==='cloud')deco=`<g fill="#fff" fill-opacity=".34"><circle cx="36" cy="46" r="6"/><circle cx="70" cy="42" r="5"/><circle cx="83" cy="64" r="6.5"/><circle cx="51" cy="73" r="4.4"/></g><g fill="#fff" opacity=".85"><circle cx="34" cy="44" r="1.8"/><circle cx="68.5" cy="40.5" r="1.5"/><circle cx="80.8" cy="61.8" r="2"/><circle cx="49.5" cy="71.5" r="1.3"/></g>`;
+  else if(m==='stars'||m==='galaxy'||m==='comet'||m==='sparkle')deco=`<g text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700"><text x="37" y="48" font-size="11" fill="#fff">✦</text><text x="69" y="44" font-size="9" fill="#FFE066">✧</text><text x="82" y="67" font-size="12" fill="#fff">✦</text><text x="51" y="74" font-size="8" fill="#FFE066">✧</text><circle cx="88" cy="49" r="1.7" fill="#fff" opacity=".85"/><circle cx="61" cy="74" r="1.5" fill="#FFE066" opacity=".9"/></g>`;
+  else if(m==='lava')deco=`<circle cx="37" cy="46" r="5.2" fill="#FFE066"/><circle cx="71" cy="43" r="4" fill="#FF9F1C"/><circle cx="83" cy="65" r="6" fill="#FFC933"/>`;
+  else if(m==='crystal'||m==='diamond')deco=`<g fill="#fff" fill-opacity=".34" stroke="#fff" stroke-opacity=".8" stroke-width="1" stroke-linejoin="round"><path d="M36 43l6 9-11 1z"/><path d="M70 41l6 10-11 1z"/><path d="M82 61l6 9-11 1z"/></g>`;
+  else if(m==='gold'||m==='royal')deco=`<g text-anchor="middle" font-family="system-ui,sans-serif" fill="#fff"><text x="37" y="49" font-size="12">✦</text><text x="82" y="68" font-size="14">✦</text><text x="70" y="43" font-size="8" opacity=".85">✧</text></g>`;
+  else if(m==='shadow')deco=`<circle cx="36" cy="47" r="2.8" fill="#4FF3FF"/><circle cx="71" cy="43" r="2.4" fill="#fff"/><circle cx="83" cy="66" r="3" fill="#4FF3FF"/>`;
+  else if(m==='potion')deco=`<g fill="#D9FFE8" fill-opacity=".55" stroke="#fff" stroke-width="1.2"><circle cx="36" cy="46" r="5"/><circle cx="71" cy="43" r="3.8"/><circle cx="83" cy="65" r="5.5"/></g>`;
+  else if(m==='dragon')deco=`<g fill="none" stroke="#FFD447" stroke-width="2" stroke-linecap="round"><path d="M33 48q6-7 13 0"/><path d="M75 62q6-7 13 0"/></g><circle cx="72" cy="42" r="2.4" fill="#FFE88A"/>`;
+  else if(m==='holo'||m==='rainbow')deco=`<circle cx="36" cy="47" r="4.2" fill="#FF78AD"/><circle cx="71" cy="43" r="3.8" fill="#FFD54A"/><circle cx="83" cy="66" r="4.4" fill="#5AB8FF"/>`;
+  const stops=col.map((v,i)=>`<stop offset="${k>1?i/(k-1):0}" stop-color="${v}"/>`).join('');
+  const bub=`<g fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".68" stroke-width="1.25"><circle cx="78" cy="37" r="4.6"/><circle cx="88" cy="53" r="3"/><circle cx="68" cy="29" r="2.2"/></g>`;
+  const bits=bit?`<g fill="${dark?'#fff':'#22304A'}" opacity="${dark?'.88':'.5'}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800"><text x="41" y="60" font-size="13">${bit}</text><text x="70" y="52" font-size="12">${bit}</text><text x="82" y="70" font-size="11">${bit}</text><text x="57" y="79" font-size="10.5">${bit}</text></g>`:'';
+  return `<svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1">${stops}</linearGradient><clipPath id="${c}"><path d="${D}"/></clipPath></defs><ellipse cx="60" cy="89" rx="36" ry="6.5" fill="#22304A" opacity=".14"/><path d="${D}" fill="url(#${u})" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#${c})"><ellipse cx="88" cy="77" rx="34" ry="22" fill="${last}" opacity=".2"/><ellipse cx="56" cy="84" rx="25" ry="6" fill="#fff" opacity=".15"/>${deco}${bub}${bits}</g><ellipse cx="43" cy="32" rx="13" ry="5.5" transform="rotate(-28 43 32)" fill="#fff" opacity=".72"/><circle cx="58" cy="24" r="3" fill="#fff" opacity=".85"/></svg>`;
+};
+const slimeMystSvg=s=>{
+  const n=++SLN,u='smg'+n,c='smc'+n,D='M14 74C6 52 26 48 30 32S58 8 76 22s36 22 32 46c10 22-26 26-48 22s-40 2-46-16z';
+  const r=s&&s.rar,ac=r==='legend'?'#FFC933':r==='epic'?'#B48CFF':r==='rare'?'#5AB8FF':'#A9B8D0';
+  return `<svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A427A"/><stop offset=".55" stop-color="#332B66"/><stop offset="1" stop-color="#231D49"/></linearGradient><clipPath id="${c}"><path d="${D}"/></clipPath></defs><ellipse cx="60" cy="89" rx="36" ry="6.5" fill="#22304A" opacity=".14"/><path d="${D}" fill="url(#${u})" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/><g clip-path="url(#${c})"><ellipse cx="88" cy="77" rx="34" ry="22" fill="#120F31" opacity=".32"/><circle cx="60" cy="55" r="29" fill="${ac}" opacity=".14"/><circle cx="60" cy="55" r="19" fill="${ac}" opacity=".12"/><ellipse cx="43" cy="32" rx="13" ry="5.5" transform="rotate(-28 43 32)" fill="#fff" opacity=".16"/><circle cx="58" cy="24" r="2.6" fill="#fff" opacity=".28"/><g text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700"><text x="36" y="50" font-size="9" fill="#fff" opacity=".32">✦</text><text x="86" y="75" font-size="7" fill="${ac}" opacity=".38">✦</text></g><text x="60" y="68" text-anchor="middle" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="${ac}" stroke="#22304A" stroke-width="1" paint-order="stroke" stroke-linejoin="round">?</text></g><g text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" stroke="#22304A" stroke-width=".8" stroke-linejoin="round" paint-order="stroke"><text x="96" y="27" font-size="12" fill="#fff">✦</text><text x="17" y="43" font-size="9" fill="${ac}">✦</text></g></svg>`;
+};
+const mystPodSvg=()=>{
+  const n=++SLN,u='mpg'+n,c='mpc'+n,B='M50 35c16 0 29 11 29 28 0 17-12 26-29 26S21 80 21 63c0-17 13-28 29-28z';
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A7FF"/><stop offset=".5" stop-color="#9B6BFF"/><stop offset="1" stop-color="#5B35C9"/></linearGradient><clipPath id="${c}"><path d="${B}"/></clipPath></defs><ellipse cx="50" cy="91" rx="31" ry="5.5" fill="#22304A" opacity=".15"/><path d="M50 16C43 7 32 6 31 12c-1 7 10 9 19 4zM50 16c7-9 18-10 19-4 1 7-10 9-19 4z" fill="#FF9CC4" stroke="#22304A" stroke-width="3.4" stroke-linejoin="round"/><path d="${B}" fill="url(#${u})"/><g clip-path="url(#${c})"><ellipse cx="60" cy="89" rx="29" ry="15" fill="#3F259E" opacity=".3"/><ellipse cx="50" cy="85" rx="18" ry="4" fill="#fff" opacity=".16"/><ellipse cx="34" cy="58" rx="4.5" ry="11" transform="rotate(24 34 58)" fill="#fff" opacity=".5"/><circle cx="30.5" cy="74" r="2.4" fill="#fff" opacity=".45"/></g><path d="${B}" fill="none" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/><rect x="25" y="17" width="50" height="21" rx="10.5" fill="#FF78AD" stroke="#22304A" stroke-width="4"/><path d="M32 25q9-4 18-2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><path d="M29 33c13 3 29 3 42 0" fill="none" stroke="#E14E8A" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><circle cx="50" cy="15" r="5.2" fill="#FFC1DC" stroke="#22304A" stroke-width="3.4"/><text x="50" y="75" text-anchor="middle" font-family="system-ui,sans-serif" font-size="35" font-weight="800" fill="#fff" stroke="#22304A" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">?</text><g font-family="system-ui,sans-serif" text-anchor="middle" font-weight="800" stroke="#22304A" stroke-linejoin="round" paint-order="stroke"><text x="86" y="28" font-size="15" fill="#FFE066" stroke-width="1.4">✦</text><text x="14" y="47" font-size="11" fill="#fff" stroke-width="1.2">✦</text><text x="86" y="73" font-size="10" fill="#FFE066" stroke-width="1.2">✦</text></g></svg>`;
+};
+
+/* Slime Shop engine: glossy, squishy 2D goo. Only slimePlay(cv, s) is declared at top level. */
+function slimePlay(cv, s) {
+  var TAU = Math.PI * 2, N = 40;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = cv.height = Math.round(360 * dpr);
+  var x = cv.getContext('2d');
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  /* ---------- local seeded RNG + decor layouts (built once) ---------- */
+  var sd = 2166136261, key = String(s.id || 'slime');
+  for (var ki = 0; ki < key.length; ki++) { sd ^= key.charCodeAt(ki); sd = Math.imul(sd, 16777619); }
+  var rnd = function () { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
+  var pt = function (r0, r1) { var an = rnd() * TAU, rr = r0 + (r1 - r0) * Math.sqrt(rnd()); return { u: Math.cos(an) * rr, v: Math.sin(an) * rr, a: an, s: rnd() }; };
+
+  /* ---------- colours + gradients (cached once) ---------- */
+  var cols = (Array.isArray(s.col) && s.col.length ? s.col.slice(0, 5) : ['#B6F26B', '#5CC43A']);
+  if (cols.length === 1) cols.push(cols[0]);
+  var rgb = function (h) { h = String(h).replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0]; };
+  var hexToRgba = function (h, a) { var c = rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; };
+  var crgb = rgb(cols[0]);
+  var light = (0.2126 * crgb[0] + 0.7152 * crgb[1] + 0.0722 * crgb[2]) / 255 > 0.68;
+  var colDrop = cols[1] || cols[0];
+  var gBase = x.createLinearGradient(70, 45, 310, 335);
+  for (var ci = 0; ci < cols.length; ci++) gBase.addColorStop(ci / (cols.length - 1), cols[ci]);
+  var gSheen = x.createRadialGradient(118, 92, 0, 118, 92, 215);
+  gSheen.addColorStop(0, 'rgba(255,255,255,.34)'); gSheen.addColorStop(1, 'rgba(255,255,255,0)');
+  var gShade = x.createRadialGradient(250, 305, 0, 250, 305, 200);
+  gShade.addColorStop(0, 'rgba(18,26,64,.30)'); gShade.addColorStop(1, 'rgba(18,26,64,0)');
+  var gGlow = x.createRadialGradient(180, 175, 0, 180, 175, 185);
+  gGlow.addColorStop(0, hexToRgba(cols[0], 0.2)); gGlow.addColorStop(1, hexToRgba(cols[0], 0));
+
+  /* ---------- rest ring: ellipse + tiny organic asymmetry ---------- */
+  var PX = new Float32Array(N), PY = new Float32Array(N), VX = new Float32Array(N), VY = new Float32Array(N);
+  var RX = new Float32Array(N), RY = new Float32Array(N), GW = new Float32Array(N);
+  var sa = rnd() * TAU, sb = rnd() * TAU, A0 = 0;
+  for (var i = 0; i < N; i++) {
+    var an = i / N * TAU;
+    var k = 1 + 0.022 * Math.sin(3 * an + sa) + 0.016 * Math.cos(2 * an + sb);
+    RX[i] = 180 + Math.cos(an) * 116 * k;
+    RY[i] = 175 + Math.sin(an) * 97 * k;
+    PX[i] = RX[i]; PY[i] = RY[i];
+  }
+  for (i = 0; i < N; i++) { var j = (i + 1) % N; A0 += RX[i] * RY[j] - RX[j] * RY[i]; }
+  A0 *= 0.5;
+
+  /* ---------- material + decor layout (all seeded, preallocated) ---------- */
+  var mat = s.mat || 'gloss', D = {};
+  D.bubbles = [];
+  for (i = 0, j = 4 + ((rnd() * 5) | 0); i < j; i++) { var bp = pt(0.05, 0.72); D.bubbles.push({ u: bp.u, v: bp.v, r: 4 + bp.s * 5, ph: bp.s * TAU }); }
+  if (s.bit) {
+    D.bits = [];
+    for (i = 0, j = 3 + ((rnd() * 3) | 0); i < j; i++) {
+      var gp = pt(0, 0.68), gz = Math.round(12 + gp.s * 5);
+      D.bits.push({ u: gp.u, v: gp.v, ph: gp.s * TAU, f: '800 ' + gz + 'px "Baloo 2", system-ui, sans-serif' });
+    }
+  }
+  var tw = function (n, r0, r1, rmin, rvar, mod) {
+    var arr = [];
+    for (var q = 0; q < n; q++) { var p = pt(r0, r1); arr.push({ u: p.u, v: p.v, r: rmin + p.s * rvar, ph: p.s * TAU, ci: mod ? q % mod : 0 }); }
+    return arr;
+  };
+  switch (mat) {
+    case 'cloud':
+      D.cloud = []; for (i = 0; i < 4; i++) { var p = pt(0, 0.55); D.cloud.push({ u: p.u, v: p.v, r: 26 + p.s * 18, ph: p.s * TAU }); }
+      D.cb = []; for (i = 0; i < 4; i++) { p = pt(0.1, 0.72); D.cb.push({ u: p.u, v: p.v, r: 4 + p.s * 4, ph: p.s * TAU }); }
+      break;
+    case 'berries':
+      D.berries = []; for (i = 0; i < 6; i++) { p = pt(0.05, 0.7); D.berries.push({ u: p.u, v: p.v, r: 7 + p.s * 4, ci: i % 2 }); }
+      break;
+    case 'chips':
+      D.chips = []; for (i = 0; i < 7; i++) { p = pt(0.02, 0.72); D.chips.push({ u: p.u, v: p.v, rx: 7 + p.s * 4, ry: 4.5 + p.s * 2, a: p.a }); }
+      break;
+    case 'sprinkles':
+      D.spr = []; for (i = 0; i < 12; i++) { p = pt(0, 0.76); D.spr.push({ u: p.u, v: p.v, a: p.a, l: 7 + p.s * 4, ci: (rnd() * 4) | 0 }); }
+      break;
+    case 'pearls':
+      D.pearls = []; for (i = 0; i < 6; i++) { p = pt(0.04, 0.7); D.pearls.push({ u: p.u, v: p.v, r: 6.5 + p.s * 3.5 }); }
+      break;
+    case 'hearts':
+      D.hearts = []; for (i = 0; i < 5; i++) { p = pt(0.04, 0.68); D.hearts.push({ u: p.u, v: p.v, r: 6 + p.s * 4, a: (p.s - 0.5) * 0.6, ci: i % 2 }); }
+      break;
+    case 'flowers':
+      D.flowers = []; for (i = 0; i < 4; i++) { p = pt(0.04, 0.62); D.flowers.push({ u: p.u, v: p.v, r: 9 + p.s * 4, a: p.a, ph: p.s * TAU }); }
+      break;
+    case 'butterflies':
+      D.bfly = []; for (i = 0; i < 3; i++) { p = pt(0.05, 0.58); D.bfly.push({ u: p.u, v: p.v, r: 9 + p.s * 4, a: (p.s - 0.5) * 0.8, ph: p.s * TAU, ci: i % 2 }); }
+      break;
+    case 'stars': D.tw = tw(10, 0.02, 0.78, 4, 6, 2); break;
+    case 'rainbow':
+      D.orb = [{ ph: 0, r: 24, col: '#FF7A90' }, { ph: 2.094, r: 29, col: '#5AB8FF' }, { ph: 4.189, r: 26, col: '#FFFFFF' }];
+      D.tw = tw(6, 0.02, 0.76, 4, 4, 2); break;
+    case 'sparkle': D.tw = tw(8, 0.02, 0.76, 4, 6, 2); D.dots = tw(3, 0.1, 0.72, 2, 1.5, 1); break;
+    case 'lava':
+      D.embers = []; for (i = 0; i < 8; i++) { p = pt(0.05, 0.74); D.embers.push({ u: p.u, v: p.v, r: 3.5 + p.s * 3, ph: p.s * TAU }); }
+      D.lb = []; for (i = 0; i < 3; i++) { p = pt(0.05, 0.6); D.lb.push({ u: p.u, v: p.v, r: 6 + p.s * 4, ph: p.s * TAU }); }
+      break;
+    case 'crystal': D.shards = []; for (i = 0; i < 5; i++) { p = pt(0.04, 0.62); D.shards.push({ u: p.u, v: p.v, r: 13 + p.s * 10, a: p.a }); } D.tw = tw(4, 0.05, 0.78, 6, 5, 2); break;
+    case 'diamond': D.facets = []; for (i = 0; i < 6; i++) { p = pt(0.02, 0.68); D.facets.push({ u: p.u, v: p.v, r: 12 + p.s * 9, a: p.a, ci: i % 2 }); } D.tw = tw(5, 0.02, 0.78, 5, 6, 2); break;
+    case 'galaxy': D.tw = tw(14, 0.02, 0.8, 3, 5, 3); break;
+    case 'gold': D.dot = []; for (i = 0; i < 8; i++) { p = pt(0.02, 0.76); D.dot.push({ u: p.u, v: p.v, r: 2 + p.s * 2, ph: p.s * TAU }); } break;
+    case 'mystery':
+      D.tw = tw(5, 0.02, 0.76, 4, 5, 2);
+      D.extraB = []; for (i = 0; i < 2; i++) { p = pt(0.1, 0.55); D.extraB.push({ u: p.u, v: p.v, r: 8 + p.s * 3, ph: p.s * TAU }); }
+      break;
+    case 'ghost':
+      D.wisp = []; for (i = 0; i < 4; i++) { p = pt(0, 0.55); D.wisp.push({ u: p.u, v: p.v, r: 20 + p.s * 16, ph: p.s * TAU }); }
+      D.cb = []; for (i = 0; i < 3; i++) { p = pt(0.15, 0.7); D.cb.push({ u: p.u, v: p.v, r: 4 + p.s * 3, ph: p.s * TAU }); }
+      D.tw = tw(5, 0.02, 0.76, 4, 4, 2); break;
+    case 'shadow': D.specks = tw(8, 0.02, 0.76, 2.2, 2, 2); D.tw = tw(4, 0.05, 0.76, 5, 4, 2); break;
+    case 'holo': D.tw = tw(6, 0.02, 0.76, 4, 5, 2); break;
+    case 'potion': D.pb = []; for (i = 0; i < 8; i++) { p = pt(0.02, 0.74); D.pb.push({ u: p.u, v: p.v, r: 4 + p.s * 4, ph: p.s * TAU, ci: i % 2 }); } break;
+    case 'dragon':
+      D.scales = []; for (i = 0; i < 12; i++) { p = pt(0.02, 0.74); D.scales.push({ u: p.u, v: p.v, r: 5 + p.s * 3, a: p.a, ph: p.s * TAU }); }
+      D.ember = []; for (i = 0; i < 4; i++) { p = pt(0.1, 0.7); D.ember.push({ u: p.u, v: p.v, r: 3 + p.s * 2, ph: p.s * TAU }); }
+      break;
+    case 'comet': D.streak = []; for (i = 0; i < 8; i++) { p = pt(0.02, 0.74); D.streak.push({ u: p.u, v: p.v, l: 10 + p.s * 8, a: -0.9 + p.s * 0.5, ph: p.s * TAU, ci: i % 2 }); } D.tw = tw(6, 0.02, 0.76, 4, 4, 2); break;
+    case 'royal': D.jewels = []; for (i = 0; i < 5; i++) { p = pt(0.02, 0.62); D.jewels.push({ u: p.u, v: p.v, r: 7 + p.s * 3, ci: i % 5 }); } break;
+  }
+  /* ---------- local audio: quiet noise squelch + sine bloop ---------- */
+  var nbuf = null, lastSnd = 0;
+  function noiseBuf(c) {
+    if (nbuf) return nbuf;
+    var n = Math.floor(c.sampleRate * 0.3);
+    nbuf = c.createBuffer(1, n, c.sampleRate);
+    var d = nbuf.getChannelData(0);
+    for (var q = 0; q < n; q++) d[q] = Math.random() * 2 - 1;
+    return nbuf;
+  }
+  function gate(force) { var tn = performance.now(); if (!force && tn - lastSnd < 55) return false; lastSnd = tn; return true; }
+  function squelch(f, dur, vol, f2, force) {
+    if (!gate(force)) return;
+    var c = audio(); if (!c) return;
+    try {
+      var t0 = c.currentTime, src = c.createBufferSource(); src.buffer = noiseBuf(c);
+      var bq = c.createBiquadFilter(); bq.type = 'bandpass'; bq.Q.value = 1.2;
+      bq.frequency.setValueAtTime(f, t0); bq.frequency.exponentialRampToValueAtTime(Math.max(60, f2 || f * 0.6), t0 + dur);
+      var gn = c.createGain(); gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(vol, t0 + 0.014); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(bq); bq.connect(gn); gn.connect(c.destination); src.start(t0); src.stop(t0 + dur + 0.03);
+    } catch (e) {}
+  }
+  function bloop(f1, f2, dur, vol) {
+    var c = audio(); if (!c) return;
+    try {
+      var t0 = c.currentTime, o = c.createOscillator(), gn = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + dur * 0.85);
+      gn.gain.setValueAtTime(0.0001, t0); gn.gain.exponentialRampToValueAtTime(vol, t0 + 0.025); gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(gn); gn.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.04);
+    } catch (e) {}
+  }
+  function sPoke() { squelch(900, 0.14, 0.13, 220); }
+  function sDrag(d) { var m = d < 240 ? d : 240; squelch(470 + m * 2.2, 0.075, 0.06, 250 + m * 1.7); }
+  function sRelease() { if (!gate(false)) return; bloop(190, 560, 0.26, 0.125); squelch(680, 0.11, 0.06, 300, true); }
+
+  /* ---------- pooled droplets (16) + ripples (4) ---------- */
+  var drops = [], ripples = [], dropNext = 0, ripNext = 0;
+  for (i = 0; i < 16; i++) drops.push({ on: false, x: 0, y: 0, vx: 0, vy: 0, r: 0, life: 0 });
+  for (i = 0; i < 4; i++) ripples.push({ on: false, x: 0, y: 0, r: 0, life: 0 });
+  function ripple(rx0, ry0) {
+    if (calm()) return;
+    var r = ripples[ripNext]; ripNext = (ripNext + 1) & 3;
+    r.on = true; r.x = rx0; r.y = ry0; r.r = 10; r.life = 1;
+  }
+  function spawnDrops(fx, fy, pvx, pvy, n) {
+    for (var q = 0; q < n; q++) {
+      var d = drops[dropNext]; dropNext = (dropNext + 1) & 15;
+      var an = Math.random() * TAU, sp = 1.4 + Math.random() * 2.6;
+      d.on = true; d.x = fx + (Math.random() * 14 - 7); d.y = fy + (Math.random() * 14 - 7);
+      d.vx = pvx * 0.45 + Math.cos(an) * sp; d.vy = pvy * 0.45 + Math.sin(an) * sp - 1.3;
+      d.r = 2.4 + Math.random() * 3; d.life = 1;
+    }
+  }
+
+  /* ---------- simulation state ---------- */
+  var t = 0, still = calm(), grab = null, acc = 0, lastT = performance.now(), stepN = 0;
+  var gT = 0, cx = 180, cy = 175, hw = 58, hh = 48;
+
+  function poke(mx, my, str) {
+    for (var q = 0; q < N; q++) {
+      var dx = PX[q] - mx, dy = PY[q] - my, d2 = dx * dx + dy * dy, dl = Math.sqrt(d2) || 1;
+      var f = Math.exp(-d2 / 4200) * str;
+      VX[q] += dx / dl * f; VY[q] += dy / dl * f;
+    }
+  }
+  function setWeights(mx, my) {
+    var mw = 0, q, d2;
+    for (q = 0; q < N; q++) { var dx = PX[q] - mx, dy = PY[q] - my; d2 = dx * dx + dy * dy; var w = Math.exp(-d2 / 5832); GW[q] = w; if (w > mw) mw = w; }
+    var inv = mw > 1e-6 ? 1 / mw : 1;
+    for (q = 0; q < N; q++) GW[q] *= inv;
+  }
+
+  /* one fixed 60Hz physics step: springs + neighbour cohesion + area pressure */
+  function step() {
+    t += 1 / 60; stepN++;
+    var calmNow = stepN % 6 === 1 ? calm() : still; still = calmNow;
+    var amp = calmNow ? 0.4 : 2.2;
+    var cxm = 0, cym = 0, area = 0, q, j2;
+    for (q = 0; q < N; q++) { cxm += PX[q]; cym += PY[q]; }
+    cxm /= N; cym /= N;
+    for (q = 0; q < N; q++) { j2 = q + 1 === N ? 0 : q + 1; area += PX[q] * PY[j2] - PX[j2] * PY[q]; }
+    area *= 0.5;
+    var pr = (A0 - area) / A0; if (pr > 0.35) pr = 0.35; else if (pr < -0.35) pr = -0.35;
+    var pF = pr * 2.2, K = 0.055, KN = 0.14, DMP = calmNow ? 0.6 : 0.86;
+    var gOn = grab !== null;
+    for (q = 0; q < N; q++) {
+      var ttx = RX[q] + Math.sin(t * 1.6 + q * 0.62) * amp, tty = RY[q] + Math.cos(t * 1.3 + q * 0.48) * amp;
+      if (gOn) { ttx += (grab.x - grab.sx) * GW[q]; tty += (grab.y - grab.sy) * GW[q]; }
+      var pv = q === 0 ? N - 1 : q - 1, nv = q + 1 === N ? 0 : q + 1;
+      var ax = (PX[pv] + PX[nv]) * 0.5 - PX[q], ay = (PY[pv] + PY[nv]) * 0.5 - PY[q];
+      var vx0 = VX[q] + (ttx - PX[q]) * K + ax * KN, vy0 = VY[q] + (tty - PY[q]) * K + ay * KN;
+      var dx = PX[q] - cxm, dy = PY[q] - cym, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+      vx0 += dx / dl * pF; vy0 += dy / dl * pF;
+      VX[q] = vx0 * DMP; VY[q] = vy0 * DMP;
+    }
+    for (q = 0; q < N; q++) {
+      var qx = PX[q] + VX[q], qy = PY[q] + VY[q];
+      if (qx < 8) { qx = 8; VX[q] *= -0.35; } else if (qx > 352) { qx = 352; VX[q] *= -0.35; }
+      if (qy < 8) { qy = 8; VY[q] *= -0.35; } else if (qy > 352) { qy = 352; VY[q] *= -0.35; }
+      PX[q] = qx; PY[q] = qy;
+    }
+    for (q = 0; q < 16; q++) {
+      var d = drops[q]; if (!d.on) continue;
+      d.vy += 0.28; d.x += d.vx; d.y += d.vy; d.vx *= 0.992; d.r *= 0.992; d.life -= 0.022;
+      if (d.life <= 0 || d.y > 366 || d.x < -10 || d.x > 370) d.on = false;
+    }
+    for (q = 0; q < 4; q++) {
+      var r = ripples[q]; if (!r.on) continue;
+      r.r += 2.4; r.life -= 0.035; if (r.life <= 0) r.on = false;
+    }
+  }
+
+  /* ---------- play counter ---------- */
+  function countPlay() {
+    SAVE.st = SAVE.st || {};
+    SAVE.st.slime = (SAVE.st.slime || 0) + 1;
+    persist();
+    var n = document.getElementById('sln'); if (n) n.textContent = SAVE.st.slime;
+    if (SAVE.st.slime % 20 === 0) confettiAt(cv, 30);
+  }
+
+  /* ---------- pointer + keyboard input ---------- */
+  function at(e) {
+    var r = cv.getBoundingClientRect();
+    var w = r.width || 360, h = r.height || 360;
+    return [(e.clientX - r.left) * 360 / w, (e.clientY - r.top) * 360 / h];
+  }
+  function down(e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+    var m = at(e), mx = m[0], my = m[1], now = performance.now();
+    setWeights(mx, my);
+    grab = { id: e.pointerId, x: mx, y: my, sx: mx, sy: my, vx: 0, vy: 0, pt: now, ls: 0, st: 0, lsnd: 0 };
+    poke(mx, my, 7.5);
+    ripple(mx, my);
+    sPoke();
+  }
+  function move(e) {
+    if (!grab || e.pointerId !== grab.id) return;
+    e.preventDefault();
+    var m = at(e), mx = m[0], my = m[1], now = performance.now();
+    var dt = now - grab.pt; if (dt < 1) dt = 1; else if (dt > 80) dt = 80;
+    var ivx = (mx - grab.x) / dt * 16.667, ivy = (my - grab.y) / dt * 16.667;
+    grab.vx += (ivx - grab.vx) * 0.4; grab.vy += (ivy - grab.vy) * 0.4;
+    grab.x = mx; grab.y = my; grab.pt = now;
+    var dx = mx - grab.sx, dy = my - grab.sy, d = Math.sqrt(dx * dx + dy * dy);
+    if (d > grab.st) grab.st = d;
+    if (d - grab.ls > 40 && now - grab.lsnd > 90) { grab.ls = d; grab.lsnd = now; sDrag(d); }
+  }
+  function up(e) {
+    if (!grab || e.pointerId !== grab.id) return;
+    var g = grab; grab = null;
+    var now = performance.now(), fvx = g.vx, fvy = g.vy;
+    if (now - g.pt > 90) { fvx *= 0.25; fvy *= 0.25; }
+    if (fvx > 26) fvx = 26; else if (fvx < -26) fvx = -26;
+    if (fvy > 26) fvy = 26; else if (fvy < -26) fvy = -26;
+    for (var q = 0; q < N; q++) { VX[q] += fvx * GW[q] * 0.95; VY[q] += fvy * GW[q] * 0.95; }
+    if (!calm()) {
+      ripple(g.x, g.y);
+      if (g.st > 46) spawnDrops(g.x, g.y, fvx, fvy, 4 + ((Math.random() * 5) | 0));
+    }
+    sRelease();
+    countPlay();
+  }
+  function onKey(e) {
+    var k = e.key;
+    if (k === ' ' || k === 'Spacebar' || k === 'Enter') {
+      e.preventDefault();
+      poke(180, 175, 7.5);
+      ripple(180, 175);
+      sPoke();
+      countPlay();
+    }
+  }
+  cv.addEventListener('pointerdown', down);
+  cv.addEventListener('pointermove', move);
+  cv.addEventListener('pointerup', up);
+  cv.addEventListener('pointercancel', up);
+  cv.addEventListener('keydown', onKey);
+  /* ---------- frame-shared drawing helpers (cx, cy, hw, hh, gT set each draw) ---------- */
+  var PAL_WG = ['#FFFFFF', '#FFE680'], PAL_GAL = ['#FFFFFF', '#9BE8FF', '#FF9AD5'], PAL_CY = ['#FFFFFF', '#9BE8FF'];
+  var BC = ['#C2185B', '#E0446B'], SC = ['#FFB3D1', '#FFE27A', '#A6D8FF', '#FFFFFF'], HC = ['#FFFFFF', '#FF8FB8'];
+  var FC = ['#FFFFFF', '#FFE9F2', '#FFF3B0', '#FFFFFF'], WB = ['#FFFFFF', '#FFE082'], JC = ['#E5484D', '#3E7BFA', '#2DBE7B', '#FFC933', '#8A63F2'];
+  function star4(gx, gy, r) {
+    x.beginPath(); x.moveTo(gx, gy - r);
+    x.quadraticCurveTo(gx + r * 0.16, gy - r * 0.16, gx + r, gy);
+    x.quadraticCurveTo(gx + r * 0.16, gy + r * 0.16, gx, gy + r);
+    x.quadraticCurveTo(gx - r * 0.16, gy + r * 0.16, gx - r, gy);
+    x.quadraticCurveTo(gx - r * 0.16, gy - r * 0.16, gx, gy - r);
+    x.closePath(); x.fill();
+  }
+  function twinkle(list, pal) {
+    for (var q = 0; q < list.length; q++) {
+      var b = list[q], gx = cx + b.u * hw, gy = cy + b.v * hh;
+      var a = 0.55 + 0.45 * Math.sin(gT * 2 + b.ph);
+      x.fillStyle = pal[b.ci % pal.length]; x.globalAlpha = a;
+      star4(gx, gy, b.r * (0.62 + 0.38 * a));
+    }
+    x.globalAlpha = 1;
+  }
+  function sheenBand(off, fill, w) {
+    var sx = ((off % 520) + 520) % 520 - 180;
+    x.fillStyle = fill; x.beginPath(); x.moveTo(sx, 20); x.lineTo(sx + w, 20); x.lineTo(sx + w - 70, 360); x.lineTo(sx - 70, 360); x.closePath(); x.fill();
+  }
+  function drawBub(list) {
+    x.fillStyle = 'rgba(255,255,255,.13)'; x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 1.2;
+    for (var q = 0; q < list.length; q++) {
+      var b = list[q], gx = cx + b.u * hw + Math.sin(gT * 1.2 + b.ph) * 1.5, gy = cy + b.v * hh + Math.cos(gT * 0.9 + b.ph) * 1.5;
+      x.beginPath(); x.arc(gx, gy, b.r, 0, TAU); x.fill(); x.stroke();
+      x.fillStyle = 'rgba(255,255,255,.78)'; x.beginPath(); x.arc(gx - b.r * 0.32, gy - b.r * 0.34, b.r * 0.22, 0, TAU); x.fill();
+      x.fillStyle = 'rgba(255,255,255,.13)';
+    }
+  }
+
+  /* ---------- material extras, drawn clipped inside the body ---------- */
+  function drawMat() {
+    var q, b, gx, gy, r, a;
+    switch (mat) {
+      case 'cloud':
+        x.fillStyle = 'rgba(255,255,255,.22)';
+        for (q = 0; q < D.cloud.length; q++) { b = D.cloud[q]; gx = cx + b.u * hw + Math.sin(gT * 0.8 + b.ph) * 2; gy = cy + b.v * hh; r = b.r < hw * 0.52 ? b.r : hw * 0.52; x.beginPath(); x.arc(gx, gy, r, 0, TAU); x.fill(); }
+        x.fillStyle = 'rgba(255,255,255,.2)';
+        for (q = 0; q < D.cloud.length; q++) { b = D.cloud[q]; gx = cx + b.u * hw + Math.sin(gT * 0.8 + b.ph) * 2; gy = cy + b.v * hh; r = b.r < hw * 0.52 ? b.r : hw * 0.52; x.beginPath(); x.arc(gx - r * 0.25, gy - r * 0.22, r * 0.55, 0, TAU); x.fill(); }
+        x.fillStyle = 'rgba(255,255,255,.2)'; x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1.2;
+        for (q = 0; q < D.cb.length; q++) { b = D.cb[q]; x.beginPath(); x.arc(cx + b.u * hw, cy + b.v * hh, b.r, 0, TAU); x.fill(); x.stroke(); }
+        break;
+      case 'berries':
+        for (q = 0; q < D.berries.length; q++) {
+          b = D.berries[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; r = b.r;
+          x.fillStyle = BC[b.ci]; x.beginPath(); x.arc(gx, gy, r, 0, TAU); x.fill();
+          x.fillStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.arc(gx - r * 0.32, gy - r * 0.34, r * 0.24, 0, TAU); x.fill();
+        }
+        break;
+      case 'chips':
+        for (q = 0; q < D.chips.length; q++) {
+          b = D.chips[q]; gx = cx + b.u * hw; gy = cy + b.v * hh;
+          x.fillStyle = '#5A3A22'; x.beginPath(); x.ellipse(gx, gy, b.rx, b.ry, b.a, 0, TAU); x.fill();
+          x.fillStyle = 'rgba(255,255,255,.13)'; x.beginPath(); x.ellipse(gx - b.rx * 0.2, gy - b.ry * 0.25, b.rx * 0.5, b.ry * 0.4, b.a, 0, TAU); x.fill();
+        }
+        break;
+      case 'sprinkles':
+        x.lineCap = 'round'; x.lineWidth = 3.2;
+        for (q = 0; q < D.spr.length; q++) {
+          b = D.spr[q]; gx = cx + b.u * hw; gy = cy + b.v * hh;
+          var hx = Math.cos(b.a) * b.l * 0.5, hy = Math.sin(b.a) * b.l * 0.5;
+          x.strokeStyle = SC[b.ci]; x.beginPath(); x.moveTo(gx - hx, gy - hy); x.lineTo(gx + hx, gy + hy); x.stroke();
+        }
+        break;
+      case 'pearls':
+        x.lineWidth = 1.2;
+        for (q = 0; q < D.pearls.length; q++) {
+          b = D.pearls[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; r = b.r;
+          x.fillStyle = '#F3EEE3'; x.beginPath(); x.arc(gx, gy, r, 0, TAU); x.fill();
+          x.strokeStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.arc(gx, gy, r - 0.6, 0, TAU); x.stroke();
+          x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(gx - r * 0.3, gy - r * 0.32, r * 0.3, 0, TAU); x.fill();
+        }
+        break;
+      case 'hearts':
+        for (q = 0; q < D.hearts.length; q++) {
+          b = D.hearts[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; r = b.r;
+          x.fillStyle = HC[b.ci]; x.save(); x.translate(gx, gy); x.rotate(b.a); x.scale(r, r);
+          x.beginPath(); x.moveTo(0, 0.92); x.bezierCurveTo(-1.25, 0.12, -0.92, -0.82, 0, -0.3); x.bezierCurveTo(0.92, -0.82, 1.25, 0.12, 0, 0.92); x.closePath(); x.fill(); x.restore();
+        }
+        break;
+      case 'flowers':
+        for (q = 0; q < D.flowers.length; q++) {
+          b = D.flowers[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; r = b.r;
+          x.save(); x.translate(gx, gy); x.rotate(b.a + Math.sin(gT * 0.6 + b.ph) * 0.25);
+          x.fillStyle = FC[q % 4];
+          for (var k2 = 0; k2 < 5; k2++) { a = k2 / 5 * TAU; x.beginPath(); x.arc(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55, r * 0.5, 0, TAU); x.fill(); }
+          x.fillStyle = '#FFD22E'; x.beginPath(); x.arc(0, 0, r * 0.42, 0, TAU); x.fill();
+          x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(-r * 0.12, -r * 0.12, r * 0.14, 0, TAU); x.fill();
+          x.restore();
+        }
+        break;
+      case 'butterflies':
+        for (q = 0; q < D.bfly.length; q++) {
+          b = D.bfly[q]; gx = cx + b.u * hw + Math.sin(gT * 1.1 + b.ph) * 2; gy = cy + b.v * hh + Math.cos(gT * 1.3 + b.ph) * 1.5; r = b.r;
+          var flap = 0.5 + 0.5 * Math.abs(Math.sin(gT * 3 + b.ph));
+          x.save(); x.translate(gx, gy); x.rotate(b.a + Math.sin(gT * 1.5 + b.ph) * 0.15);
+          x.fillStyle = WB[b.ci];
+          x.beginPath(); x.ellipse(-r * 0.55, -r * 0.15, r * 0.62 * flap, r * 0.45, -0.45, 0, TAU); x.fill();
+          x.beginPath(); x.ellipse(r * 0.55, -r * 0.15, r * 0.62 * flap, r * 0.45, 0.45, 0, TAU); x.fill();
+          x.fillStyle = 'rgba(255,255,255,.45)';
+          x.beginPath(); x.ellipse(-r * 0.38, r * 0.35, r * 0.34 * flap, r * 0.25, -0.2, 0, TAU); x.fill();
+          x.beginPath(); x.ellipse(r * 0.38, r * 0.35, r * 0.34 * flap, r * 0.25, 0.2, 0, TAU); x.fill();
+          x.strokeStyle = '#22304A'; x.globalAlpha = 0.55; x.lineWidth = r * 0.22; x.lineCap = 'round';
+          x.beginPath(); x.moveTo(0, -r * 0.55); x.lineTo(0, r * 0.6); x.stroke(); x.globalAlpha = 1;
+          x.restore();
+        }
+        break;
+      case 'stars': twinkle(D.tw, PAL_WG); break;
+      case 'rainbow':
+        for (q = 0; q < D.orb.length; q++) {
+          b = D.orb[q]; gx = cx + Math.cos(gT * 0.55 + b.ph) * 0.34 * hw; gy = cy + Math.sin(gT * 0.46 + b.ph * 1.3) * 0.3 * hh;
+          x.fillStyle = b.col; x.globalAlpha = 0.28; x.beginPath(); x.arc(gx, gy, b.r, 0, TAU); x.fill();
+          x.fillStyle = '#FFFFFF'; x.globalAlpha = 0.22; x.beginPath(); x.arc(gx - b.r * 0.25, gy - b.r * 0.25, b.r * 0.5, 0, TAU); x.fill();
+        }
+        x.globalAlpha = 1; twinkle(D.tw, PAL_WG); break;
+      case 'sparkle':
+        twinkle(D.tw, PAL_WG);
+        x.fillStyle = '#FFFFFF';
+        for (q = 0; q < D.dots.length; q++) { b = D.dots[q]; x.beginPath(); x.arc(cx + b.u * hw, cy + b.v * hh, b.r, 0, TAU); x.fill(); }
+        break;
+      case 'lava':
+        x.fillStyle = '#FF5A28'; x.globalAlpha = 0.1 + 0.05 * Math.sin(gT * 2.4); x.fillRect(0, 0, 360, 360); x.globalAlpha = 1;
+        x.fillStyle = '#3A1710';
+        for (q = 0; q < D.embers.length; q++) { b = D.embers[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; r = b.r * (0.78 + 0.22 * Math.sin(gT * 3 + b.ph)); x.beginPath(); x.arc(gx, gy, r, 0, TAU); x.fill(); }
+        for (q = 0; q < D.lb.length; q++) {
+          b = D.lb[q]; gx = cx + b.u * hw + Math.sin(gT * 1.4 + b.ph) * 2; gy = cy + b.v * hh + Math.cos(gT * 1.1 + b.ph) * 2; r = b.r;
+          x.fillStyle = '#FFE066'; x.beginPath(); x.arc(gx, gy, r, 0, TAU); x.fill();
+          x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.arc(gx - r * 0.3, gy - r * 0.32, r * 0.28, 0, TAU); x.fill();
+        }
+        break;
+      case 'crystal':
+        for (q = 0; q < D.shards.length; q++) {
+          b = D.shards[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; r = b.r;
+          x.save(); x.translate(gx, gy); x.rotate(b.a);
+          x.beginPath(); x.moveTo(0, -1.3 * r); x.lineTo(0.42 * r, -0.2 * r); x.lineTo(0.3 * r, 0.9 * r); x.lineTo(-0.3 * r, 1.0 * r); x.lineTo(-0.5 * r, -0.1 * r); x.closePath();
+          x.fillStyle = 'rgba(255,255,255,.24)'; x.fill(); x.lineWidth = 1.2; x.strokeStyle = 'rgba(255,255,255,.6)'; x.stroke();
+          x.beginPath(); x.moveTo(0, -1.3 * r); x.lineTo(-0.05 * r, 0.95 * r); x.strokeStyle = 'rgba(255,255,255,.35)'; x.stroke();
+          x.restore();
+        }
+        twinkle(D.tw, PAL_CY); break;
+      case 'diamond':
+        for (q = 0; q < D.facets.length; q++) {
+          b = D.facets[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; r = b.r;
+          x.save(); x.translate(gx, gy); x.rotate(b.a + gT * 0.08 * (q % 2 ? -1 : 1));
+          x.beginPath();
+          if (b.ci === 0) { x.moveTo(0, -r); x.lineTo(r * 0.85, -r * 0.2); x.lineTo(r * 0.25, r * 0.75); x.lineTo(-r * 0.45, r * 0.3); x.closePath(); x.fillStyle = 'rgba(255,255,255,.28)'; }
+          else { x.moveTo(0, -r); x.lineTo(-r * 0.85, -r * 0.15); x.lineTo(-r * 0.2, r * 0.8); x.closePath(); x.fillStyle = 'rgba(255,255,255,.16)'; }
+          x.fill(); x.lineWidth = 1.1; x.strokeStyle = 'rgba(255,255,255,.5)'; x.stroke();
+          x.restore();
+        }
+        twinkle(D.tw, PAL_CY); break;
+      case 'galaxy':
+        x.fillStyle = '#B48CFF'; x.globalAlpha = 0.14 + 0.04 * Math.sin(gT * 0.9); x.beginPath(); x.arc(cx - hw * 0.25, cy - hh * 0.2, hw * 0.55, 0, TAU); x.fill();
+        x.fillStyle = '#FF78AD'; x.globalAlpha = 0.11 + 0.03 * Math.cos(gT * 0.7); x.beginPath(); x.arc(cx + hw * 0.3, cy + hh * 0.25, hw * 0.42, 0, TAU); x.fill(); x.globalAlpha = 1;
+        twinkle(D.tw, PAL_GAL); break;
+      case 'gold':
+        sheenBand(gT * 52, 'rgba(255,255,255,.22)', 52);
+        x.fillStyle = '#FFFFFF';
+        for (q = 0; q < D.dot.length; q++) { b = D.dot[q]; a = 0.3 + 0.7 * Math.abs(Math.sin(gT * 3 + b.ph)); x.globalAlpha = a; x.beginPath(); x.arc(cx + b.u * hw, cy + b.v * hh, b.r * (0.7 + 0.5 * a), 0, TAU); x.fill(); }
+        x.globalAlpha = 1; break;
+      case 'mystery': twinkle(D.tw, PAL_WG); drawBub(D.extraB); break;
+      case 'ghost':
+        x.fillStyle = 'rgba(255,255,255,.22)';
+        for (q = 0; q < D.wisp.length; q++) { b = D.wisp[q]; gx = cx + b.u * hw + Math.sin(gT * 1.1 + b.ph) * 4; gy = cy + b.v * hh + Math.cos(gT * 0.9 + b.ph) * 3; r = b.r < hw * 0.5 ? b.r : hw * 0.5; x.beginPath(); x.arc(gx, gy, r, 0, TAU); x.fill(); }
+        for (q = 0; q < D.wisp.length; q++) { b = D.wisp[q]; gx = cx + b.u * hw + Math.sin(gT * 1.1 + b.ph) * 4; gy = cy + b.v * hh + Math.cos(gT * 0.9 + b.ph) * 3; r = (b.r < hw * 0.5 ? b.r : hw * 0.5) * 0.5; x.beginPath(); x.arc(gx - r * 0.3, gy - r * 0.3, r, 0, TAU); x.fill(); }
+        x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 1.2;
+        for (q = 0; q < D.cb.length; q++) { b = D.cb[q]; x.beginPath(); x.arc(cx + b.u * hw, cy + b.v * hh + Math.sin(gT * 1.3 + b.ph) * 2, b.r, 0, TAU); x.stroke(); }
+        twinkle(D.tw, PAL_WG); break;
+      case 'shadow':
+        for (q = 0; q < D.specks.length; q++) {
+          b = D.specks[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; a = 0.45 + 0.55 * Math.abs(Math.sin(gT * 2.2 + b.ph));
+          x.fillStyle = b.ci ? '#A78BFA' : '#67E8F9'; x.globalAlpha = a * 0.35; x.beginPath(); x.arc(gx, gy, b.r * 2.6, 0, TAU); x.fill();
+          x.globalAlpha = a; x.beginPath(); x.arc(gx, gy, b.r, 0, TAU); x.fill();
+        }
+        x.globalAlpha = 1; twinkle(D.tw, ['#67E8F9', '#C4B5FD']); break;
+      case 'holo':
+        sheenBand(gT * 60, 'rgba(255,120,205,.16)', 44);
+        sheenBand(gT * 60 + 70, 'rgba(110,225,255,.16)', 44);
+        sheenBand(gT * 60 + 140, 'rgba(255,235,120,.14)', 44);
+        twinkle(D.tw, PAL_WG); break;
+      case 'potion':
+        x.fillStyle = '#7CFFB0'; x.globalAlpha = 0.09 + 0.035 * Math.sin(gT * 2); x.fillRect(0, 0, 360, 360); x.globalAlpha = 1;
+        for (q = 0; q < D.pb.length; q++) {
+          b = D.pb[q]; var fr = ((b.ph / TAU + gT * 0.16) % 1 + 1) % 1;
+          gx = cx + b.u * hw + Math.sin(gT * 2 + b.ph) * 4; gy = cy + (0.74 - fr * 1.48) * hh; r = b.r;
+          x.fillStyle = b.ci ? 'rgba(255,255,255,.16)' : 'rgba(150,255,190,.2)'; x.strokeStyle = b.ci ? 'rgba(255,255,255,.7)' : 'rgba(160,255,200,.8)'; x.lineWidth = 1.4;
+          x.beginPath(); x.arc(gx, gy, r, 0, TAU); x.fill(); x.stroke();
+          x.fillStyle = 'rgba(255,255,255,.75)'; x.beginPath(); x.arc(gx - r * 0.3, gy - r * 0.32, r * 0.24, 0, TAU); x.fill();
+        }
+        break;
+      case 'dragon':
+        x.lineCap = 'round'; x.lineWidth = 2.2; x.strokeStyle = '#FFD45C'; x.globalAlpha = 0.75;
+        for (q = 0; q < D.scales.length; q++) { b = D.scales[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; var o = Math.sin(gT * 1.2 + b.ph) * 0.15; x.beginPath(); x.arc(gx, gy, b.r, b.a + o, b.a + 0.95 + o); x.stroke(); }
+        x.globalAlpha = 1; x.fillStyle = '#FFE27A';
+        for (q = 0; q < D.ember.length; q++) { b = D.ember[q]; a = 0.5 + 0.5 * Math.sin(gT * 3 + b.ph); x.globalAlpha = 0.35 + 0.65 * a; x.beginPath(); x.arc(cx + b.u * hw, cy + b.v * hh, b.r * (0.75 + 0.35 * a), 0, TAU); x.fill(); }
+        x.globalAlpha = 1; break;
+      case 'comet':
+        x.lineCap = 'round'; x.lineWidth = 2.6;
+        for (q = 0; q < D.streak.length; q++) {
+          b = D.streak[q]; gx = cx + b.u * hw + Math.sin(gT * 1.5 + b.ph) * 3; gy = cy + b.v * hh + Math.cos(gT * 1.2 + b.ph) * 3;
+          a = 0.3 + 0.6 * Math.abs(Math.sin(gT * 2.4 + b.ph)); x.globalAlpha = a; x.strokeStyle = b.ci ? '#9BE8FF' : '#FFFFFF';
+          var dx2 = Math.cos(b.a) * b.l * 0.5, dy2 = Math.sin(b.a) * b.l * 0.5;
+          x.beginPath(); x.moveTo(gx - dx2, gy - dy2); x.lineTo(gx + dx2, gy + dy2); x.stroke();
+        }
+        x.globalAlpha = 1; twinkle(D.tw, PAL_CY); break;
+      case 'royal':
+        sheenBand(gT * 42 + 120, 'rgba(255,255,255,.24)', 56);
+        x.lineWidth = 1.4;
+        for (q = 0; q < D.jewels.length; q++) {
+          b = D.jewels[q]; gx = cx + b.u * hw; gy = cy + b.v * hh; r = b.r;
+          x.fillStyle = JC[b.ci]; x.beginPath(); x.arc(gx, gy, r, 0, TAU); x.fill();
+          x.strokeStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.arc(gx, gy, r - 0.8, 0, TAU); x.stroke();
+          x.fillStyle = 'rgba(255,255,255,.9)'; x.beginPath(); x.arc(gx - r * 0.3, gy - r * 0.32, r * 0.28, 0, TAU); x.fill();
+        }
+        break;
+      default: break;
+    }
+  }
+  /* ---------- render one frame ---------- */
+  function draw() {
+    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, sx0 = 0, sy0 = 0, q;
+    for (q = 0; q < N; q++) { var a = PX[q], b = PY[q]; if (a < minX) minX = a; if (a > maxX) maxX = a; if (b < minY) minY = b; if (b > maxY) maxY = b; sx0 += a; sy0 += b; }
+    cx = sx0 / N; cy = sy0 / N;
+    var W = Math.max(1, maxX - minX), H = Math.max(1, maxY - minY);
+    hw = W * 0.5; hh = H * 0.5; gT = t;
+    var path = new Path2D();
+    path.moveTo((PX[N - 1] + PX[0]) * 0.5, (PY[N - 1] + PY[0]) * 0.5);
+    for (q = 0; q < N; q++) { var j = q + 1 === N ? 0 : q + 1; path.quadraticCurveTo(PX[q], PY[q], (PX[q] + PX[j]) * 0.5, (PY[q] + PY[j]) * 0.5); }
+    path.closePath();
+
+    x.clearRect(0, 0, 360, 360);
+    x.fillStyle = gGlow; x.fillRect(0, 0, 360, 360);
+    /* soft floor contact shadow */
+    x.fillStyle = 'rgba(34,48,74,.08)'; x.beginPath(); x.ellipse(180, 297, Math.max(52, W * 0.5), 17, 0, 0, TAU); x.fill();
+    x.fillStyle = 'rgba(34,48,74,.16)'; x.beginPath(); x.ellipse(180, 297, Math.max(40, W * 0.42), 12, 0, 0, TAU); x.fill();
+    /* body */
+    x.fillStyle = gBase; x.fill(path);
+    x.save(); x.clip(path);
+    x.fillStyle = gSheen; x.fillRect(0, 0, 360, 360);
+    x.fillStyle = gShade; x.fillRect(0, 0, 360, 360);
+    drawMat();
+    drawBub(D.bubbles);
+    if (D.bits) {
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = light ? 'rgba(34,48,74,.5)' : 'rgba(255,255,255,.92)';
+      for (q = 0; q < D.bits.length; q++) { var gb = D.bits[q]; x.font = gb.f; x.fillText(s.bit, cx + gb.u * hw, cy + gb.v * hh + Math.sin(gT * 1.4 + gb.ph) * 1.5); }
+    }
+    /* glossy speculars */
+    x.fillStyle = 'rgba(255,255,255,.62)'; x.beginPath(); x.ellipse(minX + W * 0.30, minY + H * 0.26, W * 0.13, H * 0.075, -0.5, 0, TAU); x.fill();
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.ellipse(minX + W * 0.44, minY + H * 0.19, W * 0.05, H * 0.028, 0, 0, TAU); x.fill();
+    x.fillStyle = 'rgba(255,255,255,.16)'; x.beginPath(); x.ellipse(minX + W * 0.68, minY + H * 0.82, W * 0.11, H * 0.05, 0, 0, TAU); x.fill();
+    x.restore();
+    /* outline */
+    x.lineJoin = 'round'; x.lineCap = 'round'; x.lineWidth = 5; x.strokeStyle = '#22304A'; x.stroke(path);
+    /* touch ring while grabbing */
+    if (grab) {
+      x.fillStyle = 'rgba(255,255,255,.24)'; x.beginPath(); x.arc(grab.x, grab.y, 15, 0, TAU); x.fill();
+      x.lineWidth = 2.5; x.strokeStyle = 'rgba(255,255,255,.85)'; x.stroke();
+      x.beginPath(); x.arc(grab.x, grab.y, 22, 0, TAU); x.lineWidth = 1.5; x.strokeStyle = 'rgba(255,255,255,.4)'; x.stroke();
+    }
+    /* droplets */
+    for (q = 0; q < 16; q++) {
+      var d = drops[q]; if (!d.on) continue;
+      x.globalAlpha = d.life > 1 ? 1 : d.life;
+      x.fillStyle = colDrop; x.beginPath(); x.arc(d.x, d.y, d.r, 0, TAU); x.fill();
+      x.fillStyle = '#FFFFFF'; x.beginPath(); x.arc(d.x - d.r * 0.3, d.y - d.r * 0.32, d.r * 0.3, 0, TAU); x.fill();
+    }
+    x.globalAlpha = 1;
+    /* ripples */
+    x.lineWidth = 3;
+    for (q = 0; q < 4; q++) {
+      var rp = ripples[q]; if (!rp.on) continue;
+      x.strokeStyle = 'rgba(255,255,255,' + (rp.life * 0.5).toFixed(3) + ')';
+      x.beginPath(); x.arc(rp.x, rp.y, rp.r, 0, TAU); x.stroke();
+    }
+  }
+
+  /* ---------- 60fps-capped loop (120Hz iPads skip alternate frames) ---------- */
+  function frame(nt) {
+    if (!cv.isConnected) { G.raf = 0; return; }
+    var now = typeof nt === 'number' ? nt : performance.now();
+    var dt = now - lastT; lastT = now;
+    if (dt < 0) dt = 0; else if (dt > 100) dt = 100;
+    acc += dt;
+    if (acc < 15) { G.raf = requestAnimationFrame(frame); return; }
+    var steps = 0;
+    while (acc >= 15 && steps < 2) { acc -= 16.667; step(); steps++; }
+    if (acc < 0) acc = 0; else if (acc > 40) acc = 40;
+    draw();
+    G.raf = requestAnimationFrame(frame);
+  }
+  draw();
+  G.raf = requestAnimationFrame(frame);
 }
-let SLF='all';
+
+function slmCard(s,cur){
+  const has=slmOwned(s),on=cur&&cur.id===s.id;
+  if(s.myst&&!has){
+    const r=RART[s.rar]||RART.common;
+    return `<div class="shopc slm-lock"><span class="slp slm-sil" aria-hidden="true">${slimeMystSvg(s)}</span><b>???</b><small class="slm-rar" style="--rc:${r[1]}">${r[0]} mystery</small><span class="slm-locktag" aria-hidden="true">Secret!</span></div>`;
+  }
+  const r=s.myst?(RART[s.rar]||RART.common):null;
+  return `<div class="shopc${on?' on':''}${s.myst?' slm-myst':''}"><span class="slp" aria-hidden="true">${slimeSvg(s)}</span><b>${s.name}</b>${r?`<small class="slm-rar" style="--rc:${r[1]}">${r[0]}</small>`:''}<button class="btn small${has?' alt':''}" data-act="slime" data-id="${s.id}">${on?'Playing':has?'Play':`${icon('carrot')} ${V3F(s.price)}`}</button></div>`;
+}
+function slmBanner(){
+  const found=MYST.filter(slmOwned).length,all=found===MYST.length;
+  return `<section class="mystbox${all?' done':''}">
+    <div class="mystart" aria-hidden="true">${mystPodSvg()}</div>
+    <div class="mysttxt"><h3>Mystery Slimes</h3>
+      <p>${all?'You found every Mystery Slime! What a legendary collector!':`${found} of ${MYST.length} found. Open a Mystery Pod to reveal a secret slime you don't have yet. No duplicates!`}</p>
+      <div class="mystpips" role="img" aria-label="${found} of ${MYST.length} mystery slimes found">${MYST.map(s=>slmOwned(s)?`<i class="mystpip on" style="--pc:${(RART[s.rar]||RART.common)[1]}"></i>`:'<i class="mystpip"></i>').join('')}</div>
+    </div>
+    ${all?'<span class="mystdone">🏆 Complete!</span>':`<button class="btn sun slm-open" data-act="slmyst">✨ Open pod ${icon('carrot')} ${V3F(MYST_PRICE)}</button>`}
+  </section>`;
+}
+function slmReveal(s){
+  const r=RART[s.rar]||RART.common;
+  return `<div class="mreveal" role="dialog" aria-modal="true" aria-label="New mystery slime found">
+    <div class="mrevcard" style="--rc:${r[1]}">
+      <p class="mrevkicker">✨ Mystery pod opened! ✨</p>
+      <div class="slm-wrap"><canvas id="slmrev" width="300" height="300" role="img" aria-label="${esc(s.name)}. Drag to stretch your new slime" tabindex="0"></canvas></div>
+      <h2 class="sqname">${esc(s.name)}</h2>
+      <span class="slm-rar" style="--rc:${r[1]}">${r[0]} mystery slime</span>
+      <p class="mrevdesc">${esc(s.desc)}</p>
+      <div class="actions"><button class="btn" data-act="slmclose">Play with ${esc(s.name)}!</button></div>
+    </div>
+  </div>`;
+}
 function slimeShop(){
-  const mine=SLIME.filter(s=>own3().includes('sl:'+s.id)),cur=mine.find(s=>s.id===eq3().slime)||mine[mine.length-1];
-  const afford=SLIME.filter(s=>!mine.includes(s)&&SAVE.coins>=s.price);
-  const shown=SLF==='owned'?mine:SLF==='afford'?afford:SLIME;
-  $v.innerHTML=`<section class="card sqstage"><div class="ptop"><h2>Slime Shop</h2><span class="lvl">${mine.length} / ${SLIME.length} collected</span></div>
-  ${cur?`<canvas id="slimecv" width="360" height="360" role="img" aria-label="${cur.name}. Drag to stretch it"></canvas><p class="sqname">${cur.name}</p><p class="sub">Poke it, pull it, let it go! Plays: <b id="sln">${(SAVE.st||{}).slime||0}</b></p>`:'<p class="sub">Buy your first slime below, then play with it here!</p>'}</section>
-  <div class="gtabs" role="tablist" aria-label="Filter slimes">${[['all',`All (${SLIME.length})`],['owned',`Owned (${mine.length})`],['afford',`Affordable now (${afford.length})`]].map(([k,lbl])=>`<button class="gtab${SLF===k?' on':''}" data-act="slf" data-f="${k}">${lbl}</button>`).join('')}</div>
-  ${shown.length?`<div class="shop">${shown.map(s=>{const has=mine.includes(s),on=cur===s;return `<div class="shopc${on?' on':''}"><span class="slp">${slimeSvg(s)}</span><b>${s.name}</b><button class="btn small${has?' alt':''}" data-act="slime" data-id="${s.id}">${on?'Playing':has?'Play':`${icon('carrot')} ${V3F(s.price)}`}</button></div>`}).join('')}</div>`:`<section class="card"><p class="sub">${SLF==='afford'?'Keep earning carrots to unlock your next slime!':'Buy your first slime in the All tab.'}</p></section>`}`;
-  const cv=document.getElementById('slimecv');if(cv)slimePlay(cv,cur);
+  document.body.classList.toggle('myst-open',!!SLREV&&S.view==='slime');
+  const mine=SLIME.filter(slmOwned),ownedMyst=MYST.filter(slmOwned);
+  const cur=mine.find(s=>s.id===eq3().slime)||mine[mine.length-1]||null;
+  const rev=SLREV?slimeById(SLREV):null;
+  const normal=SLIME.filter(s=>!s.myst),affN=normal.filter(s=>!slmOwned(s)&&SAVE.coins>=s.price);
+  const canMyst=ownedMyst.length<MYST.length&&SAVE.coins>=MYST_PRICE;
+  const affCount=affN.length+(canMyst?1:0);
+  const showN=SLF==='owned'?mine.filter(s=>!s.myst):SLF==='afford'?affN:normal;
+  const showM=SLF==='owned'?ownedMyst:SLF==='afford'?[]:MYST;
+  const stageBg=cur?`radial-gradient(circle at 50% 40%, ${cur.col[0]}55 0, transparent 62%), linear-gradient(#FFE9F3,#E9F5FF)`:'linear-gradient(#FFE9F3,#E9F5FF)';
+  const empty=SLF==='owned'?'Buy your first slime in the All tab.':SLF==='afford'?'Keep earning carrots to unlock your next slime!':'';
+  $v.innerHTML=`${rev?slmReveal(rev):''}
+<section class="card sqstage slmstage" style="background:${stageBg}">
+  <div class="ptop"><h2>Slime Shop</h2><span class="lvl">${mine.length} / ${SLIME.length} collected</span></div>
+  ${cur?`${rev?'':`<div class="slm-wrap"><canvas id="slimecv" width="360" height="360" role="img" aria-label="${esc(cur.name)}. Drag to stretch it, poke to wobble" tabindex="0"></canvas></div>`}
+  <p class="sqname">${esc(cur.name)}${cur.myst?` <span class="slm-rar" style="--rc:${(RART[cur.rar]||RART.common)[1]}">${(RART[cur.rar]||RART.common)[0]}</span>`:''}</p>
+  <p class="slm-desc">${esc(cur.desc||'')}</p>
+  <p class="sub">Drag to stretch, poke to wobble, let go to bounce! Plays: <b id="sln">${(SAVE.st||{}).slime||0}</b></p>`:'<p class="sub">Buy your first slime below, then play with it here!</p>'}
+</section>
+${rev?'':slmBanner()}
+<div class="gtabs" role="tablist" aria-label="Filter slimes">${[['all',`All (${SLIME.length})`],['owned',`Owned (${mine.length})`],['afford',`Affordable now (${affCount})`]].map(([k,lbl])=>`<button class="gtab${SLF===k?' on':''}" data-act="slf" data-f="${k}">${lbl}</button>`).join('')}</div>
+${showN.length?`<div class="shop">${showN.map(s=>slmCard(s,cur)).join('')}</div>`:''}
+${SLF==='afford'&&!showN.length&&!canMyst?`<section class="card"><p class="sub">${empty}</p></section>`:''}
+${SLF==='owned'&&!mine.length?`<section class="card"><p class="sub">${empty}</p></section>`:''}
+${(SLF==='all'||SLF==='owned')&&showM.length?`<h2 class="sec shophead">Mystery Slimes <small>${ownedMyst.length} / ${MYST.length} found</small></h2><div class="shop">${showM.map(s=>slmCard(s,cur)).join('')}</div>`:''}`;
+  if(rev){const rv=document.getElementById('slmrev');if(rv)slimePlay(rv,rev);return}
+  const cv=document.getElementById('slimecv');if(cv&&cur)slimePlay(cv,cur);
+}
+function openMysterySlime(){
+  const left=MYST.filter(s=>!slmOwned(s));
+  if(!left.length){v3toast('You already found every Mystery Slime!');return}
+  if(SAVE.coins<MYST_PRICE){snd.no();v3toast(`You need ${V3F(MYST_PRICE-SAVE.coins)} more carrots. Keep going!`);return}
+  const pool=left.flatMap(s=>Array(MYST_W[s.rar]||1).fill(s)),s=pick(pool);
+  SAVE.coins-=MYST_PRICE;own3().push('sl:'+s.id);eq3().slime=s.id;persist();
+  SLREV=s.id;snd.fan();render();window.scrollTo(0,0);
+  const rv=document.getElementById('slmrev');
+  if(rv){confettiAt(rv,46,240);if(!calm())G.timers.push(setTimeout(()=>confettiAt(document.getElementById('slmrev'),28,220),420))}
+  const fb=document.querySelector('.mrevcard .btn');if(fb)fb.focus({preventScroll:true});
 }
 V3V.slime=slimeShop;
 const V3render2=render;
 render=()=>{
+  if(S.view!=='slime'){SLREV=null;document.body.classList.remove('myst-open')}
   V3render2();
   const w=S.view==='home'&&$v.querySelector('.worlds');
   if(w)w.insertAdjacentHTML('afterbegin',`<button class="world" style="--tc:#D3FBE6" data-act="go3" data-v="slime"><span class="wart" aria-hidden="true">${slimeSvg(slimeById(eq3().slime)||SLIME[0])}</span><b>Slime Shop</b><small>${SLIME.length} slimes to stretch</small></button>`);
 };
+function closeMysteryReveal(){SLREV=null;snd.tap();render();window.scrollTo(0,0)}
+document.addEventListener('keydown',e=>{
+  if(!SLREV||S.view!=='slime')return;
+  if(e.key==='Escape'){e.preventDefault();closeMysteryReveal();return}
+  if(e.key==='Tab'){const f=Array.from(document.querySelectorAll('.mreveal button,.mreveal [tabindex="0"]'));if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
 document.body.addEventListener('click',e=>{
+  const cl=e.target.closest('[data-act="slmclose"]');
+  if(cl){closeMysteryReveal();return}
+  const my=e.target.closest('[data-act="slmyst"]');
+  if(my){openMysterySlime();return}
   const b=e.target.closest('[data-act="slime"]');if(!b)return;
-  const s=slimeById(b.dataset.id),had=own3().includes('sl:'+s.id);
+  const s=slimeById(b.dataset.id),had=s&&slmOwned(s);
+  if(!s||(s.myst&&!had))return;
   if(!v3buy('sl:'+s.id,s.price))return;
   eq3().slime=s.id;persist();snd.tap();render();window.scrollTo(0,0);if(!had)rain();
 });

@@ -194,6 +194,25 @@ test('UI polish pack: slime filter chips, mobile bottom nav, parent jump tabs, f
   assert.ok(html.includes('rocks:lr(') && html.includes('weather:lr('), 'Missing Year 2 PIC3 visual strips');
 });
 
+test('Slime Shop v5: mystery slimes use Mystery Pod, no duplicates, no direct buy, saves unchanged', () => {
+  assert.ok(html.includes('const MYST_PRICE=320;'), 'Missing Mystery Pod price');
+  const mystBlock = html.match(/const MYST=\[([\s\S]*?)\]\.map/);
+  assert.ok(mystBlock, 'Missing MYST mystery slime roster');
+  const ids = [...mystBlock[1].matchAll(/\['(myst-[a-z]+)'/g)].map(m => m[1]);
+  assert.ok(ids.length >= 8, 'Expected at least 8 mystery slimes, found ' + ids.length);
+  assert.strictEqual(new Set(ids).size, ids.length, 'Duplicate mystery slime ids');
+  for (const r of ['common', 'rare', 'epic', 'legend']) {
+    assert.ok(mystBlock[1].includes("'" + r + "'"), 'Missing mystery rarity ' + r);
+  }
+  assert.ok(html.includes('data-act="slmyst"') && html.includes('data-act="slmclose"'), 'Missing Mystery Pod open/close actions');
+  assert.ok(html.includes('data-act="slmrev"') || html.includes('id="slmrev"'), 'Missing mystery reveal canvas');
+  assert.ok(html.includes("const left=MYST.filter(s=>!slmOwned(s))") && html.includes('openMysterySlime'), 'Mystery Pod must pick only from unowned slimes (no duplicates)');
+  assert.ok(html.includes("own3().push('sl:'+s.id)") && html.includes('SAVE.coins-=MYST_PRICE'), 'Mystery Pod must deduct carrots and store ownership as sl:<id>');
+  assert.ok(html.includes("if(!s||(s.myst&&!had))return;"), 'Mystery slimes must not be directly purchasable');
+  assert.ok(html.includes('slimeMystSvg') && html.includes('mystPodSvg'), 'Missing mystery slime art helpers');
+  assert.ok(html.includes('slimePlay') && html.includes('slimeSvg'), 'Missing slime art/engine');
+});
+
 // 3. API token refresh header present
 test('api/_lib.js supports silent token refresh header (R12)', () => {
   const lib = fs.readFileSync(path.join(__dirname, 'api', '_lib.js'), 'utf8');

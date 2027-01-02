@@ -51,7 +51,7 @@ A single-file progressive web app (`public/index.html`) paired with eight Vercel
 - **OC Prep Summit (`oc`)** — 7 topics + **Timed Mock Tests** (`mocks`: untimed / 10 min / 20 min, score history & SVG sparkline)
 - **NAPLAN & Year 5 Stretch (`nap`)** — 4 topics (`n_ops`, `n_pct`, `n_word`, `n_edit`)
 - **Adaptive Levels (1–3):** `y_add`, `y_mult`, `y_round`, `o_seq`, `y_frac`, `y_area`, `y_money`, `o_reason`
-- **Shops (carrots only):** Burrow Shop, Magic Shop, Squishy Shop (64 squishies), **Slime Shop** (20 spring-physics slimes, 150–5,000 carrots)
+- **Shops (carrots only):** Burrow Shop, Magic Shop, Squishy Shop (64 squishies), **Slime Shop** (20 classic spring-physics slimes at 150–900 carrots + 8 Mystery Slimes from 320-carrot Mystery Pods; ownership stored as `sl:<id>` in `own3`)
 - **Bunny Playground (11 games):** Carrot Catch, Bunny Match, Peek-a-Boo, Carrot Dash, Bunny Hop, Bubble Burst, Carrot Stack, Carrot Merge, Cookie Says, **Burrow Race**, **Burrow Words**
 - **Lesson Library:** picture cards, worked "try one" prompts, Read-to-me, and **step-by-step reveals** (`Next step` / `Show all`)
 - **Home & Grown-ups corner:** Daily Surprise, Illustrated World Map (`wmap4`), Parent Progress Dashboard (`parentDashHtml()`), save-size meter (`KB / 900 KB`), seasonal theme switcher, and dated backup list.
@@ -113,5 +113,5 @@ A single-file progressive web app (`public/index.html`) paired with eight Vercel
 
 Run `node test.js` (zero dependencies). Covers:
 - `api/_merge.js` unit tests (delta, `own3`/`lvl3`/`eq3`, `mocks`/`labs3`/`spell`/`dailyGift`/`season`/`notes3`, `facts` R7)
-- `public/index.html` integrity checks (syntax, single v4 block, `DEFAULTS()`, `bootLoad()` guard, Slime Shop 50% prices, v4 features)
+- `public/index.html` integrity checks (syntax, single v4 block, `DEFAULTS()`, `bootLoad()` guard, Slime Shop prices and Mystery Slimes, v4 features)
 - Full mock-Redis API flow (`status`, `setup`, duplicate reject, `login`, concurrent CAS merge, `snaps`, `reset`, 8-fail lockout)

@@ -59,4 +59,4 @@ The speech feature (Read to me) uses the device's own voice.
 - **Curriculum & adaptive levels:** Angles & Turns (`y_angle`), Measurement (`y_meas`), Spelling Patterns (`e_pat`), and **NAPLAN & Year 5 Stretch** hub (`n_ops`, `n_pct`, `n_word`, `n_edit`); adaptive levels 1–3 expanded to `y_frac`, `y_area`, `y_money`, and `o_reason`.
 - **Year 3 Interactive Science Lab & Mock Tests:** States of Matter, Friction Tester, Food Chain Builder, Solar System Explorer; calm optional-timer OC/NAPLAN mock tests with score history & trend sparkline.
 - **Lessons, Games & Map:** step-by-step lesson reveals, Daily Surprise (+15 carrots once a day), **Burrow Race** and **Burrow Words** (11 games total), Southern Hemisphere seasonal themes, illustrated World Map, and Parent Progress Dashboard in Grown-ups corner.
-- **Slime Shop:** all 20 slime prices reduced by 50% (150 to 5,000 carrots).
+- **Slime Shop:** 20 classic slimes (150 to 900 carrots) plus 8 Mystery Slimes from 320-carrot Mystery Pods (no duplicates), with poke-and-stretch spring physics and glossy wet slime art.
