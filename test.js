@@ -118,9 +118,9 @@ test('bootLoad no longer silently pushes freshSave when server returns null data
   assert.ok(m[0].includes('MISSING_DATA'), 'bootLoad should show MISSING_DATA recovery state');
 });
 
-test('Slime Shop prices are lowered by 50% (150 to 5000 carrots)', () => {
+test('Slime Shop prices are between 150 and 900 carrots', () => {
   assert.ok(html.includes("['green','Gooey Green',150,"), 'Gooey Green should be 150');
-  assert.ok(html.includes("['gold','Royal Gold',5000,"), 'Royal Gold should be 5000');
+  assert.ok(html.includes("['gold','Royal Gold',900,"), 'Royal Gold should be 900');
 });
 
 test('v4 curriculum topics, games, labs, mocks, and parent dashboard are present', () => {
