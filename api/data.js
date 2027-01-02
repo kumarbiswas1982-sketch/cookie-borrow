@@ -5,7 +5,8 @@ const DAY = () => Math.floor(Date.now() / 864e5);
 const GIFTS = [
   { id: 'gift-2026-10-10-10carrots', carrots: 10 },
   { id: 'gift-2026-10-13-21carrots', carrots: 21 },
-  { id: 'gift-2026-10-14-playground-pass', carrots: 0, passes: 1 }
+  { id: 'gift-2026-10-14-playground-pass', carrots: 0, passes: 1 },
+  { id: 'gift-2027-01-02-150carrots', carrots: 150 }
 ];
 async function applyGifts(rec) {
   for (let attempt = 0; attempt < 4 && rec && rec.data; attempt++) {
