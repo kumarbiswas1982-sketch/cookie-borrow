@@ -683,6 +683,9 @@ html.calm .step4-item{animation:none}
 .pbar4{height:10px;background:#E6ECF5;border-radius:6px;overflow:hidden;min-width:60px}
 .pbar4 i{display:block;height:100%;background:#2DBE7B}
 .season4-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.libsearch4{width:100%;font:inherit;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;margin-bottom:12px}
+.note4{width:100%;font:inherit;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;margin-top:6px}
+.wmap4-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:2px dashed rgba(34,48,74,.18)}
 .dchart4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px;margin:12px 0 8px;padding:10px 8px 6px;background:#F5FAFF;border:2px solid var(--ink);border-radius:14px}
 .dbar4{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:.72rem;font-weight:700}
 .dbar4 i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,#3FA7F5,#2DBE7B);border:2px solid var(--ink);border-radius:8px 8px 4px 4px;min-height:4px}
@@ -6532,15 +6535,19 @@ PIC3.e_pat=lr(lb(CK,'k·nock<small>silent k</small>'),lb(CB,'sta·tion<small>-ti
 PIC3.n_ops=lr(lb(CY,'1. ( )'),lb(CB,'2. × ÷'),lb(CG,'3. + −'));
 
 V3V.lib=()=>{
-  const t=S.try3;
+  const t=S.try3,q=String(S.libQ||'').trim().toLowerCase();
+  const filtered=LESS.map((l,i)=>({l,i})).filter(({l})=>!q||l[1].toLowerCase().includes(q)||l[2].some(s=>s.toLowerCase().includes(q)));
   $v.innerHTML=`<div class="qhead">${mascotBtn('think','',false)}${bubble('Pick a lesson. Reveal each step, try one with me, then practise!')}</div>
-  ${LESS.map(([tid,name,steps],i)=>{
+  <input id="libsearch" class="libsearch4" type="search" placeholder="Search ${LESS.length} lessons (e.g. fractions, angles, apostrophes)..." value="${esc(S.libQ||'')}" aria-label="Search lessons">
+  ${filtered.length?filtered.map(({l:[tid,name,steps],i})=>{
     const open=S.lopen===i,shown=open?Math.min(steps.length,S.lstep==null?steps.length:S.lstep):0;
     return `<section class="card lesson3"><button class="lhead" data-act="lopen" data-i="${i}" aria-expanded="${open}"><span>${name}</span><span aria-hidden="true">${open?'−':'+'}</span></button>${open?`${PIC3[tid]||''}<ol class="steps">${steps.slice(0,shown).map(s=>`<li class="step4-item">${s}</li>`).join('')}</ol>
     ${shown<steps.length?`<div class="actions"><button class="btn small" data-act="lstep" data-i="${i}">Next step (${shown}/${steps.length})</button><button class="btn alt small" data-act="lall" data-i="${i}">Show all steps</button></div>`:''}
     ${t&&t.i===i?`<div class="fb hint"><p><b>Try one:</b> ${t.q.q}</p>${t.q.vis||''}${t.q.kind==='choice'?`<p class="sub">Choices: ${t.q.options.map(o=>esc(o.label)).join(' · ')}</p>`:''}${t.step?`<p><b>Clue:</b> ${t.q.hint}</p>`:''}${t.step>1?`<p><b>Answer:</b> ${esc(t.q.show)}. ${t.q.why}</p>`:''}</div>`:''}
     <div class="actions"><button class="btn alt small" data-act="try3" data-i="${i}">${!t||t.i!==i?'Try one with me':t.step===0?'Give me a clue':t.step===1?'Show the answer':'Another one'}</button><button class="btn" data-act="start" data-id="${tid}">Practise this</button><button class="btn alt small" data-act="say3" data-i="${i}">Read to me</button></div>`:''}</section>`;
-  }).join('')}`;
+  }).join(''):'<section class="card"><p class="sub">No lessons matched that search. Try a shorter word!</p></section>'}`;
+  const si=document.getElementById('libsearch');
+  if(si)si.oninput=e=>{const pos=e.target.selectionStart;S.libQ=e.target.value;V3V.lib();const n=document.getElementById('libsearch');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}};
 };
 
 /* ---------- Phase 3: Year 3 interactive Science labs ---------- */
@@ -6725,9 +6732,9 @@ function lastNDays(n){
 function dailyProgressHtml(){
   const days=lastNDays(7),today=days[days.length-1],maxQ=Math.max(1,...days.map(d=>d.q||0));
   const todayAcc=today.q?Math.round((today.r||0)/today.q*100)+'%':'—';
-  const wkQ=days.reduce((a,d)=>a+(d.q||0),0),wkS=days.reduce((a,d)=>a+(d.stars||0),0);
+  const wkQ=days.reduce((a,d)=>a+(d.q||0),0),wkS=days.reduce((a,d)=>a+(d.stars||0),0),activeDays=days.filter(d=>(d.q||0)>0||(d.mocks||0)>0||(d.labs||0)>0).length;
   return `<div class="dailyprog4" style="margin:14px 0">
-    <h3>Daily progress (last 7 days)</h3>
+    <h3>Daily progress (last 7 days) <span class="lvl">${activeDays}/7 active days</span></h3>
     <div class="pdash4">
       <div class="pstat4"><span>Today’s questions</span><b>${today.q||0}</b></div>
       <div class="pstat4"><span>Today’s accuracy</span><b>${todayAcc}</b></div>
@@ -6757,7 +6764,9 @@ function parentDashHtml(){
     ${dailyProgressHtml()}
     ${weak.length?`<p class="sub"><b>Suggested lessons to try next:</b></p><div class="chipsrow">${weak.map(t=>{const li=LESS.findIndex(x=>x[0]===t.id);return `<button class="btn small alt" data-act="golesson" data-li="${li}">${esc(t.name)} (${Math.round(SAVE.acc[t.id].r/SAVE.acc[t.id].t*100)}%)</button>`}).join('')}</div>`:''}
     ${topics.length?`<table class="ptable4"><tr><th>Topic</th><th>Level</th><th>Accuracy</th><th>Bar</th></tr>${topics.slice(0,14).map(t=>{const a=SAVE.acc[t.id],p=Math.round(a.r/a.t*100);return `<tr><td>${esc(t.name)}</td><td>${LV3[t.id]?'Lv '+levelOf(t.id):'—'}</td><td>${p}% (${a.r}/${a.t})</td><td><div class="pbar4"><i style="width:${p}%"></i></div></td></tr>`}).join('')}</table>`:'<p class="sub">Practise a few topics to see the live breakdown here.</p>'}
-    <div class="actions" style="margin-top:10px"><button class="btn small alt" data-act="exportcsv">Export CSV report</button></div>
+    <div class="actions" style="margin-top:10px"><button class="btn small alt" data-act="exportcsv">Export topic CSV</button><button class="btn small alt" data-act="exportdailycsv">Export daily CSV</button></div>
+    <p class="sub" style="margin-top:12px"><b>Family goal note (syncs across devices):</b></p>
+    <div class="actions" style="gap:8px;align-items:center"><input id="goalnote4" class="note4" maxlength="140" placeholder="e.g. Practise fractions for 5 minutes a day!" value="${esc((SAVE.notes3&&SAVE.notes3.goal)||'')}"><button class="btn small" data-act="savenote4">Save note</button></div>
     <p class="sub" style="margin-top:12px"><b>Seasonal theme (Australian seasons):</b> currently ${SEASON_INFO[s][1]} ${SEASON_INFO[s][0]}</p>
     <div class="season4-row">${['auto','spring','summer','autumn','winter'].map(k=>`<button class="btn small${(SAVE.season||'auto')===k?'':' alt'}" data-act="setseason" data-s="${k}">${k==='auto'?'Auto':SEASON_INFO[k][1]+' '+cap3(k)}</button>`).join('')}</div>
   </section>`;
@@ -6777,6 +6786,7 @@ subBody=()=>{
 };
 const V4render=render;
 render=()=>{
+  if(S.view!=='mocks')stopMockTimer();
   document.documentElement.dataset.season=activeSeason();
   V4render();
   if(S.view==='home'){
@@ -6788,7 +6798,7 @@ render=()=>{
     if(ws){
       ws.outerHTML=`<nav class="wmap4" aria-label="Burrow World Map"><h2>🗺️ Cookie’s World Map</h2><div class="wmap4-grid">
         ${[['labs3','🧪','Year 3 Labs',Object.keys(labs3Save()).length+'/4 done','#C5F1F5'],['mocks','⏱','Mock Tests',(SAVE.mocks||[]).length+' taken','#FFD6E8'],['lib','📚','Lesson Library',LESS.length+' guides','#BDF0D6'],['burrow','🏡','My Burrow','Lv '+burrowLevel(),'#FFF0B3'],['slime','🫧','Slime Shop',SLIME.length+' slimes','#D3FBE6'],['squish','🧸','Squishy Shop',SQ.length+' squishies','#FFE3B8'],['magic','✨','Magic Shop','Looks & FX','#E9E0FF']].map(([v,em,n,d,c])=>`<button class="wnode4" style="--wc:${c}" data-act="go3" data-v="${v}"><span class="wem" aria-hidden="true">${em}</span><span>${n}</span><small>${d}</small></button>`).join('')}
-      </div></nav>`;
+      </div><div class="wmap4-sub" aria-label="Jump to subject">${Object.keys(SUBS).map(k=>`<button class="btn small${SAVE.sub===k?'':' alt'}" data-act="subject" data-s="${k}">${SUBS[k]}</button>`).join('')}</div></nav>`;
     }
   }
   if(S.view==='report'){
@@ -6819,6 +6829,15 @@ document.body.addEventListener('click',e=>{
     const csv=rows.map(r=>r.join(',')).join('\n');
     const blob=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(blob);
     const el=document.createElement('a');el.href=u;el.download=`cookie-burrow-report-${dayStr(new Date())}.csv`;el.click();setTimeout(()=>URL.revokeObjectURL(u),1000);v3toast('CSV report downloaded!');
+  }
+  else if(a==='exportdailycsv'){
+    const rows=[['Date','Questions','Right','Accuracy %','Stars','Mocks','Labs']];
+    lastNDays(30).reverse().forEach(d=>rows.push([d.key,d.q||0,d.r||0,d.q?Math.round((d.r||0)/d.q*100):'',d.stars||0,d.mocks||0,d.labs||0]));
+    const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});const u=URL.createObjectURL(blob);
+    const el=document.createElement('a');el.href=u;el.download=`cookie-burrow-daily-${dayStr(new Date())}.csv`;el.click();setTimeout(()=>URL.revokeObjectURL(u),1000);v3toast('Daily CSV downloaded!');
+  }
+  else if(a==='savenote4'){
+    const el=document.getElementById('goalnote4');SAVE.notes3=SAVE.notes3||{};SAVE.notes3.goal=el?el.value.trim().slice(0,140):'';persist();snd.yes();v3toast('Family goal note saved!');
   }
   else if(a==='setseason'){SAVE.season=b.dataset.s;persist();snd.tap();render();window.scrollTo(0,y)}
 });

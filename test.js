@@ -160,6 +160,16 @@ test('v4.2 daily progress log merges per day and renders in adult dashboard', ()
   assert.ok(html.includes('log:{}'), 'DEFAULTS missing log:{}');
 });
 
+test('max polish: lesson search, family goal note, daily CSV, timer guard, security headers', () => {
+  assert.ok(html.includes('id="libsearch"'), 'Lesson library search input missing');
+  assert.ok(html.includes('id="goalnote4"'), 'Family goal note input missing');
+  assert.ok(html.includes('exportdailycsv'), 'Daily CSV export missing');
+  assert.ok(html.includes("if(S.view!=='mocks')stopMockTimer()"), 'Mock timer stop guard missing');
+  assert.ok(html.includes('wmap4-sub'), 'World map subject quick-jump missing');
+  const vj = fs.readFileSync(path.join(__dirname, 'vercel.json'), 'utf8');
+  assert.ok(vj.includes('X-Frame-Options') && vj.includes('Permissions-Policy'), 'Missing security headers in vercel.json');
+});
+
 // 3. API token refresh header present
 test('api/_lib.js supports silent token refresh header (R12)', () => {
   const lib = fs.readFileSync(path.join(__dirname, 'api', '_lib.js'), 'utf8');
