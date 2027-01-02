@@ -6285,11 +6285,11 @@ document.body.addEventListener('click',e=>{
 });
 
 /* ======================= Slime Shop: poke, stretch and collect ======================= */
-const SLIME=[['green','Gooey Green',300,['#B6F26B','#5CC43A'],''],['pink','Bubblegum',400,['#FFC1DC','#FF6FAE'],''],['blue','Blue Lagoon',500,['#BDEBFF','#3FA7F5'],''],['lemon','Lemon Butter',600,['#FFF7B0','#FFD22E'],''],
-['cloud','Cloud Fluff',800,['#FFFFFF','#CFE3FF'],'○'],['berry','Berry Crunch',1000,['#FFB3C1','#E0446B'],'●'],['choc','Choc Chip',1200,['#E8C39E','#A8693C'],'♦'],['mint','Mint Sprinkle',1400,['#D3FBE6','#49D3A0'],'▮'],
-['ocean','Ocean Pearl',1700,['#A6F0E8','#1D8FC4'],'○'],['love','Love Heart',2000,['#FFD6E8','#FF4F8B'],'♥'],['flower','Flower Garden',2300,['#E9FFD6','#8FD16A'],'✿'],['butter','Butterfly Wings',2600,['#E4D4FF','#8A63F2'],'ʚɞ'],
-['star','Starry Night',3000,['#8F8CF5','#2E2A6E'],'★'],['rain','Rainbow Swirl',3500,['#FF8A80','#FFD54A','#6BD68A','#5AB8FF','#B48CFF'],''],['uni','Unicorn Dream',4000,['#FFE1F5','#C6B4FF','#AEEBFF'],'✦'],['lava','Lava Glow',4500,['#FFE066','#FF5A36'],'✺'],
-['ice','Frozen Crystal',5000,['#FFFFFF','#9BD8F5'],'❄'],['galaxy','Galaxy Goo',6000,['#FF78AD','#6A4BD1','#141B4D'],'✦'],['diamond','Diamond Slime',8000,['#FFFFFF','#BFF3FF','#D9C8FF'],'◆'],['gold','Royal Gold',10000,['#FFF6C2','#FFC933','#D98E00'],'♛']
+const SLIME=[['green','Gooey Green',150,['#B6F26B','#5CC43A'],''],['pink','Bubblegum',200,['#FFC1DC','#FF6FAE'],''],['blue','Blue Lagoon',250,['#BDEBFF','#3FA7F5'],''],['lemon','Lemon Butter',300,['#FFF7B0','#FFD22E'],''],
+['cloud','Cloud Fluff',400,['#FFFFFF','#CFE3FF'],'○'],['berry','Berry Crunch',500,['#FFB3C1','#E0446B'],'●'],['choc','Choc Chip',600,['#E8C39E','#A8693C'],'♦'],['mint','Mint Sprinkle',700,['#D3FBE6','#49D3A0'],'▮'],
+['ocean','Ocean Pearl',850,['#A6F0E8','#1D8FC4'],'○'],['love','Love Heart',1000,['#FFD6E8','#FF4F8B'],'♥'],['flower','Flower Garden',1150,['#E9FFD6','#8FD16A'],'✿'],['butter','Butterfly Wings',1300,['#E4D4FF','#8A63F2'],'ʚɞ'],
+['star','Starry Night',1500,['#8F8CF5','#2E2A6E'],'★'],['rain','Rainbow Swirl',1750,['#FF8A80','#FFD54A','#6BD68A','#5AB8FF','#B48CFF'],''],['uni','Unicorn Dream',2000,['#FFE1F5','#C6B4FF','#AEEBFF'],'✦'],['lava','Lava Glow',2250,['#FFE066','#FF5A36'],'✺'],
+['ice','Frozen Crystal',2500,['#FFFFFF','#9BD8F5'],'❄'],['galaxy','Galaxy Goo',3000,['#FF78AD','#6A4BD1','#141B4D'],'✦'],['diamond','Diamond Slime',4000,['#FFFFFF','#BFF3FF','#D9C8FF'],'◆'],['gold','Royal Gold',5000,['#FFF6C2','#FFC933','#D98E00'],'♛']
 ].map(([id,name,price,col,bit])=>({id,name,price,col,bit}));
 const slimeById=id=>SLIME.find(s=>s.id===id);
 let SLN=0;
