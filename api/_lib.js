@@ -58,6 +58,10 @@ async function auth(req, res) {
   const o = verifyToken(t);
   const acct = o && (await getJ('srimaa:acct'));
   if (!o || !acct || acct.email !== o.m) { send(res, 401, { error: 'Please log in again.' }); return null; }
+  // R12: offer a fresh 365-day token whenever fewer than 180 days remain
+  if (o.e - Date.now() < 180 * 864e5) {
+    try { res.setHeader('x-refresh-token', signToken(acct.email)); } catch (e) {}
+  }
   return acct;
 }
 const handler = (fn) => async (req, res) => {

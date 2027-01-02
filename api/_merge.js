@@ -19,7 +19,25 @@ function mergeSaves(server, client, base) {
   out.coins = num('coins');
   out.passes = Math.min(3, Math.max(server.passes || 0, client.passes || 0));
   for (const k of ['stickers', 'hats', 'items', 'pets', 'outfits', 'paints', 'gifts', 'lessons', 'ach', 'own3']) out[k] = uniq(server[k], client[k]);
-  for (const k of ['best', 'hi', 'speed', 'labs']) out[k] = maxMap(server[k], client[k]);
+  for (const k of ['best', 'hi', 'speed', 'labs', 'labs3', 'lvl3']) out[k] = maxMap(server[k], client[k]);
+  // v4: equipped Magic/Squishy/Slime items: keep winner's choice only if still owned
+  const ownSet = new Set(out.own3 || []);
+  const eq = { ...(lose.eq3 || {}), ...(win.eq3 || {}) };
+  for (const k of ['theme', 'fx', 'snd', 'title']) { if (eq[k] && !ownSet.has(k + ':' + eq[k])) eq[k] = ''; }
+  if (eq.sq && !ownSet.has(eq.sq)) eq.sq = '';
+  if (eq.slime && !ownSet.has('sl:' + eq.slime)) eq.slime = '';
+  out.eq3 = eq;
+  // v4: OC/NAPLAN mock test history, spelling-by-pattern mastery, daily surprise, season, parent notes
+  { const byId = new Map(); for (const m of [...(server.mocks || []), ...(client.mocks || [])]) if (m && m.id) byId.set(m.id, m); out.mocks = [...byId.values()].sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-40); }
+  out.spell = {};
+  for (const k of new Set([...Object.keys(server.spell || {}), ...Object.keys(client.spell || {})])) {
+    const a = (server.spell || {})[k] || { r: 0, t: 0 }, b = (client.spell || {})[k] || { r: 0, t: 0 };
+    out.spell[k] = (a.t || 0) >= (b.t || 0) ? a : b;
+  }
+  out.dailyGift = (server.dailyGift || '') > (client.dailyGift || '') ? server.dailyGift : (client.dailyGift || '');
+  out.season = ['auto', 'spring', 'summer', 'autumn', 'winter'].includes(win.season) ? win.season : (['auto', 'spring', 'summer', 'autumn', 'winter'].includes(lose.season) ? lose.season : 'auto');
+  out.notes3 = { ...(lose.notes3 || {}), ...(win.notes3 || {}) };
+  out.v = Math.max(Number(server.v) || 3, Number(client.v) || 3, 4);
   out.petOut = (win.petOut || []).filter((id) => (out.pets || []).includes(id)).slice(0, 5);
   if (!(out.hats || []).includes(out.wear)) out.wear = 'none';
   if (!(out.outfits || []).includes(out.outfit)) out.outfit = 'none';
@@ -59,7 +77,12 @@ function mergeSaves(server, client, base) {
   out.facts = { ...(lose.facts || {}) };
   for (const k in win.facts || {}) {
     const a = win.facts[k], b = out.facts[k];
-    out.facts[k] = !b || (a.r || 0) + (a.w || 0) >= (b.r || 0) + (b.w || 0) ? a : b;
+    if (!b) { out.facts[k] = a; continue; }
+    // R7: prefer higher SRS box, then higher accuracy, then more attempts, then winner
+    const aBox = a.box || 0, bBox = b.box || 0;
+    const aTot = (a.r || 0) + (a.w || 0), bTot = (b.r || 0) + (b.w || 0);
+    const aAcc = aTot ? (a.r || 0) / aTot : 0, bAcc = bTot ? (b.r || 0) / bTot : 0;
+    out.facts[k] = aBox > bBox ? a : bBox > aBox ? b : aAcc > bAcc ? a : bAcc > aAcc ? b : aTot >= bTot ? a : b;
   }
   out.acc = {};
   for (const k of new Set([...Object.keys(server.acc || {}), ...Object.keys(client.acc || {})])) {

@@ -52,4 +52,11 @@ Only the email, a salted password hash (scrypt), and the game progress are store
 The speech feature (Read to me) uses the device's own voice.
 
 ## Local test
-`node test.js` runs the whole account flow against a mock database (setup, login, two-device merge, offline, restore, lockout).
+`node test.js` runs the automated test suite (v4 merge rules, save safety/defaults, `bootLoad` guard, Slime Shop prices, syntax check, and v4 feature checks).
+
+## What's new in v4
+- **Safety & sync:** explicit merge rules for `eq3`, `lvl3`, `mocks`, `labs3`, `spell`, `dailyGift`, `season`, and `notes3`; improved `facts` merge (prefers SRS box & accuracy); `bootLoad()` recovery guard when server data is missing; validated `importCode()`; `syncPull()` busy lock; silent token refresh (`x-refresh-token`); save-size meter (`KB / 900 KB`); dated warning on the original device copy.
+- **Curriculum & adaptive levels:** Angles & Turns (`y_angle`), Measurement (`y_meas`), Spelling Patterns (`e_pat`), and **NAPLAN & Year 5 Stretch** hub (`n_ops`, `n_pct`, `n_word`, `n_edit`); adaptive levels 1–3 expanded to `y_frac`, `y_area`, `y_money`, and `o_reason`.
+- **Year 3 Interactive Science Lab & Mock Tests:** States of Matter, Friction Tester, Food Chain Builder, Solar System Explorer; calm optional-timer OC/NAPLAN mock tests with score history & trend sparkline.
+- **Lessons, Games & Map:** step-by-step lesson reveals, Daily Surprise (+15 carrots once a day), **Burrow Race** and **Burrow Words** (11 games total), Southern Hemisphere seasonal themes, illustrated World Map, and Parent Progress Dashboard in Grown-ups corner.
+- **Slime Shop:** all 20 slime prices reduced by 50% (150 to 5,000 carrots).

@@ -1,0 +1,142 @@
+// Zero-dependency test suite for Cookie's Learning Burrow v4.
+// Run with: node test.js
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const { mergeSaves } = require('./api/_merge');
+
+let passed = 0;
+function test(name, fn) {
+  fn();
+  passed++;
+  console.log('  PASS:', name);
+}
+
+console.log('Running Cookie\'s Learning Burrow v4 tests...\n');
+
+// 1. Merge tests
+test('delta merge adds stars and coins from two devices with base', () => {
+  const base = { stars: 10, coins: 100, updated: 1 };
+  const server = { stars: 14, coins: 120, updated: 2 };
+  const client = { stars: 13, coins: 115, updated: 3 };
+  const out = mergeSaves(server, client, base);
+  assert.strictEqual(out.stars, 17);
+  assert.strictEqual(out.coins, 135);
+  assert.ok(out.v >= 4);
+});
+
+test('own3 unions, lvl3 keeps max, eq3 validates ownership', () => {
+  const server = {
+    updated: 1,
+    own3: ['sl:green', 'theme:sunset', 'sq:bun:classic'],
+    lvl3: { y_add: 8, y_mult: 2 },
+    eq3: { theme: 'sunset', slime: 'green' }
+  };
+  const client = {
+    updated: 2,
+    own3: ['sl:pink', 'fx:hearts'],
+    lvl3: { y_add: 4, y_mult: 6, y_frac: 3 },
+    eq3: { theme: 'gold', slime: 'pink', fx: 'hearts', sq: 'sq:missing:gold' }
+  };
+  const out = mergeSaves(server, client);
+  assert.ok(out.own3.includes('sl:green') && out.own3.includes('sl:pink') && out.own3.includes('theme:sunset'));
+  assert.strictEqual(out.lvl3.y_add, 8);
+  assert.strictEqual(out.lvl3.y_mult, 6);
+  assert.strictEqual(out.lvl3.y_frac, 3);
+  assert.strictEqual(out.eq3.theme, ''); // gold not owned -> cleared
+  assert.strictEqual(out.eq3.slime, 'pink'); // owned -> kept
+  assert.strictEqual(out.eq3.fx, 'hearts'); // owned -> kept
+  assert.strictEqual(out.eq3.sq, ''); // missing -> cleared
+});
+
+test('v4 mocks, labs3, spell, dailyGift, season, notes3 merge cleanly', () => {
+  const server = {
+    updated: 2,
+    mocks: [{ id: 'mk-1', at: 100, r: 5, t: 8 }],
+    labs3: { matter: 2 },
+    spell: { silent: { r: 3, t: 4 } },
+    dailyGift: '2027-01-01',
+    season: 'winter',
+    notes3: { maths: 'practice fractions' }
+  };
+  const client = {
+    updated: 3,
+    mocks: [{ id: 'mk-1', at: 100, r: 5, t: 8 }, { id: 'mk-2', at: 200, r: 7, t: 8 }],
+    labs3: { matter: 1, friction: 1 },
+    spell: { silent: { r: 2, t: 2 }, tion: { r: 5, t: 5 } },
+    dailyGift: '2027-01-02',
+    season: 'invalid-season',
+    notes3: { english: 'great writing' }
+  };
+  const out = mergeSaves(server, client);
+  assert.strictEqual(out.mocks.length, 2);
+  assert.strictEqual(out.labs3.matter, 2);
+  assert.strictEqual(out.labs3.friction, 1);
+  assert.strictEqual(out.spell.silent.t, 4);
+  assert.strictEqual(out.spell.tion.t, 5);
+  assert.strictEqual(out.dailyGift, '2027-01-02');
+  assert.strictEqual(out.season, 'winter'); // invalid client season falls back to valid server season
+  assert.strictEqual(out.notes3.maths, 'practice fractions');
+  assert.strictEqual(out.notes3.english, 'great writing');
+});
+
+test('facts merge prefers higher SRS box then accuracy over raw wrong attempts (R7)', () => {
+  const server = { updated: 1, facts: { '7x8': { r: 4, w: 0, box: 3, due: 10 } } };
+  const client = { updated: 2, facts: { '7x8': { r: 1, w: 20, box: 0, due: 1 } } };
+  const out = mergeSaves(server, client);
+  assert.strictEqual(out.facts['7x8'].box, 3);
+  assert.strictEqual(out.facts['7x8'].r, 4);
+});
+
+// 2. index.html structural & safety tests
+const html = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+
+test('public/index.html inline script parses with zero syntax errors', () => {
+  const m = html.match(/<script>([\s\S]*)<\/script>/);
+  assert.ok(m, 'Missing <script> tag');
+  new Function(m[1]);
+});
+
+test('only one v4 block exists and no duplicate S.sync replacements occurred', () => {
+  const count = (html.match(/\/\* ======================= v4:/g) || []).length;
+  assert.strictEqual(count, 1);
+});
+
+test('DEFAULTS includes all v3 and v4 save keys and preserves coins:null migration', () => {
+  const m = html.match(/const DEFAULTS=\(\)=>\(\{[^;]+\}\);/);
+  assert.ok(m, 'Missing DEFAULTS()');
+  for (const k of ['own3:[]', 'eq3:{}', 'lvl3:{}', 'mocks:[]', 'labs3:{}', 'spell:{}', "dailyGift:''", "season:'auto'", 'notes3:{}']) {
+    assert.ok(m[0].includes(k), 'DEFAULTS missing ' + k);
+  }
+  assert.ok(html.includes('if(SAVE.coins==null)SAVE.coins=SAVE.stars;'), 'Missing coins:null migration');
+});
+
+test('bootLoad no longer silently pushes freshSave when server returns null data (R1)', () => {
+  const m = html.match(/async function bootLoad\(\)\{[\s\S]*?\n\}/);
+  assert.ok(m, 'Missing bootLoad()');
+  assert.ok(!m[0].includes('freshSave()'), 'bootLoad must not silently call freshSave()');
+  assert.ok(m[0].includes('MISSING_DATA'), 'bootLoad should show MISSING_DATA recovery state');
+});
+
+test('Slime Shop prices are lowered by 50% (150 to 5000 carrots)', () => {
+  assert.ok(html.includes("['green','Gooey Green',150,"), 'Gooey Green should be 150');
+  assert.ok(html.includes("['gold','Royal Gold',5000,"), 'Royal Gold should be 5000');
+});
+
+test('v4 curriculum topics, games, labs, mocks, and parent dashboard are present', () => {
+  for (const needle of [
+    "'y_angle'", "'y_meas'", "'e_pat'", "'n_ops'", "'n_pct'", "'n_word'", "'n_edit'",
+    'function labs3View()', 'function mocksView()', 'function gameRace(', 'function gameWords(',
+    'function parentDashHtml()', 'wmap4', 'surprise4', 'x-refresh-token'
+  ]) {
+    assert.ok(html.includes(needle), 'Missing v4 feature: ' + needle);
+  }
+});
+
+// 3. API token refresh header present
+test('api/_lib.js supports silent token refresh header (R12)', () => {
+  const lib = fs.readFileSync(path.join(__dirname, 'api', '_lib.js'), 'utf8');
+  assert.ok(lib.includes('x-refresh-token'), 'Missing x-refresh-token in api/_lib.js');
+});
+
+console.log(`\nAll ${passed} tests passed!`);

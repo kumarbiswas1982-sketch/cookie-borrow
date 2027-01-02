@@ -643,7 +643,46 @@ html[data-look="lavender"] body{background:#DDD0FF}html[data-look="lavender"] .s
 html[data-look="stars"] body{background:#C3B8FF}html[data-look="stars"] .sky{background:radial-gradient(circle,#fff 0 2px,transparent 3px) 0 0/90px 90px,linear-gradient(180deg,#8E8CF0,#C3B8FF 55%,#F1E4FF)}
 html[data-look="rainbow"] body{background:#FFF3D6}html[data-look="rainbow"] .sky{background:linear-gradient(180deg,#FFC2BD,#FFE9A8 25%,#C7F2C4 50%,#BFE6FF 75%,#E4CFFF)}
 html[data-look="gold"] body{background:#FFEDB0}html[data-look="gold"] .sky{background:linear-gradient(180deg,#FFD45E,#FFEDB0 55%,#FFFBE8)}
-
+/* ===== v4: world map, labs, mocks, seasonal looks, games, parent view ===== */
+html[data-season="spring"] body{box-shadow:inset 0 8px 0 #7FE0B2}
+html[data-season="summer"] body{box-shadow:inset 0 8px 0 #FFC933}
+html[data-season="autumn"] body{box-shadow:inset 0 8px 0 #FF9A5C}
+html[data-season="winter"] body{box-shadow:inset 0 8px 0 #9FD8FF}
+.surprise4{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#FFF0B3,#FFD6E8);border:3px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);padding:14px 18px;margin-bottom:18px}
+.surprise4 h2{margin:0;font-family:var(--display);font-size:1.35rem}.surprise4 p{margin:4px 0 0;font-size:.95rem}
+.wmap4{background:linear-gradient(180deg,#DDF6FF,#E6FAD9 65%,#FFE9C7);border:3px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:16px;margin-bottom:22px;position:relative;overflow:hidden}
+.wmap4 h2{margin:0 0 10px;font-family:var(--display);font-size:1.3rem}
+.wmap4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.wnode4{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px;background:var(--wc,#fff);border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);font-family:var(--display);font-weight:800;font-size:1rem;cursor:pointer;transition:transform .14s ease}
+.wnode4:hover{transform:translateY(-2px)}.wnode4 small{font-family:var(--body);font-weight:600;font-size:.78rem;text-align:center}
+.wnode4 .wem{font-size:1.7rem;line-height:1.1}
+.lab4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.lab4-card{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:14px;box-shadow:0 5px 0 var(--ink);display:flex;flex-direction:column;gap:8px}
+.lab4-stage{background:#F5FAFF;border:3px solid var(--ink);border-radius:18px;padding:12px;text-align:center}
+.chain4{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.chain4-slot{min-width:96px;padding:8px 10px;border:3px dashed var(--ink);border-radius:14px;background:#fff;font-weight:700;cursor:pointer}
+.chain4-slot.ok{border-style:solid;background:#BDF0D6}
+.mock4-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mock4-spark{width:100%;max-width:340px;height:68px;background:#F7F9FF;border:2px solid var(--ink);border-radius:12px;padding:4px}
+.step4-item{animation:fade4 .25s ease both}@keyframes fade4{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+html.calm .step4-item{animation:none}
+.race4-track{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.race4-lane{position:relative;height:42px;background:#E8F8D8;border:3px solid var(--ink);border-radius:21px;padding:0 12px;display:flex;align-items:center}
+.race4-lane span.rname{font-size:.8rem;font-weight:700;opacity:.7;z-index:1}
+.race4-lane b.rbun{position:absolute;font-size:1.7rem;transition:left .28s ease;top:2px}
+.race4-finish{position:absolute;right:10px;top:6px;font-size:1.3rem}
+.wd4-board{display:flex;flex-direction:column;gap:6px;align-items:center;margin:10px 0}
+.wd4-row{display:flex;gap:6px}
+.wd4-cell{width:46px;height:46px;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.4rem;text-transform:uppercase;background:#fff}
+.wd4-cell.g{background:#7FE0B2}.wd4-cell.y{background:#FFDE6B}.wd4-cell.x{background:#DCE3EE}
+.pdash4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0}
+.pstat4{background:#F8FAFF;border:2px solid var(--ink);border-radius:16px;padding:10px 12px}
+.pstat4 b{display:block;font-family:var(--display);font-size:1.5rem}
+.ptable4{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+.ptable4 th,.ptable4 td{border-bottom:1px solid #D5E0EE;padding:6px 4px;text-align:left}
+.pbar4{height:10px;background:#E6ECF5;border-radius:6px;overflow:hidden;min-width:60px}
+.pbar4 i{display:block;height:100%;background:#2DBE7B}
+.season4-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 </style>
 
 <div class="sky" aria-hidden="true">
@@ -2596,7 +2635,7 @@ const topicName=id=>id==='mix:english'?'English mix':id==='mix:science'?'Science
 
 /* ---------- save data (one save per player) ---------- */
 const PKEY='y2m-profiles-v1',LEGACY='y2m-save-v2';
-const DEFAULTS=()=>({v:3,sub:'maths',stars:0,coins:null,stickers:[],best:{},mute:false,calm:false,big:false,autoread:false,facts:{},acc:{},day:{last:'',n:0},passes:0,hi:{},wear:'none',hats:['none'],items:[],use:{},daily:{last:'',n:0,best:0},week:{id:'',stars:0,goal:30,done:false},certs:[],speed:{},pets:[],petOut:[],petDay:{d:'',ids:[]},labs:{},labDay:{},lastBackup:0,outfit:'none',outfits:['none'],paints:[],lessons:[],writing:[],seen:[],oops:[],mast:{},farm:{p:{}},pb:{},qd:{d:'',c:{},k:{}},st:{},ach:[],rooms:{owned:['main'],r:{}},vis:'',lvClaimed:0,wallp:'dirt',floorp:'wood',bb:{lv:{},got:{}},gifts:[]});
+const DEFAULTS=()=>({v:4,sub:'maths',stars:0,coins:null,stickers:[],best:{},mute:false,calm:false,big:false,autoread:false,facts:{},acc:{},day:{last:'',n:0},passes:0,hi:{},wear:'none',hats:['none'],items:[],use:{},daily:{last:'',n:0,best:0},week:{id:'',stars:0,goal:30,done:false},certs:[],speed:{},pets:[],petOut:[],petDay:{d:'',ids:[]},labs:{},labDay:{},lastBackup:0,outfit:'none',outfits:['none'],paints:[],lessons:[],writing:[],seen:[],oops:[],mast:{},farm:{p:{}},pb:{},qd:{d:'',c:{},k:{}},st:{},ach:[],rooms:{owned:['main'],r:{}},vis:'',lvClaimed:0,wallp:'dirt',floorp:'wood',bb:{lv:{},got:{}},gifts:[],own3:[],eq3:{},lvl3:{},mocks:[],labs3:{},spell:{},dailyGift:'',season:'auto',notes3:{}});
 function readJ(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 let AUTH=readJ('y2m-auth');let SYNC=readJ('y2m-sync')||{ver:0,dirty:false};
 const keyFor=id=>id==='p1'?LEGACY:LEGACY+'-'+id;
@@ -2612,7 +2651,7 @@ function loadProfile(id){
   Object.keys(SAVE).forEach(k=>delete SAVE[k]);
   Object.assign(SAVE,DEFAULTS(),(id&&readJ(keyFor(id)))||{});
   if(SAVE.coins==null)SAVE.coins=SAVE.stars;
-  SAVE.v=3;
+  SAVE.v=4;
   applyPrefs();
 }
 function persist(){try{if(PROF.active){SAVE.updated=Date.now();localStorage.setItem(keyFor(PROF.active),JSON.stringify(SAVE))}}catch(e){}markDirty()}
@@ -2660,11 +2699,27 @@ function exportCode(){
 }
 function importCode(code){
   const o=JSON.parse(decodeURIComponent(escape(atob(code.replace(/\s+/g,'')))));
-  if(!o||o.app!=='bunny-maths'||!o.prof||!o.saves)throw new Error('bad');
+  if(!o||o.app!=='bunny-maths'||!o.prof||!Array.isArray(o.prof.list)||!o.prof.list.length||!o.saves||typeof o.saves!=='object')throw new Error('bad');
+  const cleanSave=s=>{
+    if(!s||typeof s!=='object'||Array.isArray(s))throw new Error('bad');
+    const out=Object.assign(DEFAULTS(),s);
+    if(typeof out.stars!=='number'||!isFinite(out.stars)||out.stars<0)out.stars=0;
+    if(out.coins!=null&&(typeof out.coins!=='number'||!isFinite(out.coins)||out.coins<0))out.coins=out.stars;
+    if(!Array.isArray(out.stickers))out.stickers=[];
+    if(!Array.isArray(out.hats)||!out.hats.includes('none'))out.hats=['none',...(Array.isArray(out.hats)?out.hats:[])];
+    if(!Array.isArray(out.own3))out.own3=[];
+    if(!out.eq3||typeof out.eq3!=='object')out.eq3={};
+    if(!out.lvl3||typeof out.lvl3!=='object')out.lvl3={};
+    if(!Array.isArray(out.mocks))out.mocks=[];
+    return out;
+  };
+  const checked={};
+  Object.keys(o.saves).forEach(id=>{if(typeof id==='string'&&id.length<=24)checked[id]=cleanSave(o.saves[id])});
+  if(!Object.keys(checked).length)throw new Error('bad');
   persist();
-  Object.keys(o.saves).forEach(id=>{try{localStorage.setItem(keyFor(id),JSON.stringify(o.saves[id]))}catch(e){}});
-  o.prof.list.forEach(p=>{if(!PROF.list.some(q=>q.id===p.id))PROF.list.push(p);else PROF.list.find(q=>q.id===p.id).name=p.name});
-  if(!PROF.active||!PROF.list.some(p=>p.id===PROF.active))PROF.active=o.prof.active||PROF.list[0].id;
+  Object.keys(checked).forEach(id=>{try{localStorage.setItem(keyFor(id),JSON.stringify(checked[id]))}catch(e){}});
+  o.prof.list.forEach(p=>{if(!p||typeof p.id!=='string'||typeof p.name!=='string')return;if(!PROF.list.some(q=>q.id===p.id))PROF.list.push({id:p.id,name:p.name.slice(0,24)});else PROF.list.find(q=>q.id===p.id).name=p.name.slice(0,24)});
+  if(!PROF.active||!PROF.list.some(p=>p.id===PROF.active))PROF.active=checked[o.prof.active]?o.prof.active:PROF.list[0].id;
   persistProf();loadProfile(PROF.active);touchWeek();
 }
 autoBackup(PROF.active);
@@ -3764,7 +3819,7 @@ function chant(){
 }
 function reportData(){
   const stat=id=>{const a=SAVE.acc[id];return a&&a.t?{p:Math.round(a.r/a.t*100),t:a.t}:null};
-  const list=[['tt','Times tables 1 to 12','Year 3 to 4'],...TOPICS.map(t=>[t.id,t.name,t.y?'Year 3':'Year 2'])];
+  const list=[['tt','Times tables 1 to 12','Year 3 to 4'],...TOPICS.map(t=>[t.id,t.name,t.sub==='nap'?'NAPLAN & Y5':t.sub==='oc'?'OC Prep':t.sub==='y34'||t.y?'Year 3':'Year 2'])];
   const tried=list.map(l=>[l,stat(l[0])]).filter(x=>x[1]&&x[1].t>=5).sort((a,b)=>a[1].p-b[1].p);
   const weak=Object.entries(SAVE.facts).filter(([,f])=>f.w>0&&(f.box==null||f.box<3)).sort((a,b)=>(b[1].w-.3*b[1].r)-(a[1].w-.3*a[1].r)).slice(0,8);
   const known=Object.values(SAVE.facts).filter(f=>(f.box||0)>=4).length;
@@ -3840,7 +3895,7 @@ function report(){
     <p class="sub"><b>Restore:</b> paste a backup code below. This replaces the saved progress for the players in the code.</p>
     <textarea class="reptext" id="bkin" rows="3" placeholder="Paste backup code here" aria-label="Paste backup code"></textarea>
     <div class="actions"><button class="btn small alt" data-act="restorebk">${S.restoreAsk==='code'?'Tap again to restore':'Restore from code'}</button></div>
-    ${listBackups(PROF.active).length?`<p class="sub"><b>Automatic safety copies on this iPad:</b></p><div class="chipsrow">${listBackups(PROF.active).map(b=>`<button class="btn small alt" data-act="restoreauto" data-key="${b.key}">${S.restoreAsk===b.key?'Tap again to restore':(b.d==null?'Original copy':fmtDate(dayStr(new Date(b.d*864e5+864e5/2+new Date().getTimezoneOffset()*6e4))))+' · '+b.stars+' stars'}</button>`).join('')}</div>`:''}
+    ${listBackups(PROF.active).length?`<p class="sub"><b>Automatic safety copies on this iPad:</b></p><div class="chipsrow">${listBackups(PROF.active).map(b=>`<button class="btn small alt" data-act="restoreauto" data-key="${b.key}">${S.restoreAsk===b.key?'Tap again to restore':(b.d==null?'Original copy (first save — older)':fmtDate(dayStr(new Date(b.d*864e5+864e5/2+new Date().getTimezoneOffset()*6e4))))+' · '+b.stars+' stars'}</button>`).join('')}</div>`:''}
     </div>
 
     ${accountHtml()}
@@ -5646,6 +5701,8 @@ async function api(path,opt){
   opt=opt||{};
   const h={'content-type':'application/json'};if(AUTH)h.authorization='Bearer '+AUTH.token;
   const r=await fetch('/api/'+path,{method:opt.body?'POST':'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});
+  const rt=r.headers&&r.headers.get&&r.headers.get('x-refresh-token');
+  if(rt&&AUTH){AUTH.token=rt;try{localStorage.setItem('y2m-auth',JSON.stringify(AUTH))}catch(e){}}
   let j={};try{j=await r.json()}catch(e){}
   if(r.status===401&&AUTH&&path!=='login'&&path!=='status'){
     AUTH=null;try{localStorage.removeItem('y2m-auth')}catch(e){}
@@ -5689,14 +5746,24 @@ async function syncPush(){
 async function syncPull(){
   if(!AUTH||SYNC_BUSY)return;
   if(SYNC.dirty)return syncPush();
+  SYNC_BUSY=true;
   try{
     const r=await api('data?ver='+SYNC.ver);
     if(r.ok&&!r.j.same&&r.j.data&&r.j.ver!==SYNC.ver){adoptServer(r.j.data);SYNC.ver=r.j.ver;saveSync()}
     if(r.ok)S.sync='ok';
   }catch(e){S.sync='error'}
+  SYNC_BUSY=false;
   updateSyncUI();
 }
+function saveBytes(){try{return JSON.stringify(SAVE).length}catch(e){return 0}}
 function loading(){
+  if(S.loadErr==='MISSING_DATA'){
+    const bks=listBackups('p1');
+    $v.innerHTML=`<div class="qhead">${mascotBtn('think','big',false)}${bubble('I could not find your saved burrow on the server yet.')}</div>
+    <section class="card"><h2>Let’s keep your progress safe</h2><p>Your account exists, but no server save was found. I did <b>not</b> overwrite anything. You can retry, restore a copy from this device, or start a brand new save with 100 carrots.</p>
+    <div class="actions"><button class="btn" data-act="retryload">Try loading again</button>${bks.length?`<button class="btn alt" data-act="restoremissing">Restore latest device copy (${bks[0].stars} stars)</button>`:''}<button class="btn alt" data-act="startfresh">Start brand new save</button></div></section>`;
+    return;
+  }
   $v.innerHTML=`<div class="qhead">${mascotBtn('happy','big bounce',false)}${bubble(S.loadErr?'I could not reach the internet.':'One moment, I am finding your progress...')}</div>
   <section class="card"><h2>${S.loadErr?'Cannot load yet':'Loading'}</h2><p>${S.loadErr?esc(S.loadErr):'Getting Srimaa’s carrots and stickers.'}</p>${S.loadErr?'<div class="actions"><button class="btn" data-act="retryload">Try again</button></div>':''}</section>`;
 }
@@ -5705,7 +5772,7 @@ async function bootLoad(){
   try{
     const r=await api('data');
     if(r.ok&&r.j.data){adoptServer(r.j.data);SYNC.ver=r.j.ver;SYNC.dirty=false;saveSync();S.view='home';render();return}
-    if(r.ok){const d=freshSave();adoptServer(d);SYNC.dirty=true;saveSync();S.view='home';render();syncPush();return}
+    if(r.ok){S.loadErr='MISSING_DATA';render();return}
     if(S.view==='loading'){S.loadErr=(r.j&&r.j.error)||'Please try again.';render()}
   }catch(e){S.loadErr='Check the internet connection and try again.';render()}
 }
@@ -5766,9 +5833,10 @@ async function doLogout(){
 }
 function accountHtml(){
   if(!AUTH)return '';
+  const kb=(saveBytes()/1024).toFixed(1),warn=saveBytes()>700000?'<p class="sub" style="color:#B42318"><b>Note:</b> Save size is getting close to the 900 KB server limit.</p>':'';
   const snaps=(S.snaps||[]).map(s=>`<button class="btn small alt" data-act="snaprestore" data-n="${s.n}">${S.restoreAsk==='snap'+s.n?'Tap again to restore':fmtDate(dayStr(new Date(s.day*864e5+864e5/2+new Date().getTimezoneOffset()*6e4)))+' · '+s.stars+' stars · '+s.carrots+' carrots'}</button>`).join('');
   return `<div class="noprint"><h3>Account and sync</h3>
-  <p>Signed in as <b>${esc(AUTH.email)}</b>. <span class="syncst">${syncText()}</span></p>
+  <p>Signed in as <b>${esc(AUTH.email)}</b>. <span class="syncst">${syncText()}</span> · Save size: <b>${kb} KB / 900 KB</b></p>${warn}
   <div class="actions"><button class="btn small" data-act="syncnow">Sync now</button><button class="btn small alt" data-act="logout">${S.restoreAsk==='logout'?'Tap again to log out':'Log out of this device'}</button></div>
   <p class="sub" id="acctmsg" role="status"></p>
   ${snaps?`<p class="sub"><b>Safety copies kept on the server (one a day for a week):</b></p><div class="chipsrow">${snaps}</div>`:''}</div>`;
@@ -5776,6 +5844,8 @@ function accountHtml(){
 function accountAct(a,b){
   if(a==='syncnow'){SYNC.dirty=true;saveSync();syncPush().then(()=>syncPull());snd.tap();return true}
   if(a==='retryload'){bootLoad();return true}
+  if(a==='startfresh'){const d=freshSave();adoptServer(d);SYNC.dirty=true;saveSync();S.view='home';render();syncPush();return true}
+  if(a==='restoremissing'){const bks=listBackups('p1');if(bks.length){const raw=readJ(bks[0].key),data=bks[0].key==='y2m-orig'?raw:(raw&&raw.data);if(data){adoptServer(data);SYNC.dirty=true;saveSync();S.view='home';render();syncPush()}}return true}
   if(a==='logout'){
     if(S.restoreAsk!=='logout'){S.restoreAsk='logout';snd.tap();const y=window.scrollY;render();window.scrollTo(0,y);return true}
     doLogout();return true;
@@ -6352,6 +6422,331 @@ document.body.addEventListener('click',e=>{
   const s=slimeById(b.dataset.id),had=own3().includes('sl:'+s.id);
   if(!v3buy('sl:'+s.id,s.price))return;
   eq3().slime=s.id;persist();snd.tap();render();window.scrollTo(0,0);if(!had)rain();
+});
+
+/* ======================= v4: curriculum, labs, mocks, lessons, games, seasons, map, parent view ======================= */
+
+/* ---------- Phase 2: new Year 3, English, NAPLAN & Year 5 topics ---------- */
+const gAngle=()=>{
+  const defs=[
+    ['acute','smaller than a right angle (less than 90°)',35],
+    ['right','exactly a square corner (90°)',90],
+    ['obtuse','bigger than a right angle, smaller than a straight line (between 90° and 180°)',130],
+    ['straight','a flat straight line (180°)',180]
+  ];
+  if(R(0,3)===0){
+    const q=pick([['a quarter turn',90],['a half turn',180],['a three-quarter turn',270],['a full turn',360]]);
+    return num(`How many degrees are in ${q[0]}?`,q[1],'A full turn is 360°, so a quarter turn is 90°.',`${q[0]} is ${q[1]}°.`);
+  }
+  const [name,desc,deg]=pick(defs);
+  const rad=deg*Math.PI/180,x2=Math.round(90+Math.cos(rad)*65),y2=Math.round(95-Math.sin(rad)*65);
+  const vis=`<svg viewBox="0 0 200 120" style="width:220px;max-width:100%"><line x1="90" y1="95" x2="165" y2="95" stroke="#22304A" stroke-width="5" stroke-linecap="round"/><line x1="90" y1="95" x2="${x2}" y2="${y2}" stroke="#FF6B5E" stroke-width="5" stroke-linecap="round"/>${deg===90?'<rect x="90" y="79" width="16" height="16" fill="none" stroke="#22304A" stroke-width="3"/>':`<path d="M114 95 A24 24 0 0 0 ${Math.round(90+Math.cos(rad)*24)} ${Math.round(95-Math.sin(rad)*24)}" fill="none" stroke="#3FA7F5" stroke-width="3"/>`}<circle cx="90" cy="95" r="4.5" fill="#22304A"/></svg>`;
+  return V3C('What kind of angle is this?',name+' angle',['acute angle','right angle','obtuse angle','straight angle'].filter(x=>x!==name+' angle'),'Compare it with the corner of a book (90°).',`This is a ${name} angle: ${desc}.`,vis);
+};
+const gMeas=()=>{
+  const t=R(0,3);
+  if(t===0){const kg=R(1,8),half=R(0,1)*500;return num(`How many grams are in ${kg} kg${half?' and 500 g':''}?`,kg*1000+half,'1 kilogram (kg) = 1,000 grams (g).',`${kg} × 1,000${half?' + 500':''} = ${V3F(kg*1000+half)} g.`)}
+  if(t===1){const l=R(1,6),q=pick([0,250,500,750]);return num(`How many millilitres (mL) are in ${l} L${q?` and ${q} mL`:''}?`,l*1000+q,'1 litre (L) = 1,000 mL.',`${l} × 1,000${q?` + ${q}`:''} = ${V3F(l*1000+q)} mL.`)}
+  if(t===2){const cm=R(2,15);return num(`How many millimetres (mm) are in ${cm} cm?`,cm*10,'1 cm = 10 mm.',`${cm} × 10 = ${cm*10} mm.`)}
+  const m=R(1,9),cm=R(1,9)*10;return num(`How many centimetres are in ${m} m ${cm} cm?`,m*100+cm,'1 m = 100 cm.',`${m*100} + ${cm} = ${m*100+cm} cm.`);
+};
+const SPEL4=[
+  ['silent','knock','nok','Silent k at the start'],['silent','write','rite','Silent w before r'],['silent','lamb','lam','Silent b at the end'],['silent','gnome','nome','Silent g before n'],
+  ['tion','station','stasion','-tion makes the "shun" sound'],['tion','nation','nasion','-tion is used for base words ending nicely'],['tion','action','acsion','act + -ion = action'],['tion','fiction','ficsion','fiction uses -tion'],
+  ['prefix','unhappy','unhapy','un- means not; keep the double p'],['prefix','disagree','disagre','dis- + agree'],['prefix','rewrite','rerite','re- means again; write keeps its silent w'],['prefix','impossible','imposible','im- + possible keeps double s'],
+  ['suffix','careful','carefull','-ful has only one l'],['suffix','helpless','helples','-less has double s'],['suffix','happily','happyly','change y to i before -ly'],['suffix','colourful','colorfull','Australian spelling: colour + -ful']
+];
+const gSpellPat=()=>{
+  const [cat,right,wrong,why]=V3deal('spel4',SPEL4);
+  const res=V3C(`Which spelling is right? (${cat} pattern)`,right,[wrong,right.slice(0,-1)+'e',right.replace(/([a-z])\1/,'$1')===right?right+'s':right.replace(/([a-z])\1/,'$1')].filter(x=>x!==right).slice(0,3),'Say the word slowly and check the pattern.',why);
+  SAVE.spell=SAVE.spell||{};SAVE.spell[cat]=SAVE.spell[cat]||{r:0,t:0};
+  return res;
+};
+const gOps=()=>{
+  const a=R(2,9),b=R(2,9),c=R(1,12),t=R(0,2);
+  if(t===0)return num(`${c} + ${a} × ${b} = ?`,c+a*b,'Do multiply (×) before add (+).',`${a} × ${b} = ${a*b}, then ${c} + ${a*b} = ${c+a*b}.`);
+  if(t===1)return num(`(${c} + ${a}) × ${b} = ?`,(c+a)*b,'Do brackets first!',`${c} + ${a} = ${c+a}, then ${c+a} × ${b} = ${(c+a)*b}.`);
+  const d=a*b;return num(`${d} ÷ ${a} + ${c} = ?`,b+c,'Divide (÷) before add (+).',`${d} ÷ ${a} = ${b}, then ${b} + ${c} = ${b+c}.`);
+};
+const gPct=()=>{
+  const p=pick([[10,0.1],[25,0.25],[50,0.5],[75,0.75],[100,1]]),w=pick([20,40,60,80,100,200]);
+  if(R(0,1))return num(`What is ${p[0]}% of ${w}?`,Math.round(w*p[1]),`${p[0]}% means ${p[0]} out of 100.`,`${p[0]}% of ${w} = ${Math.round(w*p[1])}.`);
+  return V3C(`Which decimal is equal to ${p[0]}%?`,String(p[1]),['0.'+p[0]+5,'1.'+p[0],'0.0'+p[0]].filter(x=>x!==String(p[1])).slice(0,3),'Divide the percentage by 100.',`${p[0]}% = ${p[0]}/100 = ${p[1]}.`);
+};
+const gNapWord=()=>{
+  const [a,b]=who3(),t=R(0,2);
+  if(t===0){const rows=R(3,8),per=R(6,12),sold=R(4,rows*2);return num(`A bakery makes ${rows} trays with ${per} muffins on each tray. They sell ${sold} muffins. How many are left?`,rows*per-sold,'Multiply to find the total first, then subtract.',`${rows} × ${per} = ${rows*per}, and ${rows*per} − ${sold} = ${rows*per-sold}.`)}
+  if(t===1){const min=R(25,55),h=R(1,3);return num(`${a} reads for ${h} hour${h>1?'s':''} and ${min} minutes. How many minutes altogether?`,h*60+min,'Change the hours to minutes first (1 hour = 60 min).',`${h*60} + ${min} = ${h*60+min} minutes.`)}
+  const cost=R(3,9),n=R(4,8),paid=Math.ceil((cost*n+1)/10)*10;return num(`${b} buys ${n} books at $${cost} each and pays with $${paid}. How much change?`,paid-cost*n,'Find the total cost first, then take it from what was paid.',`${n} × $${cost} = $${cost*n}. $${paid} − $${cost*n} = $${paid-cost*n}.`);
+};
+const gNapEdit=V3bank('nedit',[
+  ['Choose the correct sentence.','We went to the library after school.',['We goed to the library after school.','we went to the library after school.','We went to the libary after school'],'Check capitals, spelling and past tense.'],
+  ['Choose the sentence with the right homophone.','Their coats are on the hook.',['There coats are on the hook.','They’re coats are on the hook.','Their coats is on the hook.'],'“Their” shows belonging.'],
+  ['Which word should replace the wrong one? "She runned all the way home."','ran',['run','running','runs'],'Past tense of run is ran.'],
+  ['Choose the correctly punctuated speech.','“Let’s pack a picnic,” said Mia.',['“Let’s pack a picnic” said Mia.','“Lets pack a picnic,” Said Mia.','Let’s pack a picnic,” said Mia.'],'Comma inside speech marks and apostrophe in let’s.'],
+  ['Choose the best Australian spelling.','favourite colour',['favorite color','favrite colour','favourite color'],'Australian English uses “ou” in favourite and colour.'],
+  ['Which word is spelled correctly?','necessary',['neccessary','necesary','nessasary'],'One collar (c), two socks (ss).']
+],'Read each sentence carefully and spot capitals, spelling, or punctuation.');
+
+const V4T=[
+  ['y34','y_angle','Angles and turns','∠','Acute, right, obtuse and turns','#FFD6E8',gAngle],
+  ['y34','y_meas','Measurement','⚖️','g/kg, mL/L, mm/cm/m','#C5F1F5',gMeas],
+  ['y34','e_pat','Spelling patterns','🔤','Silent letters, -tion, prefixes & suffixes','#FFE3B8',gSpellPat],
+  ['nap','n_ops','Order of operations','()×','Brackets, × ÷ then + −','#CFE9FF',gOps],
+  ['nap','n_pct','Percentages & decimals','%','Link percentages, decimals and amounts','#BDF0D6',gPct],
+  ['nap','n_word','NAPLAN word problems','📝','Two-step real-life maths stories','#FFF0B3',gNapWord],
+  ['nap','n_edit','Grammar & editing','✍️','Spot and fix sentence mistakes','#E9E0FF',gNapEdit]
+];
+V4T.forEach(([sub,id,name,glyph,desc,tc,gen])=>{TOPICS.push({id,sub,name,glyph,desc,tc,gen});Y3IDS.push(id)});
+SUBS.nap='NAPLAN & Y5';
+DAILY_BLURB.nap='5 NAPLAN & Year 5 stretch challenges.';
+
+/* Expand adaptive levels (1–3) to 4 more topics */
+LV3.y_frac=L=>{const d=L===1?pick([2,4]):L===2?pick([3,4,5,6]):pick([5,6,8,10]),n=R(1,d-1),w=d*R(2,L===1?5:L===2?8:12);return num(`What is ${n}/${d} of ${w}?`,w/d*n,`Find 1/${d} of ${w} first, then multiply by ${n}.`,`${w} ÷ ${d} = ${w/d}, × ${n} = ${w/d*n}.`)};
+LV3.y_area=L=>{const w=L===1?R(2,6):L===2?R(4,10):R(7,15),h=L===1?R(2,5):L===2?R(3,9):R(5,12);return R(0,1)?num(`A rectangle is ${w} m long and ${h} m wide. What is its area (m²)?`,w*h,'Area = length × width.',`${w} × ${h} = ${w*h} m².`):num(`A rectangle is ${w} m long and ${h} m wide. What is its perimeter (m)?`,2*(w+h),'Perimeter adds all four sides.',`${w}+${h}+${w}+${h} = ${2*(w+h)} m.`)};
+LV3.y_money=L=>{const c=L===1?R(1,4)*50:L===2?R(2,7)*50+25:R(3,9)*100+pick([25,50,75]),k=L===1?2:R(2,L+1),tot=c*k,paid=Math.ceil((tot+1)/500)*500,f=x=>'$'+(x/100).toFixed(2);return V3C(`${k} items cost ${f(c)} each. You pay with ${f(paid)}. What is your change?`,f(paid-tot),[f(paid-tot+50),f(tot),f(paid-c)],'Total first, then count up to what you paid.',`${k} × ${f(c)} = ${f(tot)}. ${f(paid)} − ${f(tot)} = ${f(paid-tot)}.`)};
+LV3.o_reason=L=>L===1?(()=>{const x=R(2,10),k=R(2,4);return num(`I think of a number, multiply by ${k}, and get ${x*k}. What is my number?`,x,'Undo multiply by dividing.',`${x*k} ÷ ${k} = ${x}.`)})():gReason();
+['y_frac','y_area','y_money','o_reason'].forEach(id=>{const t=topic3(id);if(t)t.gen=()=>LV3[id](levelOf(id))});
+
+/* Extra lessons + animated step-by-step reveal */
+LESS.push(
+  ['y_angle','Angles and turns',['A right angle is a square corner: 90°.','Acute is smaller than 90°. Obtuse is between 90° and 180°.','A straight line is 180° and a full turn is 360°.']],
+  ['y_meas','Measurement conversions',['1 km = 1,000 m, 1 m = 100 cm, 1 cm = 10 mm.','1 kg = 1,000 g and 1 L = 1,000 mL.','To convert bigger units to smaller units, multiply!']],
+  ['e_pat','Spelling patterns',['Silent letters stay quiet: knock, write, lamb, gnome.','-tion often sounds like "shun": station, nation, action.','Australian spelling keeps "ou" in colour and favourite.']],
+  ['n_ops','Order of operations',['Brackets always come first.','Next do multiply (×) and divide (÷) left to right.','Last do add (+) and take away (−).']]
+);
+PIC3.y_angle=lr(lb(CB,'acute<small>&lt; 90°</small>'),lb(CG,'right<small>= 90°</small>'),lb(CK,'obtuse<small>90–180°</small>'));
+PIC3.y_meas=lr(lb(CB,'1 kg = 1,000 g'),lb(CG,'1 L = 1,000 mL'),lb(CY,'1 cm = 10 mm'));
+PIC3.e_pat=lr(lb(CK,'k·nock<small>silent k</small>'),lb(CB,'sta·tion<small>-tion</small>'),lb(CG,'col·our<small>Aussie</small>'));
+PIC3.n_ops=lr(lb(CY,'1. ( )'),lb(CB,'2. × ÷'),lb(CG,'3. + −'));
+
+V3V.lib=()=>{
+  const t=S.try3;
+  $v.innerHTML=`<div class="qhead">${mascotBtn('think','',false)}${bubble('Pick a lesson. Reveal each step, try one with me, then practise!')}</div>
+  ${LESS.map(([tid,name,steps],i)=>{
+    const open=S.lopen===i,shown=open?Math.min(steps.length,S.lstep==null?steps.length:S.lstep):0;
+    return `<section class="card lesson3"><button class="lhead" data-act="lopen" data-i="${i}" aria-expanded="${open}"><span>${name}</span><span aria-hidden="true">${open?'−':'+'}</span></button>${open?`${PIC3[tid]||''}<ol class="steps">${steps.slice(0,shown).map(s=>`<li class="step4-item">${s}</li>`).join('')}</ol>
+    ${shown<steps.length?`<div class="actions"><button class="btn small" data-act="lstep" data-i="${i}">Next step (${shown}/${steps.length})</button><button class="btn alt small" data-act="lall" data-i="${i}">Show all steps</button></div>`:''}
+    ${t&&t.i===i?`<div class="fb hint"><p><b>Try one:</b> ${t.q.q}</p>${t.q.vis||''}${t.q.kind==='choice'?`<p class="sub">Choices: ${t.q.options.map(o=>esc(o.label)).join(' · ')}</p>`:''}${t.step?`<p><b>Clue:</b> ${t.q.hint}</p>`:''}${t.step>1?`<p><b>Answer:</b> ${esc(t.q.show)}. ${t.q.why}</p>`:''}</div>`:''}
+    <div class="actions"><button class="btn alt small" data-act="try3" data-i="${i}">${!t||t.i!==i?'Try one with me':t.step===0?'Give me a clue':t.step===1?'Show the answer':'Another one'}</button><button class="btn" data-act="start" data-id="${tid}">Practise this</button><button class="btn alt small" data-act="say3" data-i="${i}">Read to me</button></div>`:''}</section>`;
+  }).join('')}`;
+};
+
+/* ---------- Phase 3: Year 3 interactive Science labs ---------- */
+const labs3Save=()=>SAVE.labs3||(SAVE.labs3={});
+function markLab3(id){const l=labs3Save();const first=!l[id];l[id]=(l[id]||0)+1;if(first){gainStars(1,5);v3toast('Lab complete! +1 star and +5 carrots!')}persist()}
+function labs3View(){
+  const L=S.l3||(S.l3={temp:20,surf:'ice',chain:[],planet:2}),mState=L.temp<=0?'Solid (Ice)':L.temp>=100?'Gas (Steam)':'Liquid (Water)';
+  const mCol=L.temp<=0?'#BDEBFF':L.temp>=100?'#FFE3B8':'#7FE3DA';
+  const surfDist={ice:92,wood:62,carpet:30}[L.surf];
+  const order=['☀️ Sun','🌿 Grass (Producer)','🦗 Grasshopper (Consumer)','🍄 Fungus (Decomposer)'];
+  const planets=[['Mercury','Closest to the Sun. Small and rocky.'],['Venus','Very hot with thick clouds.'],['Earth','Our home! Spins once a day.'],['Mars','The dusty red planet.'],['Jupiter','The biggest planet.'],['Saturn','Famous for its bright rings.'],['Uranus','Tilted on its side!'],['Neptune','Cold, windy and farthest away.']];
+  const chainOk=L.chain.length===4&&L.chain.every((v,i)=>v===order[i]);
+  $v.innerHTML=`<div class="qhead">${mascotBtn('happy','',false)}${bubble('Welcome to the Year 3 Science Lab! Test each experiment to earn bonus carrots.')}</div>
+  <div class="lab4-grid">
+    <section class="lab4-card"><h3>1. States of Matter ${(labs3Save().matter?'✅':'')}</h3>
+      <div class="lab4-stage" style="background:${mCol}"><b style="font-size:1.3rem">${L.temp} °C — ${mState}</b><p class="sub">${L.temp<=0?'Particles are packed tight and still.':L.temp>=100?'Particles zoom far apart!':'Particles slide past each other.'}</p></div>
+      <label>Temperature: <input type="range" id="l3temp" min="-15" max="115" value="${L.temp}" style="width:100%"></label>
+      <button class="btn small" data-act="l3done" data-id="matter">Save discovery</button>
+    </section>
+    <section class="lab4-card"><h3>2. Friction Tester ${(labs3Save().friction?'✅':'')}</h3>
+      <div class="lab4-stage"><p>Car distance on <b>${L.surf}</b>: <b>${surfDist} cm</b></p><div style="background:#fff;border:2px solid var(--ink);border-radius:10px;height:20px;overflow:hidden"><div style="width:${surfDist}%;height:100%;background:#3FA7F5"></div></div></div>
+      <div class="actions">${['ice','wood','carpet'].map(s=>`<button class="btn small${L.surf===s?'':' alt'}" data-act="l3surf" data-s="${s}">${cap3(s)}</button>`).join('')}</div>
+      <button class="btn small" data-act="l3done" data-id="friction">Save discovery</button>
+    </section>
+    <section class="lab4-card"><h3>3. Food Chain Builder ${(labs3Save().chain?'✅':'')}</h3>
+      <div class="lab4-stage"><p class="sub">Tap in order from energy source to decomposer:</p>
+        <div class="chain4">${L.chain.length?L.chain.map(x=>`<span class="chain4-slot ok">${x}</span>`).join('→'):'<span class="sub">Tap the cards below!</span>'}</div>
+        ${chainOk?'<p><b>Spot on! Sun → Producer → Consumer → Decomposer!</b></p>':''}
+      </div>
+      <div class="actions">${['🦗 Grasshopper (Consumer)','🍄 Fungus (Decomposer)','☀️ Sun','🌿 Grass (Producer)'].map(x=>`<button class="btn small alt" data-act="l3chain" data-v="${esc(x)}">${x}</button>`).join('')}<button class="btn small alt" data-act="l3chainreset">Reset</button></div>
+    </section>
+    <section class="lab4-card"><h3>4. Solar System Explorer ${(labs3Save().space?'✅':'')}</h3>
+      <div class="lab4-stage"><b>#${L.planet+1}: ${planets[L.planet][0]}</b><p class="sub">${planets[L.planet][1]}</p></div>
+      <div class="actions">${planets.map(([n],i)=>`<button class="btn small${L.planet===i?'':' alt'}" data-act="l3planet" data-i="${i}">${i+1}</button>`).join('')}</div>
+      <button class="btn small" data-act="l3done" data-id="space">Save discovery</button>
+    </section>
+  </div>`;
+  const sl=document.getElementById('l3temp');if(sl)sl.oninput=e=>{L.temp=+e.target.value;labs3View()};
+}
+
+/* ---------- Phase 3: OC / NAPLAN Mock Tests & Score History ---------- */
+const MOCK_MODES=[
+  {id:'oc_math',name:'OC Maths Reasoning',ids:['o_reason','o_seq','y_frac','y_area'],n:8},
+  {id:'oc_think',name:'OC Thinking Skills',ids:['o_logic','o_code','o_ana','o_odd'],n:8},
+  {id:'oc_read',name:'OC Reading Set',ids:['o_read'],n:6},
+  {id:'nap_mix',name:'NAPLAN & Y5 Mini-Mock',ids:['n_ops','n_pct','n_word','n_edit','y_angle','y_meas'],n:10}
+];
+let MKT=0;
+function stopMockTimer(){if(MKT){clearInterval(MKT);MKT=0}}
+function mockSparkSvg(list){
+  if(!list.length)return '';
+  const pts=list.slice(-12),w=320,h=54;
+  const coords=pts.map((m,i)=>`${Math.round(14+(i/(Math.max(1,pts.length-1)))*(w-28))},${Math.round(h-8-((m.r/Math.max(1,m.t))*(h-16)))}`).join(' ');
+  return `<svg class="mock4-spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Mock test score trend"><polyline fill="none" stroke="#3FA7F5" stroke-width="3" points="${coords}"/>${pts.map((m,i)=>{const cx=Math.round(14+(i/(Math.max(1,pts.length-1)))*(w-28)),cy=Math.round(h-8-((m.r/Math.max(1,m.t))*(h-16)));return `<circle cx="${cx}" cy="${cy}" r="4" fill="#FF78AD" stroke="#22304A" stroke-width="1.5"/>`}).join('')}</svg>`;
+}
+function startMock(modeId,mins){
+  stopMockTimer();
+  const mode=MOCK_MODES.find(m=>m.id===modeId)||MOCK_MODES[0];
+  const qs=Array.from({length:mode.n},(_,i)=>{const tid=mode.ids[i%mode.ids.length];const t=topic3(tid);return {tid,tname:t.name,q:t.gen()}});
+  S.mock={mode,qs,i:0,ans:[],started:Date.now(),secs:mins*60,left:mins*60,hideTimer:false,done:false};
+  if(mins>0)MKT=setInterval(()=>{
+    if(!S.mock||S.mock.done||S.view!=='mocks'){stopMockTimer();return}
+    S.mock.left=Math.max(0,S.mock.left-1);
+    const el=document.getElementById('mktime');if(el)el.textContent=fmtT(S.mock.left*1000);
+    if(S.mock.left===0)finishMock();
+  },1000);
+  S.view='mocks';render();window.scrollTo(0,0);
+}
+function finishMock(){
+  stopMockTimer();
+  const M=S.mock;if(!M||M.done)return;M.done=true;
+  const r=M.ans.filter(Boolean).length,t=M.qs.length,secs=Math.round((Date.now()-M.started)/1000);
+  SAVE.mocks=Array.isArray(SAVE.mocks)?SAVE.mocks:[];
+  const byTopic={};M.qs.forEach((x,i)=>{const k=x.tname;byTopic[k]=byTopic[k]||{r:0,t:0};byTopic[k].t++;if(M.ans[i])byTopic[k].r++});
+  SAVE.mocks.push({id:'mk-'+Date.now(),kind:M.mode.id,name:M.mode.name,at:Date.now(),r,t,secs,byTopic});
+  SAVE.mocks=SAVE.mocks.slice(-40);
+  gainStars(Math.max(1,Math.round(r/2)),4);persist();rain();render();window.scrollTo(0,0);
+}
+function mocksView(){
+  const M=S.mock;
+  if(!M){
+    const hist=(SAVE.mocks||[]).slice().reverse();
+    $v.innerHTML=`<div class="qhead">${mascotBtn('think','',false)}${bubble('Try a calm mini mock test! You can pick Untimed, 10 minutes or 20 minutes.')}</div>
+    <div class="lab4-grid">${MOCK_MODES.map(m=>`<section class="lab4-card"><h3>${m.name}</h3><p class="sub">${m.n} mixed questions</p><div class="actions"><button class="btn small" data-act="mkgo" data-m="${m.id}" data-t="0">Untimed</button><button class="btn small alt" data-act="mkgo" data-m="${m.id}" data-t="10">10 min</button><button class="btn small alt" data-act="mkgo" data-m="${m.id}" data-t="20">20 min</button></div></section>`).join('')}</div>
+    ${hist.length?`<section class="card"><h2>Score history (${hist.length})</h2>${mockSparkSvg(hist.slice().reverse())}<table class="ptable4"><tr><th>Test</th><th>Score</th><th>Time</th></tr>${hist.slice(0,8).map(h=>`<tr><td>${esc(h.name||h.kind)}</td><td><b>${h.r}/${h.t}</b> (${Math.round(h.r/Math.max(1,h.t)*100)}%)</td><td>${fmtT((h.secs||0)*1000)}</td></tr>`).join('')}</table></section>`:''}`;
+    return;
+  }
+  if(M.done){
+    const r=M.ans.filter(Boolean).length,t=M.qs.length;
+    const by={};M.qs.forEach((x,i)=>{by[x.tname]=by[x.tname]||{r:0,t:0};by[x.tname].t++;if(M.ans[i])by[x.tname].r++});
+    $v.innerHTML=`<section class="card"><h2>${M.mode.name} complete!</h2><p class="bigscore" style="font-family:var(--display);font-size:2.2rem"><b>${r} / ${t}</b> (${Math.round(r/Math.max(1,t)*100)}%)</p><table class="ptable4"><tr><th>Topic</th><th>Score</th></tr>${Object.entries(by).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.r}/${v.t}</td></tr>`).join('')}</table><div class="actions"><button class="btn" data-act="mkback">Back to mocks</button><button class="btn alt" data-act="home">Home</button></div></section>`;
+    return;
+  }
+  const cur=M.qs[M.i],q=cur.q;
+  $v.innerHTML=`<section class="card"><div class="mock4-bar"><b>${M.mode.name} · Q${M.i+1} of ${M.qs.length}</b>${M.secs?`<span><b id="mktime">${M.hideTimer?'Hidden':fmtT(M.left*1000)}</b> <button class="btn small alt" data-act="mkhide">${M.hideTimer?'Show':'Hide'} timer</button></span>`:'<span class="lvl">Calm untimed</span>'}</div>
+  <div class="meter" aria-hidden="true"><i style="width:${Math.round(M.i/M.qs.length*100)}%"></i></div>
+  ${q.vis||''}<p class="q">${q.q}</p>
+  ${q.kind==='choice'?`<div class="choices">${q.options.map((o,idx)=>`<button class="btn alt" data-act="mkans" data-i="${idx}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="actions"><input id="mknum" type="number" inputmode="decimal" style="font-size:1.4rem;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;width:150px"><button class="btn" data-act="mksub">Next</button></div>`}
+  <div class="actions"><button class="link" data-act="mkquit">End & score now</button></div></section>`;
+}
+
+/* ---------- Phase 4: 2 new Playground games (Burrow Race & Burrow Words) ---------- */
+function gameRace(el){
+  let pos=[0,0,0],q=null,done=false;const goal=10;
+  const mkQ=()=>{const a=R(2,12),b=R(2,12),p=a*b,opts=shuffle([p,p+a,Math.max(1,p-b),p+R(2,7)]);return {t:`${a} × ${b} = ?`,p,opts}};
+  const draw=()=>{
+    q=mkQ();
+    el.innerHTML=`<div class="race4-track">
+      ${[['Cookie','🐰',pos[0]],['Pip','🐇',pos[1]],['Clover','🐿️',pos[2]]].map(([n,em,p])=>`<div class="race4-lane"><span class="rname">${n}</span><b class="rbun" style="left:${Math.min(82,6+p*(76/goal))}%">${em}</b><span class="race4-finish">🥕</span></div>`).join('')}
+    </div>
+    ${done?`<p class="gscore"><b>${pos[0]>=goal?'You won the carrot race!':pos[1]>=goal?'Pip got there first — try again!':'Clover got there first — try again!'}</b></p><div class="actions"><button class="btn" id="rrnew">Race again</button></div>`:`<p class="q" style="font-size:1.6rem;text-align:center">${q.t}</p><div class="choices">${q.opts.map(o=>`<button class="btn alt" data-o="${o}">${o}</button>`).join('')}</div>`}`;
+    const nb=el.querySelector('#rrnew');if(nb)nb.onclick=()=>{pos=[0,0,0];done=false;draw()};
+    el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+      if(done)return;const ok=+b.dataset.o===q.p;
+      if(ok){pos[0]+=1;snd.yes();hiSet('race',Math.max(SAVE.hi.race||0,pos[0]))}else snd.no();
+      if(Math.random()<.45)pos[1]+=1;if(Math.random()<.35)pos[2]+=1;
+      if(pos.some(x=>x>=goal)){done=true;if(pos[0]>=goal)confettiAt(el,36)}
+      draw();
+    });
+  };
+  draw();
+}
+function gameWords(el){
+  const WORDS=['BUNNY','APPLE','CLOUD','SMILE','PLANT','WATER','MUSIC','HAPPY','SUNNY','BREAD','GRAPE','STONE','TIGER','WHALE','KOALA','BEACH','EARTH','LIGHT','MAGIC','DREAM'];
+  let word=pick(WORDS),rows=[],msg='';
+  const draw=()=>{
+    el.innerHTML=`<div class="gscore">Guess the 5-letter burrow word! <span class="sub">Best wins: ${SAVE.hi.words||0}</span></div>
+    <div class="wd4-board">${Array.from({length:6},(_,r)=>{const g=rows[r]||'';return `<div class="wd4-row">${Array.from({length:5},(_,c)=>{const ch=g[c]||'';let cls='';if(g){cls=ch===word[c]?'g':word.includes(ch)?'y':'x'}return `<div class="wd4-cell ${cls}">${ch}</div>`}).join('')}</div>`}).join('')}</div>
+    <p class="sub">${msg||'Green = right spot · Yellow = in the word'}</p>
+    ${rows.includes(word)||rows.length>=6?`<div class="actions"><button class="btn" id="wdnew">New word</button></div>`:`<div class="actions"><input id="wdin" maxlength="5" autocomplete="off" style="text-transform:uppercase;font-size:1.3rem;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;width:150px" placeholder="5 letters"><button class="btn" id="wdgo">Guess</button></div>`}`;
+    const nb=el.querySelector('#wdnew');if(nb)nb.onclick=()=>{word=pick(WORDS);rows=[];msg='';draw()};
+    const gb=el.querySelector('#wdgo'),inp=el.querySelector('#wdin');
+    const sub=()=>{if(!inp)return;const v=inp.value.trim().toUpperCase();if(v.length!==5||!/^[A-Z]+$/.test(v)){msg='Type 5 letters!';draw();return}rows.push(v);if(v===word){msg='You got it: '+word+'!';snd.fan();hiSet('words',(SAVE.hi.words||0)+1);confettiAt(el,36)}else if(rows.length>=6){msg='The word was '+word+'. Try another!'}else msg='';draw()};
+    if(gb)gb.onclick=sub;if(inp)inp.onkeydown=e=>{if(e.key==='Enter')sub()};
+  };
+  draw();
+}
+GAMES.push(
+  {id:'race',name:'Burrow Race',tag:'Answer quick times tables to hop Cookie to the carrot!',fn:gameRace},
+  {id:'words',name:'Burrow Words',tag:'Guess the 5-letter Aussie burrow word in 6 tries.',fn:gameWords}
+);
+
+/* ---------- Phase 4: Seasons (Australia) & Daily Surprise ---------- */
+function autoSeason(){const m=new Date().getMonth();return m<=1||m===11?'summer':m<=4?'autumn':m<=7?'winter':'spring'}
+function activeSeason(){return !SAVE.season||SAVE.season==='auto'?autoSeason():SAVE.season}
+const SEASON_INFO={spring:['Spring Blossom','🌸','#BDF0D6'],summer:['Sunny Summer','☀️','#FFF0B3'],autumn:['Cosy Autumn','🍂','#FFD6B0'],winter:['Chilly Winter','❄️','#CFE9FF']};
+
+/* ---------- Phase 5: Parent Progress Dashboard ---------- */
+function parentDashHtml(){
+  const topics=TOPICS.filter(t=>SAVE.acc[t.id]&&SAVE.acc[t.id].t>0);
+  const weak=topics.filter(t=>SAVE.acc[t.id].r/SAVE.acc[t.id].t<.75).slice(0,5);
+  const mocks=SAVE.mocks||[],avgMock=mocks.length?Math.round(mocks.reduce((a,m)=>a+(m.r/Math.max(1,m.t))*100,0)/mocks.length):0;
+  const s=activeSeason();
+  return `<section class="card noprint"><h3>Parent Progress Dashboard (v4)</h3>
+    <div class="pdash4">
+      <div class="pstat4"><span>Topics practised</span><b>${topics.length} / ${TOPICS.length}</b></div>
+      <div class="pstat4"><span>Year 3 Labs done</span><b>${Object.keys(labs3Save()).length} / 4</b></div>
+      <div class="pstat4"><span>Mock tests taken</span><b>${mocks.length}${mocks.length?` (${avgMock}% avg)`:''}</b></div>
+      <div class="pstat4"><span>Writing Studio</span><b>${(SAVE.writing||[]).length} stories</b></div>
+    </div>
+    ${weak.length?`<p class="sub"><b>Suggested lessons to try next:</b></p><div class="chipsrow">${weak.map(t=>`<button class="btn small alt" data-act="go3" data-v="lib">${esc(t.name)} (${Math.round(SAVE.acc[t.id].r/SAVE.acc[t.id].t*100)}%)</button>`).join('')}</div>`:''}
+    ${topics.length?`<table class="ptable4"><tr><th>Topic</th><th>Level</th><th>Accuracy</th><th>Bar</th></tr>${topics.slice(0,14).map(t=>{const a=SAVE.acc[t.id],p=Math.round(a.r/a.t*100);return `<tr><td>${esc(t.name)}</td><td>${LV3[t.id]?'Lv '+levelOf(t.id):'—'}</td><td>${p}% (${a.r}/${a.t})</td><td><div class="pbar4"><i style="width:${p}%"></i></div></td></tr>`}).join('')}</table>`:'<p class="sub">Practise a few topics to see the live breakdown here.</p>'}
+    <p class="sub" style="margin-top:12px"><b>Seasonal theme (Australian seasons):</b> currently ${SEASON_INFO[s][1]} ${SEASON_INFO[s][0]}</p>
+    <div class="season4-row">${['auto','spring','summer','autumn','winter'].map(k=>`<button class="btn small${(SAVE.season||'auto')===k?'':' alt'}" data-act="setseason" data-s="${k}">${k==='auto'?'Auto':SEASON_INFO[k][1]+' '+cap3(k)}</button>`).join('')}</div>
+  </section>`;
+}
+
+/* ---------- Hook v4 views, Daily Surprise & World Map into render ---------- */
+V3V.labs3=labs3View;
+V3V.mocks=mocksView;
+const V4subBody=subBody;
+subBody=()=>{
+  const s=SAVE.sub;
+  if(s==='nap')return `<div class="mix subm" style="background-color:#CFE9FF"><div><h2>NAPLAN & Year 5 Stretch</h2><p>Order of operations, percentages, word problems and editing. Double carrots on everything!</p></div><div class="actions"><button class="btn alt" data-act="start" data-id="mix:nap">Surprise mix</button><button class="btn" data-act="go3" data-v="mocks">Mock tests</button></div></div><h2 class="sec">NAPLAN & Y5 topics</h2><div class="grid">${TOPICS.filter(t=>t.sub==='nap').map(tile).join('')}</div>`;
+  const base=V4subBody();
+  if(s==='y34')return base+`<div class="mix subm" style="background-color:#C5F1F5;margin-top:16px"><div><h2>Year 3 Interactive Science Lab</h2><p>Try States of Matter, Friction Tester, Food Chain Builder and Solar System Explorer.</p></div><button class="btn" data-act="go3" data-v="labs3">Open Science Lab</button></div>`;
+  if(s==='oc')return base+`<div class="mix subm" style="background-color:#FFD6E8;margin-top:16px"><div><h2>OC Timed Mock Tests</h2><p>Practise calm untimed or 10/20-minute mini mocks with score history.</p></div><button class="btn" data-act="go3" data-v="mocks">Start a mock</button></div>`;
+  return base;
+};
+const V4render=render;
+render=()=>{
+  document.documentElement.dataset.season=activeSeason();
+  V4render();
+  if(S.view==='home'){
+    const today=dayStr(new Date()),rank=$v.querySelector('.rank');
+    if(rank&&SAVE.dailyGift!==today){
+      rank.insertAdjacentHTML('afterend',`<div class="surprise4"><div><h2>🎁 Daily Surprise!</h2><p>Welcome back! Tap to open today’s friendly carrot gift (+15 carrots).</p></div><button class="btn" data-act="dailysurprise">Open gift</button></div>`);
+    }
+    const ws=$v.querySelector('.worlds');
+    if(ws){
+      ws.insertAdjacentHTML('afterend',`<nav class="wmap4" aria-label="Burrow World Map"><h2>🗺️ Cookie’s World Map</h2><div class="wmap4-grid">
+        ${[['labs3','🧪','Year 3 Labs',Object.keys(labs3Save()).length+'/4 done','#C5F1F5'],['mocks','⏱','Mock Tests',(SAVE.mocks||[]).length+' taken','#FFD6E8'],['lib','📚','Lesson Library',LESS.length+' guides','#BDF0D6'],['burrow','🏡','My Burrow','Lv '+burrowLevel(),'#FFF0B3'],['slime','🫧','Slime Shop',SLIME.length+' slimes','#D3FBE6'],['squish','🧸','Squishy Shop',SQ.length+' squishies','#FFE3B8'],['magic','✨','Magic Shop','Looks & FX','#E9E0FF']].map(([v,em,n,d,c])=>`<button class="wnode4" style="--wc:${c}" data-act="go3" data-v="${v}"><span class="wem" aria-hidden="true">${em}</span><span>${n}</span><small>${d}</small></button>`).join('')}
+      </div></nav>`);
+    }
+  }
+  if(S.view==='report'){
+    const h=$v.querySelector('h3');if(h)h.parentNode.insertAdjacentHTML('afterbegin',parentDashHtml());
+  }
+};
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,y=window.scrollY;
+  if(a==='dailysurprise'){const t=dayStr(new Date());if(SAVE.dailyGift===t)return;SAVE.dailyGift=t;SAVE.coins+=15;persist();snd.fan();rain();v3toast('+15 bonus carrots!');render()}
+  else if(a==='lstep'){S.lstep=Math.min(LESS[+b.dataset.i][2].length,(S.lstep==null?1:S.lstep)+1);snd.tap();render();window.scrollTo(0,y)}
+  else if(a==='lall'){S.lstep=LESS[+b.dataset.i][2].length;snd.tap();render();window.scrollTo(0,y)}
+  else if(a==='lopen'){S.lstep=1}
+  else if(a==='l3surf'){S.l3.surf=b.dataset.s;snd.tap();labs3View()}
+  else if(a==='l3planet'){S.l3.planet=+b.dataset.i;snd.tap();labs3View()}
+  else if(a==='l3chain'){const v=b.dataset.v;if(!S.l3.chain.includes(v)){S.l3.chain.push(v);snd.tap();if(S.l3.chain.length===4){const ok=['☀️ Sun','🌿 Grass (Producer)','🦗 Grasshopper (Consumer)','🍄 Fungus (Decomposer)'].every((x,i)=>S.l3.chain[i]===x);if(ok)markLab3('chain');else v3toast('Almost! Try Sun → Producer → Consumer → Decomposer.')}labs3View()}}
+  else if(a==='l3chainreset'){S.l3.chain=[];snd.tap();labs3View()}
+  else if(a==='l3done'){markLab3(b.dataset.id);snd.fan();labs3View()}
+  else if(a==='mkgo'){startMock(b.dataset.m,+b.dataset.t)}
+  else if(a==='mkhide'){S.mock.hideTimer=!S.mock.hideTimer;mocksView()}
+  else if(a==='mkback'){stopMockTimer();S.mock=null;mocksView()}
+  else if(a==='mkquit'){finishMock()}
+  else if(a==='mkans'){const M=S.mock,q=M.qs[M.i].q;M.ans.push(q.options[+b.dataset.i].correct);M.i++;if(M.i>=M.qs.length)finishMock();else{snd.tap();mocksView()}}
+  else if(a==='mksub'){const M=S.mock,q=M.qs[M.i].q,inp=document.getElementById('mknum');const v=inp?Number(inp.value):NaN;M.ans.push(Math.abs(v-q.answer)<0.001);M.i++;if(M.i>=M.qs.length)finishMock();else{snd.tap();mocksView()}}
+  else if(a==='setseason'){SAVE.season=b.dataset.s;persist();snd.tap();render();window.scrollTo(0,y)}
 });
 
 S.sync='ok';
