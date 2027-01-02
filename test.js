@@ -139,4 +139,130 @@ test('api/_lib.js supports silent token refresh header (R12)', () => {
   assert.ok(lib.includes('x-refresh-token'), 'Missing x-refresh-token in api/_lib.js');
 });
 
-console.log(`\nAll ${passed} tests passed!`);
+// 4. End-to-end API flow test against an in-memory mock Redis (no network required)
+async function runApiTests() {
+  const store = new Map();
+  process.env.UPSTASH_REDIS_REST_URL = 'https://mock-redis.local';
+  process.env.UPSTASH_REDIS_REST_TOKEN = 'mock-token';
+  process.env.SESSION_SECRET = 'test-session-secret-0123456789abcdef';
+  process.env.SETUP_CODE = 'bunny-setup';
+  process.env.RESET_KEY = 'test-reset-key-0123456789abcdef';
+
+  const origFetch = global.fetch;
+  global.fetch = async (_url, opts) => {
+    const cmd = JSON.parse(opts.body);
+    const op = String(cmd[0] || '').toUpperCase();
+    let result = null;
+    if (op === 'GET') result = store.has(cmd[1]) ? store.get(cmd[1]) : null;
+    else if (op === 'SET') { store.set(cmd[1], String(cmd[2])); result = 'OK'; }
+    else if (op === 'DEL') { store.delete(cmd[1]); result = 1; }
+    else if (op === 'INCR') { const v = Number(store.get(cmd[1]) || 0) + 1; store.set(cmd[1], String(v)); result = v; }
+    else if (op === 'EXPIRE') { result = 1; }
+    else if (op === 'EVAL') {
+      // Simulate api/_lib.js CAS Lua script: KEYS[1]=cmd[3], ARGV[1]=cmd[4], ARGV[2]=cmd[5]
+      const key = cmd[3], expectVer = Number(cmd[4]), nextVal = String(cmd[5]);
+      const curRaw = store.get(key);
+      const curVer = curRaw ? JSON.parse(curRaw).ver : 0;
+      if (curVer === expectVer) { store.set(key, nextVal); result = 1; }
+      else result = 0;
+    }
+    return { ok: true, status: 200, json: async () => ({ result }) };
+  };
+
+  function call(mod, req) {
+    return new Promise((resolve) => {
+      const headers = {};
+      let statusCode = 200;
+      const res = {
+        get statusCode() { return statusCode; },
+        set statusCode(v) { statusCode = v; },
+        setHeader(k, v) { headers[k.toLowerCase()] = v; },
+        end(body) { resolve({ status: statusCode, headers, json: body ? JSON.parse(body) : {} }); }
+      };
+      mod({ method: 'GET', headers: {}, socket: { remoteAddress: '127.0.0.1' }, url: '/api/x', ...req }, res);
+    });
+  }
+
+  try {
+    const statusApi = require('./api/status');
+    const setupApi = require('./api/setup');
+    const loginApi = require('./api/login');
+    const dataApi = require('./api/data');
+    const snapsApi = require('./api/snaps');
+    const resetApi = require('./api/reset');
+
+    const st0 = await call(statusApi, {});
+    assert.strictEqual(st0.json.setup, false);
+    assert.strictEqual(st0.json.needCode, true); passed++; console.log('  PASS: API status before setup');
+
+    const su = await call(setupApi, {
+      method: 'POST',
+      body: { email: 'srimaa@example.com', password: 'password123', code: 'bunny-setup', data: { v: 4, stars: 5, coins: 100, own3: ['sl:green'] } }
+    });
+    assert.strictEqual(su.status, 200);
+    assert.ok(su.json.token); passed++; console.log('  PASS: API setup creates account once');
+
+    const su2 = await call(setupApi, { method: 'POST', body: { email: 'x@example.com', password: 'password123', code: 'bunny-setup' } });
+    assert.strictEqual(su2.status, 409); passed++; console.log('  PASS: API setup rejects duplicate account');
+
+    const lg = await call(loginApi, { method: 'POST', body: { email: 'srimaa@example.com', password: 'password123' } });
+    assert.strictEqual(lg.status, 200);
+    const token = lg.json.token;
+    assert.ok(token); passed++; console.log('  PASS: API login succeeds');
+
+    // Device A saves at base=1
+    const p1 = await call(dataApi, {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + token },
+      body: { base: 1, data: { v: 4, stars: 8, coins: 110, own3: ['sl:green', 'sl:pink'], lvl3: { y_add: 5 }, updated: 2 } }
+    });
+    assert.strictEqual(p1.status, 200);
+    assert.strictEqual(p1.json.ver, 2);
+
+    // Device B saves stale base=1 -> triggers three-way merge!
+    const p2 = await call(dataApi, {
+      method: 'POST',
+      headers: { authorization: 'Bearer ' + token },
+      body: {
+        base: 1,
+        baseData: { v: 4, stars: 5, coins: 100 },
+        data: { v: 4, stars: 7, coins: 105, own3: ['theme:sunset'], lvl3: { y_add: 2, y_mult: 4 }, updated: 3 }
+      }
+    });
+    assert.strictEqual(p2.status, 200);
+    assert.strictEqual(p2.json.merged, true);
+    assert.strictEqual(p2.json.data.stars, 10); // 8 + (7 - 5)
+    assert.strictEqual(p2.json.data.coins, 115); // 110 + (105 - 100)
+    assert.strictEqual(p2.json.data.lvl3.y_add, 5);
+    assert.strictEqual(p2.json.data.lvl3.y_mult, 4);
+    assert.ok(p2.json.data.own3.includes('sl:pink') && p2.json.data.own3.includes('theme:sunset'));
+    passed++; console.log('  PASS: API concurrent CAS conflict triggers exact merge');
+
+    // Snapshots list & restore
+    const sn = await call(snapsApi, { method: 'GET', headers: { authorization: 'Bearer ' + token } });
+    assert.strictEqual(sn.status, 200);
+    assert.ok(sn.json.snaps.length >= 1); passed++; console.log('  PASS: API snaps lists daily backup');
+
+    // Emergency password reset
+    const rs = await call(resetApi, { method: 'POST', body: { key: process.env.RESET_KEY, password: 'newpassword123' } });
+    assert.strictEqual(rs.status, 200);
+    const lg2 = await call(loginApi, { method: 'POST', body: { email: 'srimaa@example.com', password: 'newpassword123' } });
+    assert.strictEqual(lg2.status, 200); passed++; console.log('  PASS: API reset updates password');
+
+    // Lockout after 8 bad attempts
+    for (let i = 0; i < 8; i++) {
+      await call(loginApi, { method: 'POST', body: { email: 'srimaa@example.com', password: 'wrong' } });
+    }
+    const locked = await call(loginApi, { method: 'POST', body: { email: 'srimaa@example.com', password: 'newpassword123' } });
+    assert.strictEqual(locked.status, 429); passed++; console.log('  PASS: API login locks out after 8 failures');
+  } finally {
+    global.fetch = origFetch;
+  }
+}
+
+runApiTests().then(() => {
+  console.log(`\nAll ${passed} tests passed!`);
+}).catch((err) => {
+  console.error('\nTEST FAILED:', err);
+  process.exit(1);
+});

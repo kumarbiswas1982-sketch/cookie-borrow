@@ -1,5 +1,7 @@
 # Cookie's Learning Burrow v4: Plan
 
+> **Status: Completed and shipped.** Verified by `node test.js` (19/19 passing). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the updated v4 architecture.
+
 > Brand-new plan based on a full audit of [PLAN_V3.md](PLAN_V3.md), [README.md](README.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), `api/*`, and `public/index.html` (6,364 lines, ~705 KB).
 
 ---
