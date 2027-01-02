@@ -683,6 +683,11 @@ html.calm .step4-item{animation:none}
 .pbar4{height:10px;background:#E6ECF5;border-radius:6px;overflow:hidden;min-width:60px}
 .pbar4 i{display:block;height:100%;background:#2DBE7B}
 .season4-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.skip-link{position:fixed;left:-9999px;top:8px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip-link:focus{left:12px}
+.mkreview4{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.mkrev-item{background:#FFF4F3;border:2px solid var(--coral);border-radius:14px;padding:10px 12px;font-size:.95rem}
+.mkrev-item b{display:block;margin-bottom:2px}
 </style>
 
 <div class="sky" aria-hidden="true">
@@ -6459,6 +6464,7 @@ const SPEL4=[
 const gSpellPat=()=>{
   const [cat,right,wrong,why]=V3deal('spel4',SPEL4);
   const res=V3C(`Which spelling is right? (${cat} pattern)`,right,[wrong,right.slice(0,-1)+'e',right.replace(/([a-z])\1/,'$1')===right?right+'s':right.replace(/([a-z])\1/,'$1')].filter(x=>x!==right).slice(0,3),'Say the word slowly and check the pattern.',why);
+  res.spellCat=cat;
   SAVE.spell=SAVE.spell||{};SAVE.spell[cat]=SAVE.spell[cat]||{r:0,t:0};
   return res;
 };
@@ -6545,7 +6551,7 @@ function labs3View(){
   $v.innerHTML=`<div class="qhead">${mascotBtn('happy','',false)}${bubble('Welcome to the Year 3 Science Lab! Test each experiment to earn bonus carrots.')}</div>
   <div class="lab4-grid">
     <section class="lab4-card"><h3>1. States of Matter ${(labs3Save().matter?'✅':'')}</h3>
-      <div class="lab4-stage" style="background:${mCol}"><b style="font-size:1.3rem">${L.temp} °C — ${mState}</b><p class="sub">${L.temp<=0?'Particles are packed tight and still.':L.temp>=100?'Particles zoom far apart!':'Particles slide past each other.'}</p></div>
+      <div class="lab4-stage" id="l3tempbox" style="background:${mCol}"><b id="l3tempval" style="font-size:1.3rem">${L.temp} °C — ${mState}</b><p class="sub" id="l3tempdesc">${L.temp<=0?'Particles are packed tight and still.':L.temp>=100?'Particles zoom far apart!':'Particles slide past each other.'}</p></div>
       <label>Temperature: <input type="range" id="l3temp" min="-15" max="115" value="${L.temp}" style="width:100%"></label>
       <button class="btn small" data-act="l3done" data-id="matter">Save discovery</button>
     </section>
@@ -6567,7 +6573,17 @@ function labs3View(){
       <button class="btn small" data-act="l3done" data-id="space">Save discovery</button>
     </section>
   </div>`;
-  const sl=document.getElementById('l3temp');if(sl)sl.oninput=e=>{L.temp=+e.target.value;labs3View()};
+  const sl=document.getElementById('l3temp');
+  if(sl)sl.oninput=e=>{
+    L.temp=+e.target.value;
+    const st=L.temp<=0?'Solid (Ice)':L.temp>=100?'Gas (Steam)':'Liquid (Water)';
+    const col=L.temp<=0?'#BDEBFF':L.temp>=100?'#FFE3B8':'#7FE3DA';
+    const desc=L.temp<=0?'Particles are packed tight and still.':L.temp>=100?'Particles zoom far apart!':'Particles slide past each other.';
+    const bx=document.getElementById('l3tempbox'),vl=document.getElementById('l3tempval'),ds=document.getElementById('l3tempdesc');
+    if(bx)bx.style.background=col;
+    if(vl)vl.textContent=`${L.temp} °C — ${st}`;
+    if(ds)ds.textContent=desc;
+  };
 }
 
 /* ---------- Phase 3: OC / NAPLAN Mock Tests & Score History ---------- */
@@ -6620,15 +6636,19 @@ function mocksView(){
   if(M.done){
     const r=M.ans.filter(Boolean).length,t=M.qs.length;
     const by={};M.qs.forEach((x,i)=>{by[x.tname]=by[x.tname]||{r:0,t:0};by[x.tname].t++;if(M.ans[i])by[x.tname].r++});
-    $v.innerHTML=`<section class="card"><h2>${M.mode.name} complete!</h2><p class="bigscore" style="font-family:var(--display);font-size:2.2rem"><b>${r} / ${t}</b> (${Math.round(r/Math.max(1,t)*100)}%)</p><table class="ptable4"><tr><th>Topic</th><th>Score</th></tr>${Object.entries(by).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.r}/${v.t}</td></tr>`).join('')}</table><div class="actions"><button class="btn" data-act="mkback">Back to mocks</button><button class="btn alt" data-act="home">Home</button></div></section>`;
+    const missed=M.qs.map((x,i)=>({x,ok:M.ans[i],pick:(M.picks||[])[i]})).filter(m=>m.ok===false);
+    $v.innerHTML=`<section class="card"><h2>${M.mode.name} complete!</h2><p class="bigscore" style="font-family:var(--display);font-size:2.2rem"><b>${r} / ${t}</b> (${Math.round(r/Math.max(1,t)*100)}%)</p><table class="ptable4"><tr><th>Topic</th><th>Score</th></tr>${Object.entries(by).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.r}/${v.t}</td></tr>`).join('')}</table>
+    ${missed.length?`<h3 style="margin-top:16px">Review missed questions (${missed.length})</h3><div class="mkreview4">${missed.map(m=>`<div class="mkrev-item"><b>${m.x.q.q}</b><span>Your answer: <i>${esc(String(m.pick??'Skipped'))}</i> · Right answer: <strong>${esc(String(m.x.q.show))}</strong></span><br><span class="sub">${m.x.q.why||''}</span></div>`).join('')}</div>`:'<p class="sub" style="margin-top:12px"><b>Perfect score — nothing missed!</b></p>'}
+    <div class="actions"><button class="btn" data-act="mkback">Back to mocks</button><button class="btn alt" data-act="home">Home</button></div></section>`;
     return;
   }
   const cur=M.qs[M.i],q=cur.q;
-  $v.innerHTML=`<section class="card"><div class="mock4-bar"><b>${M.mode.name} · Q${M.i+1} of ${M.qs.length}</b>${M.secs?`<span><b id="mktime">${M.hideTimer?'Hidden':fmtT(M.left*1000)}</b> <button class="btn small alt" data-act="mkhide">${M.hideTimer?'Show':'Hide'} timer</button></span>`:'<span class="lvl">Calm untimed</span>'}</div>
+  $v.innerHTML=`<section class="card"><div class="mock4-bar" aria-live="polite"><b>${M.mode.name} · Q${M.i+1} of ${M.qs.length}</b>${M.secs?`<span><b id="mktime">${M.hideTimer?'Hidden':fmtT(M.left*1000)}</b> <button class="btn small alt" data-act="mkhide">${M.hideTimer?'Show':'Hide'} timer</button></span>`:'<span class="lvl">Calm untimed</span>'}</div>
   <div class="meter" aria-hidden="true"><i style="width:${Math.round(M.i/M.qs.length*100)}%"></i></div>
   ${q.vis||''}<p class="q">${q.q}</p>
-  ${q.kind==='choice'?`<div class="choices">${q.options.map((o,idx)=>`<button class="btn alt" data-act="mkans" data-i="${idx}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="actions"><input id="mknum" type="number" inputmode="decimal" style="font-size:1.4rem;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;width:150px"><button class="btn" data-act="mksub">Next</button></div>`}
+  ${q.kind==='choice'?`<div class="choices">${q.options.map((o,idx)=>`<button class="btn alt" data-act="mkans" data-i="${idx}">${esc(o.label)}</button>`).join('')}</div>`:`<div class="actions"><input id="mknum" type="number" inputmode="decimal" style="font-size:1.4rem;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;width:150px"><button class="btn" id="mksubbtn" data-act="mksub">Next</button></div>`}
   <div class="actions"><button class="link" data-act="mkquit">End & score now</button></div></section>`;
+  const ni=document.getElementById('mknum');if(ni){ni.focus();ni.onkeydown=e=>{if(e.key==='Enter'){const sb=document.getElementById('mksubbtn');if(sb)sb.click()}}}
 }
 
 /* ---------- Phase 4: 2 new Playground games (Burrow Race & Burrow Words) ---------- */
@@ -6690,8 +6710,9 @@ function parentDashHtml(){
       <div class="pstat4"><span>Mock tests taken</span><b>${mocks.length}${mocks.length?` (${avgMock}% avg)`:''}</b></div>
       <div class="pstat4"><span>Writing Studio</span><b>${(SAVE.writing||[]).length} stories</b></div>
     </div>
-    ${weak.length?`<p class="sub"><b>Suggested lessons to try next:</b></p><div class="chipsrow">${weak.map(t=>`<button class="btn small alt" data-act="go3" data-v="lib">${esc(t.name)} (${Math.round(SAVE.acc[t.id].r/SAVE.acc[t.id].t*100)}%)</button>`).join('')}</div>`:''}
+    ${weak.length?`<p class="sub"><b>Suggested lessons to try next:</b></p><div class="chipsrow">${weak.map(t=>{const li=LESS.findIndex(x=>x[0]===t.id);return `<button class="btn small alt" data-act="golesson" data-li="${li}">${esc(t.name)} (${Math.round(SAVE.acc[t.id].r/SAVE.acc[t.id].t*100)}%)</button>`}).join('')}</div>`:''}
     ${topics.length?`<table class="ptable4"><tr><th>Topic</th><th>Level</th><th>Accuracy</th><th>Bar</th></tr>${topics.slice(0,14).map(t=>{const a=SAVE.acc[t.id],p=Math.round(a.r/a.t*100);return `<tr><td>${esc(t.name)}</td><td>${LV3[t.id]?'Lv '+levelOf(t.id):'—'}</td><td>${p}% (${a.r}/${a.t})</td><td><div class="pbar4"><i style="width:${p}%"></i></div></td></tr>`}).join('')}</table>`:'<p class="sub">Practise a few topics to see the live breakdown here.</p>'}
+    <div class="actions" style="margin-top:10px"><button class="btn small alt" data-act="exportcsv">Export CSV report</button></div>
     <p class="sub" style="margin-top:12px"><b>Seasonal theme (Australian seasons):</b> currently ${SEASON_INFO[s][1]} ${SEASON_INFO[s][0]}</p>
     <div class="season4-row">${['auto','spring','summer','autumn','winter'].map(k=>`<button class="btn small${(SAVE.season||'auto')===k?'':' alt'}" data-act="setseason" data-s="${k}">${k==='auto'?'Auto':SEASON_INFO[k][1]+' '+cap3(k)}</button>`).join('')}</div>
   </section>`;
@@ -6720,13 +6741,13 @@ render=()=>{
     }
     const ws=$v.querySelector('.worlds');
     if(ws){
-      ws.insertAdjacentHTML('afterend',`<nav class="wmap4" aria-label="Burrow World Map"><h2>🗺️ Cookie’s World Map</h2><div class="wmap4-grid">
+      ws.outerHTML=`<nav class="wmap4" aria-label="Burrow World Map"><h2>🗺️ Cookie’s World Map</h2><div class="wmap4-grid">
         ${[['labs3','🧪','Year 3 Labs',Object.keys(labs3Save()).length+'/4 done','#C5F1F5'],['mocks','⏱','Mock Tests',(SAVE.mocks||[]).length+' taken','#FFD6E8'],['lib','📚','Lesson Library',LESS.length+' guides','#BDF0D6'],['burrow','🏡','My Burrow','Lv '+burrowLevel(),'#FFF0B3'],['slime','🫧','Slime Shop',SLIME.length+' slimes','#D3FBE6'],['squish','🧸','Squishy Shop',SQ.length+' squishies','#FFE3B8'],['magic','✨','Magic Shop','Looks & FX','#E9E0FF']].map(([v,em,n,d,c])=>`<button class="wnode4" style="--wc:${c}" data-act="go3" data-v="${v}"><span class="wem" aria-hidden="true">${em}</span><span>${n}</span><small>${d}</small></button>`).join('')}
-      </div></nav>`);
+      </div></nav>`;
     }
   }
   if(S.view==='report'){
-    const h=$v.querySelector('h3');if(h)h.parentNode.insertAdjacentHTML('afterbegin',parentDashHtml());
+    const card=$v.querySelector('section.card');if(card)card.insertAdjacentHTML('beforebegin',parentDashHtml());
   }
 };
 document.body.addEventListener('click',e=>{
@@ -6744,10 +6765,27 @@ document.body.addEventListener('click',e=>{
   else if(a==='mkhide'){S.mock.hideTimer=!S.mock.hideTimer;mocksView()}
   else if(a==='mkback'){stopMockTimer();S.mock=null;mocksView()}
   else if(a==='mkquit'){finishMock()}
-  else if(a==='mkans'){const M=S.mock,q=M.qs[M.i].q;M.ans.push(q.options[+b.dataset.i].correct);M.i++;if(M.i>=M.qs.length)finishMock();else{snd.tap();mocksView()}}
-  else if(a==='mksub'){const M=S.mock,q=M.qs[M.i].q,inp=document.getElementById('mknum');const v=inp?Number(inp.value):NaN;M.ans.push(Math.abs(v-q.answer)<0.001);M.i++;if(M.i>=M.qs.length)finishMock();else{snd.tap();mocksView()}}
+  else if(a==='mkans'){const M=S.mock,q=M.qs[M.i].q,op=q.options[+b.dataset.i];M.picks=M.picks||[];M.picks.push(op.label);M.ans.push(op.correct);M.i++;if(M.i>=M.qs.length)finishMock();else{snd.tap();mocksView()}}
+  else if(a==='mksub'){const M=S.mock,q=M.qs[M.i].q,inp=document.getElementById('mknum');const raw=inp?inp.value:'';const v=Number(raw);M.picks=M.picks||[];M.picks.push(raw===''?'Skipped':raw);M.ans.push(raw!==''&&Math.abs(v-q.answer)<0.001);M.i++;if(M.i>=M.qs.length)finishMock();else{snd.tap();mocksView()}}
+  else if(a==='golesson'){const li=+b.dataset.li;S.view='lib';S.lopen=li>=0?li:null;S.lstep=li>=0?LESS[li][2].length:null;snd.tap();render();window.scrollTo(0,0)}
+  else if(a==='exportcsv'){
+    const rows=[['Topic','World','Level','Right','Total','Accuracy %']];
+    TOPICS.forEach(t=>{const a=SAVE.acc[t.id]||{r:0,t:0};const w=t.sub==='nap'?'NAPLAN & Y5':t.sub==='oc'?'OC Prep':t.sub==='y34'||t.y?'Year 3':'Year 2';rows.push([`"${t.name}"`,w,LV3[t.id]?levelOf(t.id):'',a.r,a.t,a.t?Math.round(a.r/a.t*100):''])});
+    const csv=rows.map(r=>r.join(',')).join('\n');
+    const blob=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(blob);
+    const el=document.createElement('a');el.href=u;el.download=`cookie-burrow-report-${dayStr(new Date())}.csv`;el.click();setTimeout(()=>URL.revokeObjectURL(u),1000);v3toast('CSV report downloaded!');
+  }
   else if(a==='setseason'){SAVE.season=b.dataset.s;persist();snd.tap();render();window.scrollTo(0,y)}
 });
+// Track Spelling Patterns mastery in settle(ok)
+const V4settle=settle;
+settle=ok=>{
+  const q=S.qs&&S.qs[S.i];
+  if(q&&q.spellCat){SAVE.spell=SAVE.spell||{};const rec=SAVE.spell[q.spellCat]||(SAVE.spell[q.spellCat]={r:0,t:0});rec.t++;if(ok)rec.r++}
+  V4settle(ok);
+};
+// Ensure keyboard skip link exists
+if(!document.querySelector('.skip-link'))document.body.insertAdjacentHTML('afterbegin','<a class="skip-link" href="#view">Skip to learning</a>');
 
 S.sync='ok';
 if(AUTH&&!PROF.active)bootLoad();

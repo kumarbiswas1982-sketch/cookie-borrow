@@ -133,6 +133,18 @@ test('v4 curriculum topics, games, labs, mocks, and parent dashboard are present
   }
 });
 
+test('v4.1 fixes: in-place lab slider, mock review sheet, CSV export, spellCat, skip link', () => {
+  assert.ok(html.includes('id="l3tempbox"'), 'States of Matter slider should update in-place');
+  assert.ok(!html.includes('sl.oninput=e=>{L.temp=+e.target.value;labs3View()}'), 'Slider must not re-render whole lab grid');
+  assert.ok(html.includes('mkreview4'), 'Mock test results should show missed question review');
+  assert.ok(html.includes('exportcsv'), 'Parent dashboard should include CSV export');
+  assert.ok(html.includes('golesson'), 'Parent dashboard should link weak topics directly to matching lesson');
+  assert.ok(html.includes('res.spellCat=cat'), 'Spelling pattern generator should tag spellCat');
+  assert.ok(html.includes('q&&q.spellCat'), 'settle() should track SAVE.spell accuracy');
+  assert.ok(html.includes('skip-link'), 'Keyboard skip link should be present');
+  assert.strictEqual((html.match(/\.skip-link\{/g) || []).length, 1, 'skip-link CSS should appear exactly once');
+});
+
 // 3. API token refresh header present
 test('api/_lib.js supports silent token refresh header (R12)', () => {
   const lib = fs.readFileSync(path.join(__dirname, 'api', '_lib.js'), 'utf8');
