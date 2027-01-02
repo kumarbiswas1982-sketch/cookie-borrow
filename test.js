@@ -88,6 +88,54 @@ test('facts merge prefers higher SRS box then accuracy over raw wrong attempts (
   assert.strictEqual(out.facts['7x8'].r, 4);
 });
 
+test('v6 notebook merge keeps latest copy per id, unions devices, and caps lists', () => {
+  const server = {
+    updated: 10,
+    notebook: {
+      drawings: [{ id: 'd1', tpl: 'blank', ops: [{ k: 's', c: '#000', w: 1, p: [0, 0, 0.1, 0.1] }], d: 1, u: 10 }],
+      goals: [{ id: 'g1', x: 'Read every night', done: false, d: 1, u: 10 }],
+      notes: [{ id: 'n1', t: 'Jokes', x: 'Old joke', d: 1, u: 10 }]
+    }
+  };
+  const client = {
+    updated: 20,
+    notebook: {
+      drawings: [
+        { id: 'd1', tpl: 'blank', ops: [{ k: 's', c: '#f00', w: 2, p: [0, 0, 0.2, 0.2] }], d: 1, u: 20 },
+        { id: 'd2', tpl: 'bunny', ops: [{ k: 'fill', r: 'b1', c: '#8ED8FF' }], d: 2, u: 5 }
+      ],
+      goals: [
+        { id: 'g1', x: 'Read every night', done: true, d: 1, u: 20 },
+        { id: 'g2', x: 'Draw a rainbow', done: false, d: 2, u: 6 }
+      ],
+      notes: [{ id: 'n1', t: 'Jokes', x: 'New joke', d: 1, u: 20 }]
+    }
+  };
+  const out = mergeSaves(server, client);
+  assert.strictEqual(out.notebook.drawings.length, 2);
+  assert.strictEqual(out.notebook.drawings[0].id, 'd1');
+  assert.strictEqual(out.notebook.drawings[0].ops[0].c, '#f00');
+  assert.strictEqual(out.notebook.drawings[1].id, 'd2');
+  assert.strictEqual(out.notebook.goals.length, 2);
+  assert.strictEqual(out.notebook.goals.find(g => g.id === 'g1').done, true);
+  assert.strictEqual(out.notebook.notes[0].x, 'New joke');
+  // saves written before the notebook existed still merge cleanly
+  const old = mergeSaves({ updated: 1, stars: 5 }, { updated: 2, stars: 6 });
+  assert.deepStrictEqual(old.notebook, { drawings: [], goals: [], notes: [] });
+  // caps: 30 drawings, 60 goals, 60 notes, newest first
+  const many = (p, n, offset = 0) => Array.from({ length: n }, (_, i) => ({ id: p + (i + offset), d: i, u: i + offset }));
+  const big = mergeSaves(
+    { updated: 1, notebook: { drawings: many('ds', 25), goals: many('gs', 40), notes: many('ns', 45) } },
+    { updated: 2, notebook: { drawings: many('dc', 25), goals: many('gc', 40), notes: many('nc', 45) } }
+  );
+  assert.strictEqual(big.notebook.drawings.length, 30);
+  assert.strictEqual(big.notebook.goals.length, 60);
+  assert.strictEqual(big.notebook.notes.length, 60);
+  assert.ok(big.notebook.drawings[0].u >= big.notebook.drawings[29].u, 'drawings sorted newest first');
+  assert.ok(big.notebook.goals[0].u >= big.notebook.goals[59].u, 'goals sorted newest first');
+  assert.ok(big.notebook.notes[0].u >= big.notebook.notes[59].u, 'notes sorted newest first');
+});
+
 // 2. index.html structural & safety tests
 const html = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
 
@@ -213,6 +261,37 @@ test('Slime Shop v5: mystery slimes use Mystery Pod, no duplicates, no direct bu
   assert.ok(html.includes('slimePlay') && html.includes('slimeSvg'), 'Missing slime art/engine');
 });
 
+test('v6 notebook: entry points, artwork, actions, limits and auto-save hooks', () => {
+  const dm = html.match(/const DEFAULTS=\(\)=>\(\{[^;]+\}\);/);
+  assert.ok(dm && dm[0].includes('notebook:{drawings:[],goals:[],notes:[]}'), 'DEFAULTS missing notebook');
+  assert.ok(html.includes("S.view==='notebook'?notebookView():"), 'base render should dispatch notebook view');
+  assert.ok(html.includes('${notebookCard()}'), 'home should show the notebook card');
+  assert.ok(html.includes("'Notebook',S.view==='notebook'"), 'mobile bottom nav should include Notebook');
+  for (const fn of ['function notebookView()', 'function notebookCard()', 'function nbMountEditor()', 'function nbPrune(keepId)', 'function nbSaveDraw(silent)', 'function nbSaveNote(silent)', 'function nbOpenDraw(id)', 'function nbFlush()', 'function nbTplSvg(id,fills)']) {
+    assert.ok(html.includes(fn), 'Missing ' + fn);
+  }
+  const tpl = html.match(/const NB_TPL=\[([\s\S]*?)\n\];/);
+  assert.ok(tpl, 'Missing NB_TPL templates');
+  const ids = [...tpl[1].matchAll(/\{id:'([a-z]+)',name:/g)].map(m => m[1]);
+  assert.deepStrictEqual(ids, ['blank', 'bunny', 'butterfly', 'flower', 'rocket', 'rainbow', 'fish']);
+  for (const id of ids.slice(1)) {
+    const start = tpl[1].indexOf(`{id:'${id}'`);
+    const next = tpl[1].indexOf("{id:'", start + 5);
+    const seg = tpl[1].slice(start, next < 0 ? undefined : next);
+    assert.ok((seg.match(/data-r="/g) || []).length >= 7, id + ' should have at least 7 tap-to-fill regions');
+  }
+  assert.ok(html.includes('.nbtpl [data-r]{stroke:#22304A'), 'colouring regions must be outlined via [data-r] selector');
+  assert.ok(html.includes("data-r=\"${r}\" fill=\"${f[r]||'#fff'}\""), 'colour fills should be applied to [data-r] regions');
+  for (const act of ['nb-open', 'nb-tab', 'nb-tpl', 'nb-tool', 'nb-col', 'nb-size', 'nb-undo', 'nb-clear', 'nb-save-draw', 'nb-open-draw', 'nb-del-draw', 'nb-goal-toggle', 'nb-goal-edit', 'nb-goal-cancel', 'nb-del-goal', 'nb-new-note', 'nb-save-note', 'nb-open-note', 'nb-read-note', 'nb-copy-note', 'nb-del-note']) {
+    assert.ok(html.includes(`'${act}'`), 'Missing notebook action ' + act);
+  }
+  assert.ok(html.includes('data-nbform="goaladd"') && html.includes('data-nbform="goalsave"'), 'Missing goal forms');
+  assert.ok(html.includes('const NB_BUDGET=180000;') && html.includes('const NB_MAX={drawings:30,goals:60,notes:60};'), 'Notebook limits changed or missing');
+  assert.ok(html.includes('ctx.globalCompositeOperation=erase'), 'Eraser not implemented');
+  assert.ok(html.includes("document.addEventListener('visibilitychange'") && html.includes("window.addEventListener('pagehide'"), 'Notebook should flush on hide/reload');
+  assert.ok(!html.includes('toDataURL'), 'Drawings must be stored as strokes, not images');
+});
+
 // 3. API token refresh header present
 test('api/_lib.js supports silent token refresh header (R12)', () => {
   const lib = fs.readFileSync(path.join(__dirname, 'api', '_lib.js'), 'utf8');
@@ -294,7 +373,7 @@ async function runApiTests() {
     const p1 = await call(dataApi, {
       method: 'POST',
       headers: { authorization: 'Bearer ' + token },
-      body: { base: 1, data: { v: 4, stars: 8, coins: 110, own3: ['sl:green', 'sl:pink'], lvl3: { y_add: 5 }, updated: 2 } }
+      body: { base: 1, data: { v: 4, stars: 8, coins: 110, own3: ['sl:green', 'sl:pink'], lvl3: { y_add: 5 }, updated: 2, notebook: { drawings: [{ id: 'd1', tpl: 'blank', ops: [{ k: 's', c: '#000', w: 1, p: [0, 0, 0.1, 0.1] }], d: 1, u: 1 }], goals: [{ id: 'g1', x: 'Read', done: false, d: 1, u: 1 }], notes: [] } } }
     });
     assert.strictEqual(p1.status, 200);
     assert.strictEqual(p1.json.ver, 2);
@@ -306,7 +385,7 @@ async function runApiTests() {
       body: {
         base: 1,
         baseData: { v: 4, stars: 5, coins: 100 },
-        data: { v: 4, stars: 7, coins: 105, own3: ['theme:sunset'], lvl3: { y_add: 2, y_mult: 4 }, updated: 3 }
+        data: { v: 4, stars: 7, coins: 105, own3: ['theme:sunset'], lvl3: { y_add: 2, y_mult: 4 }, updated: 3, notebook: { drawings: [{ id: 'd2', tpl: 'bunny', ops: [{ k: 'fill', r: 'head', c: '#FF78AD' }], d: 2, u: 2 }], goals: [{ id: 'g1', x: 'Read', done: true, d: 1, u: 2 }], notes: [{ id: 'n1', t: 'Hi', x: 'Hello', d: 3, u: 3 }] } }
       }
     });
     assert.strictEqual(p2.status, 200);
@@ -316,7 +395,10 @@ async function runApiTests() {
     assert.strictEqual(p2.json.data.lvl3.y_add, 5);
     assert.strictEqual(p2.json.data.lvl3.y_mult, 4);
     assert.ok(p2.json.data.own3.includes('sl:pink') && p2.json.data.own3.includes('theme:sunset'));
-    passed++; console.log('  PASS: API concurrent CAS conflict triggers exact merge');
+    assert.strictEqual(p2.json.data.notebook.drawings.length, 2, 'notebook pages from both devices should survive API merge');
+    assert.strictEqual(p2.json.data.notebook.goals.find(g => g.id === 'g1').done, true, 'later goal edit should win API merge');
+    assert.strictEqual(p2.json.data.notebook.notes[0].id, 'n1');
+    passed++; console.log('  PASS: API concurrent CAS conflict triggers exact merge (including notebook)');
 
     // Snapshots list & restore
     const sn = await call(snapsApi, { method: 'GET', headers: { authorization: 'Bearer ' + token } });

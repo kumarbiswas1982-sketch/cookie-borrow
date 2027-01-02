@@ -748,6 +748,98 @@ html.calm .step4-item{animation:none}
 .mkreview4{margin-top:12px;display:flex;flex-direction:column;gap:8px}
 .mkrev-item{background:#FFF4F3;border:2px solid var(--coral);border-radius:14px;padding:10px 12px;font-size:.95rem}
 .mkrev-item b{display:block;margin-bottom:2px}
+/* ---------- v6: My Notebook ---------- */
+.nbcard{background:linear-gradient(135deg,#CDEBFF,#E7DBFF)}
+.nbhead{margin-bottom:14px}
+.nbtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.nbtab{flex:1;min-width:150px;min-height:58px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:8px 14px;box-shadow:0 5px 0 var(--ink);font-family:var(--display);font-weight:800;font-size:1.25rem}
+.nbtab:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.nbtab.on{background:var(--sun)}
+.nbpanel{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:16px;box-shadow:0 7px 0 var(--ink);margin-bottom:22px}
+.nbpanel h2{font-size:1.75rem}
+.nbsub{color:var(--muted);margin-top:4px}
+.nbh3{display:block;font-family:var(--display);font-weight:800;font-size:1.2rem;margin:16px 0 8px}
+.nbrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nbgrow{flex:1;min-width:180px}
+.nbinput,.nbtext{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 14px;width:100%}
+.nbinput{min-height:52px}
+.nb-title{font-family:var(--display);font-weight:800;font-size:1.15rem}
+.nbtext{min-height:230px;resize:vertical;line-height:1.5;margin-top:2px}
+.nbpicgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.nbpick{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:116px;background:var(--cream);border:3px solid var(--ink);border-radius:18px;padding:8px 6px 6px;box-shadow:0 4px 0 var(--ink);font-family:var(--display);font-weight:800;font-size:.95rem;line-height:1.1}
+.nbpick:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.nbpick.on{background:var(--sun-soft);outline:4px solid var(--blue);outline-offset:-6px}
+.nbpick svg{width:100%;max-width:156px;height:88px;display:block;pointer-events:none}
+.nbpick [data-r]{cursor:default}
+.nbblank{height:88px;display:grid;place-items:center;font-family:var(--display);font-size:3.6rem;line-height:1;color:var(--blue)}
+.nbtools{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.nbswatches{display:flex;flex-wrap:wrap;gap:6px}
+.nbsw{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--bc);padding:0;box-shadow:0 3px 0 var(--ink);flex:none}
+.nbsw.on{transform:scale(1.12);outline:4px solid var(--sun);outline-offset:1px;box-shadow:0 3px 0 var(--ink)}
+.nbsw:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.nbtool{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:46px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:4px 12px;box-shadow:0 3px 0 var(--ink);font-family:var(--display);font-weight:800;font-size:1rem;line-height:1.1;white-space:nowrap}
+.nbtool:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.nbtool.on{background:var(--sun)}
+.nbtool:disabled{opacity:.4}
+.nbtool.nbsz{min-width:46px;padding:4px 9px}
+.nbtool.nbsz i{display:block;border-radius:50%;background:var(--ink)}
+.nbdanger{color:#A3261C}
+.nbpaper{position:relative;width:100%;aspect-ratio:4/3;background:#fff;border:3px solid var(--ink);border-radius:18px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;margin:0 0 8px}
+.nbpaper.blankpaper{background-color:#fff;background-image:radial-gradient(#D5E0EE 1.3px,transparent 1.3px);background-size:24px 24px}
+.nbpaper .nbtpl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nbpaper canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.nbpaper.fillmode canvas{pointer-events:none}
+.nbpaper.drawmode .nbtpl{pointer-events:none}
+.nbtpl [data-r]{stroke:#22304A;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;cursor:pointer;transition:fill .1s}
+.nbtpl .nb-line{fill:none;stroke:#22304A;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.nbtpl text{font-family:var(--display);font-weight:800;fill:var(--ink);pointer-events:none}
+.nbhint{font-size:.92rem;color:var(--muted);margin:0 0 10px}
+.nbrow2{margin-bottom:4px}
+.nbrow2 .btn{flex:0 1 auto}
+.nbgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:12px}
+.nbcard2{display:flex;flex-direction:column;gap:6px;background:var(--cream);border:3px solid var(--ink);border-radius:18px;padding:8px;box-shadow:0 4px 0 var(--ink);min-width:0}
+.nbthumb{position:relative;display:block;width:100%;aspect-ratio:4/3;background:#fff;border:3px solid var(--ink);border-radius:12px;overflow:hidden;padding:0}
+.nbthumb svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.nbthumb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.nbthumb [data-r]{cursor:default}
+.nbcap{display:flex;flex-direction:column;min-width:0;padding:0 2px}
+.nbcap b{font-family:var(--display);font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nbcap small{color:var(--muted);font-size:.78rem}
+.nbcard2 .nbtool{flex:1;font-size:.9rem;padding:4px 6px}
+.nbempty{background:var(--cream);border:3px dashed var(--line);border-radius:16px;padding:14px;color:var(--muted);margin:8px 0 0}
+.nbprog{display:flex;align-items:center;gap:12px;margin:14px 0 4px}
+.nbprog .meter{flex:1;height:22px}
+.nbprog b{font-family:var(--display);white-space:nowrap}
+.nbgoals{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nbgoal{display:flex;gap:8px;align-items:center;background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:8px 10px;box-shadow:0 3px 0 var(--ink)}
+.nbgoal.done{background:#E6F8EE}
+.nbgoal.editing{display:block;background:#fff}
+.nbgoal.editing form{width:100%}
+.nbtick{flex:none;width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1;box-shadow:0 3px 0 var(--ink);padding:0}
+.nbtick:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.nbgoal.done .nbtick{background:var(--gum)}
+.nbgtxt{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.nbgoal.done .nbgtxt{text-decoration:line-through;color:var(--muted)}
+.nbnotes{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.nbnote{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:0 3px 0 var(--ink)}
+.nbnote-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;background:none;border:0;padding:0}
+.nbnote-main b{font-family:var(--display);font-size:1.2rem;line-height:1.15;overflow-wrap:anywhere}
+.nbnote-main small{color:var(--muted);font-size:.8rem}
+.nbnote-main span{color:var(--ink);font-size:.95rem;overflow-wrap:anywhere}
+.nbnote-btns{display:flex;gap:6px;flex-wrap:wrap;flex:none;justify-content:flex-end}
+.nbnote-btns .nbtool{font-size:.9rem;padding:4px 9px}
+.nbwc{font-weight:700;color:var(--muted)}
+.nbaddgoal{margin-top:12px}
+@media (max-width:640px){
+  .nbhead .mascot{width:96px}
+  .nbhead .bubble{font-size:1.1rem;padding:10px 14px}
+  .nbtab{min-width:0;font-size:1.05rem;padding:8px 8px;min-height:52px}
+  .nbpanel{padding:12px;border-radius:20px}
+  .nbpanel h2{font-size:1.55rem}
+  .nbnote{flex-direction:column}
+  .nbnote-btns{justify-content:flex-start}
+  .nbrow2 .btn{flex:1 1 auto}
+}
 </style>
 
 <div class="sky" aria-hidden="true">
@@ -2700,7 +2792,7 @@ const topicName=id=>id==='mix:english'?'English mix':id==='mix:science'?'Science
 
 /* ---------- save data (one save per player) ---------- */
 const PKEY='y2m-profiles-v1',LEGACY='y2m-save-v2';
-const DEFAULTS=()=>({v:4,sub:'maths',stars:0,coins:null,stickers:[],best:{},mute:false,calm:false,big:false,autoread:false,facts:{},acc:{},day:{last:'',n:0},passes:0,hi:{},wear:'none',hats:['none'],items:[],use:{},daily:{last:'',n:0,best:0},week:{id:'',stars:0,goal:30,done:false},certs:[],speed:{},pets:[],petOut:[],petDay:{d:'',ids:[]},labs:{},labDay:{},lastBackup:0,outfit:'none',outfits:['none'],paints:[],lessons:[],writing:[],seen:[],oops:[],mast:{},farm:{p:{}},pb:{},qd:{d:'',c:{},k:{}},st:{},ach:[],rooms:{owned:['main'],r:{}},vis:'',lvClaimed:0,wallp:'dirt',floorp:'wood',bb:{lv:{},got:{}},gifts:[],own3:[],eq3:{},lvl3:{},mocks:[],labs3:{},spell:{},dailyGift:'',season:'auto',notes3:{},log:{}});
+const DEFAULTS=()=>({v:4,sub:'maths',stars:0,coins:null,stickers:[],best:{},mute:false,calm:false,big:false,autoread:false,facts:{},acc:{},day:{last:'',n:0},passes:0,hi:{},wear:'none',hats:['none'],items:[],use:{},daily:{last:'',n:0,best:0},week:{id:'',stars:0,goal:30,done:false},certs:[],speed:{},pets:[],petOut:[],petDay:{d:'',ids:[]},labs:{},labDay:{},lastBackup:0,outfit:'none',outfits:['none'],paints:[],lessons:[],writing:[],seen:[],oops:[],mast:{},farm:{p:{}},pb:{},qd:{d:'',c:{},k:{}},st:{},ach:[],rooms:{owned:['main'],r:{}},vis:'',lvClaimed:0,wallp:'dirt',floorp:'wood',bb:{lv:{},got:{}},gifts:[],own3:[],eq3:{},lvl3:{},mocks:[],labs3:{},spell:{},dailyGift:'',season:'auto',notes3:{},log:{},notebook:{drawings:[],goals:[],notes:[]}});
 function readJ(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 let AUTH=readJ('y2m-auth');let SYNC=readJ('y2m-sync')||{ver:0,dirty:false};
 const keyFor=id=>id==='p1'?LEGACY:LEGACY+'-'+id;
@@ -2776,6 +2868,8 @@ function importCode(code){
     if(!out.eq3||typeof out.eq3!=='object')out.eq3={};
     if(!out.lvl3||typeof out.lvl3!=='object')out.lvl3={};
     if(!Array.isArray(out.mocks))out.mocks=[];
+    if(!out.notebook||typeof out.notebook!=='object')out.notebook={drawings:[],goals:[],notes:[]};
+    for(const k of ['drawings','goals','notes'])if(!Array.isArray(out.notebook[k]))out.notebook[k]=[];
     return out;
   };
   const checked={};
@@ -3083,7 +3177,7 @@ const mascotBtn=(mood,cls,tappable)=>tappable?`<button class="mascot ${cls}" dat
 const starRow=n=>[0,1,2].map(i=>`<svg class="ic${i<n?' on':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`).join('');
 const starsFor=(s,n=10)=>{const r=s/n;return r>=.9?3:r>=.7?2:r>=.4?1:0};
 
-function render(){applyTheme();renderTop();if(S.view!=='play')stopGame();if(S.view!=='speed'){clearInterval(SPT);SPT=0}S.view==='lab'?labView():S.view==='gate'?gate():S.view==='login'?login():S.view==='loading'?loading():S.view==='who'?who():S.view==='ws'?worksheet():S.view==='burrow'?burrow():S.view==='write'?writeView():S.view==='lesson'?lessonView():S.view==='cert'?cert():S.view==='speed'?speed():S.view==='home'?home():S.view==='quiz'?quiz():S.view==='book'?book():S.view==='learn'?learn():S.view==='report'?report():S.view==='play'?play():S.view==='playend'?playend():results()}
+function render(){applyTheme();renderTop();if(S.view!=='play')stopGame();if(S.view!=='speed'){clearInterval(SPT);SPT=0}S.view==='lab'?labView():S.view==='gate'?gate():S.view==='login'?login():S.view==='loading'?loading():S.view==='who'?who():S.view==='ws'?worksheet():S.view==='burrow'?burrow():S.view==='write'?writeView():S.view==='lesson'?lessonView():S.view==='cert'?cert():S.view==='speed'?speed():S.view==='notebook'?notebookView():S.view==='home'?home():S.view==='quiz'?quiz():S.view==='book'?book():S.view==='learn'?learn():S.view==='report'?report():S.view==='play'?play():S.view==='playend'?playend():results()}
 
 function withSeed(str,fn){
   let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
@@ -3473,7 +3567,7 @@ function home(){
   <div class="qhead hero">${mascotBtn('happy','big '+anim,true)}${bubble(S.homeLine)}</div>
   <div class="rank"><h2>${curName()?esc(curName())+', you':'You'} are a ${rk.name}!</h2><div class="meter" role="img" aria-label="Progress to next rank"><i style="width:${pct}%"></i></div><p>${rk.next?`${rk.next-SAVE.stars} more star${rk.next-SAVE.stars===1?'':'s'} to become a ${rk.nextName}.`:'You are at the top of the mob. Legend!'}</p>
     <p class="daily">${icon('flame')}<span>${playedToday()?`Great! You played today. Day streak: ${SAVE.day.n}`:SAVE.day.n&&SAVE.day.last?`Play a round today to keep your day streak going! (${SAVE.day.n} so far)`:'Play one round every day to build a day streak!'}</span></p></div>
-  ${subTabs()}${dailyCard()}${writeCard()}${reviewCard()}${fixCard()}${playBanner()}
+  ${subTabs()}${dailyCard()}${writeCard()}${notebookCard()}${reviewCard()}${fixCard()}${playBanner()}
   ${subBody()}
   ${weekCard()}${burrowCard()}
   <p class="foot">Questions are made fresh every round and follow the Australian Curriculum (Version 9) for Year 2 Maths, English and Science, with Year 3 times tables for stretch. Progress is saved to Srimaa\u2019s account, so it follows her to every device. <span class="syncst">${syncText()}</span> <button class="link" data-act="gate">Grown-ups corner</button></p>`;
@@ -7740,6 +7834,406 @@ start=id=>{
   if(isSingle&&!S.taught[id]&&lessonIndexOf(id)>=0){openCoach(id,false);return}
   V4origStart(id);
 };
+/* ======================= v6: My Notebook — draw & colour, goals, free writing ======================= */
+const NB_COLS=['#22304A','#3FA7F5','#8ED8FF','#FF6B5E','#FF78AD','#FF9F43','#FFC933','#2DBE7B','#A7E05B','#8A63F2','#B5773E','#B8C4D6'];
+const NB_SIZES=[0.008,0.016,0.028];
+const NB_MAX={drawings:30,goals:60,notes:60};
+const NB_BUDGET=180000;
+const NB_TPL=[
+ {id:'blank',name:'Blank page',svg:''},
+ {id:'bunny',name:'Bunny',svg:`
+  <ellipse data-r="earL" cx="170" cy="88" rx="24" ry="60" transform="rotate(-10 170 88)"/>
+  <ellipse data-r="earR" cx="230" cy="88" rx="24" ry="60" transform="rotate(10 230 88)"/>
+  <ellipse data-r="earinL" cx="170" cy="92" rx="10" ry="38" transform="rotate(-10 170 92)"/>
+  <ellipse data-r="earinR" cx="230" cy="92" rx="10" ry="38" transform="rotate(10 230 92)"/>
+  <ellipse data-r="body" cx="200" cy="222" rx="76" ry="58"/>
+  <ellipse data-r="belly" cx="200" cy="232" rx="40" ry="34"/>
+  <ellipse data-r="footL" cx="168" cy="268" rx="26" ry="14"/>
+  <ellipse data-r="footR" cx="232" cy="268" rx="26" ry="14"/>
+  <circle data-r="tail" cx="272" cy="236" r="15"/>
+  <circle data-r="head" cx="200" cy="156" r="60"/>
+  <circle data-r="cheekL" cx="166" cy="176" r="14"/>
+  <circle data-r="cheekR" cx="234" cy="176" r="14"/>
+  <circle cx="181" cy="148" r="7" fill="#22304A" pointer-events="none"/><circle cx="219" cy="148" r="7" fill="#22304A" pointer-events="none"/>
+  <circle cx="183.5" cy="145.5" r="2.2" fill="#fff" pointer-events="none"/><circle cx="221.5" cy="145.5" r="2.2" fill="#fff" pointer-events="none"/>
+  <path d="M193 164 Q200 170 207 164 Q200 178 193 164 Z" fill="#FF8FBF" stroke="#22304A" stroke-width="5" stroke-linejoin="round" pointer-events="none"/>
+  <path class="nb-line" d="M200 174 Q200 184 188 184 M200 174 Q200 184 212 184"/>`},
+ {id:'butterfly',name:'Butterfly',svg:`
+  <path data-r="wingUL" d="M196 140 C150 60 60 55 58 118 C56 160 120 176 196 156 Z"/>
+  <path data-r="wingUR" d="M204 140 C250 60 340 55 342 118 C344 160 280 176 204 156 Z"/>
+  <path data-r="wingLL" d="M194 158 C140 170 88 200 108 246 C128 280 180 244 196 180 Z"/>
+  <path data-r="wingLR" d="M206 158 C260 170 312 200 292 246 C272 280 220 244 204 180 Z"/>
+  <circle data-r="spotUL" cx="112" cy="114" r="20"/><circle data-r="spotUR" cx="288" cy="114" r="20"/>
+  <circle data-r="spotLL" cx="142" cy="216" r="14"/><circle data-r="spotLR" cx="258" cy="216" r="14"/>
+  <ellipse data-r="body" cx="200" cy="176" rx="14" ry="58"/>
+  <circle data-r="head" cx="200" cy="110" r="19"/>
+  <path class="nb-line" d="M194 95 Q180 68 166 66 M206 95 Q220 68 234 66"/>
+  <circle cx="166" cy="66" r="5" fill="#22304A" pointer-events="none"/><circle cx="234" cy="66" r="5" fill="#22304A" pointer-events="none"/>
+  <circle cx="194" cy="106" r="3.5" fill="#22304A" pointer-events="none"/><circle cx="206" cy="106" r="3.5" fill="#22304A" pointer-events="none"/>`},
+ {id:'flower',name:'Flower',svg:`
+  <path data-r="stem" d="M193 180 L207 180 L212 288 L188 288 Z"/>
+  <path data-r="leafL" d="M196 232 C152 212 126 238 138 264 C164 272 188 254 196 232 Z"/>
+  <path data-r="leafR" d="M204 250 C248 230 274 256 262 282 C236 290 212 272 204 250 Z"/>
+  <ellipse data-r="pet1" cx="200" cy="92" rx="30" ry="48"/>
+  <ellipse data-r="pet2" cx="200" cy="92" rx="30" ry="48" transform="rotate(60 200 152)"/>
+  <ellipse data-r="pet3" cx="200" cy="92" rx="30" ry="48" transform="rotate(120 200 152)"/>
+  <ellipse data-r="pet4" cx="200" cy="92" rx="30" ry="48" transform="rotate(180 200 152)"/>
+  <ellipse data-r="pet5" cx="200" cy="92" rx="30" ry="48" transform="rotate(240 200 152)"/>
+  <ellipse data-r="pet6" cx="200" cy="92" rx="30" ry="48" transform="rotate(300 200 152)"/>
+  <circle data-r="centre" cx="200" cy="152" r="34"/>
+  <circle cx="189" cy="147" r="4" fill="#22304A" pointer-events="none"/><circle cx="211" cy="147" r="4" fill="#22304A" pointer-events="none"/>
+  <path class="nb-line" d="M190 162 Q200 171 210 162"/>`},
+ {id:'rocket',name:'Rocket',svg:`
+  <path data-r="flame" d="M200 248 C178 262 178 282 200 296 C222 282 222 262 200 248 Z"/>
+  <path data-r="finL" d="M162 176 L114 240 L162 226 Z"/><path data-r="finR" d="M238 176 L286 240 L238 226 Z"/>
+  <path data-r="nozzle" d="M170 222 L230 222 L220 248 L180 248 Z"/>
+  <path data-r="body" d="M200 28 C244 64 254 132 246 222 L154 222 C146 132 156 64 200 28 Z"/>
+  <path data-r="nose" d="M200 28 C222 44 236 62 244 86 L156 86 C164 62 178 44 200 28 Z"/>
+  <path data-r="stripe" d="M154 186 L246 186 L245 210 L155 210 Z"/>
+  <circle data-r="window" cx="200" cy="140" r="30"/>
+  <circle cx="200" cy="140" r="20" fill="none" stroke="#22304A" stroke-width="5" pointer-events="none"/>
+  <path data-r="star1" d="M78 66 l8 16 18 2 -13 12 4 18 -17 -9 -17 9 4 -18 -13 -12 18 -2z"/>
+  <path data-r="star2" d="M322 78 l6 12 13 2 -10 9 3 13 -12 -7 -12 7 3 -13 -10 -9 13 -2z"/>`},
+ {id:'rainbow',name:'Rainbow',svg:`
+  <path data-r="band1" d="M30 250 A170 170 0 0 1 370 250 L340 250 A140 140 0 0 0 60 250 Z"/>
+  <path data-r="band2" d="M60 250 A140 140 0 0 1 340 250 L310 250 A110 110 0 0 0 90 250 Z"/>
+  <path data-r="band3" d="M90 250 A110 110 0 0 1 310 250 L280 250 A80 80 0 0 0 120 250 Z"/>
+  <path data-r="band4" d="M120 250 A80 80 0 0 1 280 250 L250 250 A50 50 0 0 0 150 250 Z"/>
+  <path data-r="band5" d="M150 250 A50 50 0 0 1 250 250 L230 250 A30 30 0 0 0 170 250 Z"/>
+  <path data-r="cloudL" d="M20 264 C6 244 30 224 50 236 C56 214 92 212 102 234 C124 228 138 250 122 264 Z"/>
+  <path data-r="cloudR" d="M380 264 C394 244 370 224 350 236 C344 214 308 212 298 234 C276 228 262 250 278 264 Z"/>`},
+ {id:'fish',name:'Fish',svg:`
+  <path data-r="tail" d="M122 150 L52 102 C66 136 66 164 52 198 L122 150 Z"/>
+  <path data-r="finTop" d="M176 92 C198 54 236 54 256 84 C230 80 206 86 188 100 Z"/>
+  <path data-r="finBot" d="M180 208 C200 242 236 244 254 218 C230 218 208 212 190 200 Z"/>
+  <path data-r="body" d="M112 150 C142 88 240 82 306 150 C240 218 142 212 112 150 Z"/>
+  <path class="nb-line" d="M254 118 Q236 150 254 182"/>
+  <path class="nb-line" d="M192 118 Q210 150 192 182 M220 110 Q240 150 220 190"/>
+  <circle data-r="eyeW" cx="270" cy="134" r="17"/>
+  <circle cx="274" cy="134" r="7" fill="#22304A" pointer-events="none"/>
+  <path class="nb-line" d="M298 152 Q312 158 300 166"/>
+  <circle data-r="bub1" cx="330" cy="92" r="12"/><circle data-r="bub2" cx="352" cy="68" r="8"/><circle data-r="bub3" cx="318" cy="62" r="6"/>`}
+];
+function nbTpl(id){return NB_TPL.find(t=>t.id===id)||NB_TPL[0]}
+function nbTplSvg(id,fills){
+  const t=nbTpl(id);if(!t.svg)return '';
+  const f=fills||{};
+  return `<svg class="nbtpl" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${t.svg.replace(/data-r="([^"]+)"/g,(m,r)=>`data-r="${r}" fill="${f[r]||'#fff'}"`)}</svg>`;
+}
+function nb(){if(!SAVE.notebook||typeof SAVE.notebook!=='object')SAVE.notebook={drawings:[],goals:[],notes:[]};const N=SAVE.notebook;for(const k of ['drawings','goals','notes'])if(!Array.isArray(N[k]))N[k]=[];return N}
+function nbState(){
+  const owner=PROF.active||'';
+  if(!S.nb||S.nb.owner!==owner)S.nb={owner,tab:'draw',draft:{id:'',tpl:'blank',title:'',ops:[]},tool:'pen',col:'#3FA7F5',size:1,dirtyDraw:false,rmDraw:'',clearAsk:false,goalEdit:'',rmGoal:'',note:{id:'',t:'',x:''},dirtyNote:false,rmNote:''};
+  return S.nb;
+}
+const nbClone=o=>{try{return JSON.parse(JSON.stringify(o))}catch(e){return []}};
+const nbR3=v=>Math.round(v*1000)/1000;
+const nbNewId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function nbDate(ts){try{return new Date(ts||Date.now()).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}}
+function nbWords(x){const t=String(x||'').trim();return t?t.split(/\s+/).length:0}
+function fillsOf(ops){const f={};for(const op of ops||[]){if(op&&op.k==='fill'){if(op.c)f[op.r]=op.c;else delete f[op.r]}}return f}
+function nbHasContent(d){return !!(d&&Array.isArray(d.ops)&&d.ops.length)}
+/* Replays the saved brush strokes onto any canvas (editor and gallery thumbnails). */
+function nbPaintOps(ctx,ops,cw,ch){
+  ctx.clearRect(0,0,cw,ch);
+  for(const op of ops||[]){
+    if(!op||op.k!=='s'||!Array.isArray(op.p)||op.p.length<2)continue;
+    const pts=op.p,erase=op.c==='erase';
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.globalCompositeOperation=erase?'destination-out':'source-over';
+    ctx.strokeStyle=erase?'#000':op.c;ctx.lineWidth=(erase?0.07:(NB_SIZES[op.w]||NB_SIZES[1]))*cw;
+    ctx.beginPath();ctx.moveTo(pts[0]*cw,pts[1]*ch);
+    for(let i=2;i+1<pts.length;i+=2)ctx.lineTo(pts[i]*cw,pts[i+1]*ch);
+    if(pts.length===2)ctx.lineTo(pts[0]*cw+0.01,pts[1]*ch);
+    ctx.stroke();ctx.restore();
+  }
+}
+let NB_EDIT=null;
+function nbUndoBtnSync(){const has=nbHasContent(nbState().draft);['nb-undo','nb-clear','nb-save-draw'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=!has})}
+function nbMountEditor(){
+  const cv=document.getElementById('nb-cv'),paper=document.getElementById('nb-paper');
+  if(!cv||!cv.getContext||!paper){NB_EDIT=null;return}
+  const ctx=cv.getContext('2d');if(!ctx){NB_EDIT=null;return}
+  const w=Math.max(1,paper.clientWidth),h=Math.max(1,paper.clientHeight),dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.max(1,Math.round(w*dpr));cv.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);
+  const st=nbState(),d=st.draft,redraw=()=>nbPaintOps(ctx,d.ops,w,h);
+  NB_EDIT={cv,ctx,w,h,redraw};redraw();
+  const norm=e=>{const r=cv.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/(r.width||1))),Math.max(0,Math.min(1,(e.clientY-r.top)/(r.height||1)))]};
+  let cur=null,last=null;
+  cv.addEventListener('pointerdown',e=>{
+    if(st.tool==='fill')return;
+    e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    const p=norm(e),erase=st.tool==='erase';
+    cur={k:'s',c:erase?'erase':st.col,w:Math.max(0,Math.min(2,st.size|0)),p:[nbR3(p[0]),nbR3(p[1])]};
+    d.ops.push(cur);st.dirtyDraw=true;st.clearAsk=false;last=p;redraw();nbUndoBtnSync();
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(!cur)return;e.preventDefault();
+    const p=norm(e),dx=p[0]-last[0],dy=p[1]-last[1];
+    if(dx*dx+dy*dy<0.000018||cur.p.length>=1200)return;
+    cur.p.push(nbR3(p[0]),nbR3(p[1]));last=p;redraw();
+  });
+  const end=()=>{cur=null};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+}
+function nbMountMinis(){
+  const N=nb();
+  document.querySelectorAll('canvas[data-nbmini]').forEach(cv=>{
+    const item=N.drawings.find(z=>z.id===cv.dataset.nbmini),box=cv.parentElement;if(!item||!box||!cv.getContext)return;
+    const w=Math.max(1,box.clientWidth),h=Math.max(1,box.clientHeight),dpr=Math.min(2,window.devicePixelRatio||1),ctx=cv.getContext('2d');if(!ctx)return;
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);nbPaintOps(ctx,item.ops,w,h);
+  });
+}
+function nbSyncFills(){
+  const paper=document.getElementById('nb-paper');if(!paper)return;
+  const fills=fillsOf(nbState().draft.ops);
+  paper.querySelectorAll('[data-r]').forEach(el=>{el.setAttribute('fill',fills[el.dataset.r]||'#fff')});
+}
+function nbPrune(keepId){
+  const N=nb(),byU=(a,b)=>(Number(b.u)||0)-(Number(a.u)||0);
+  N.drawings.sort(byU);N.goals.sort(byU);N.notes.sort(byU);
+  let dropped=0;
+  for(const k of ['drawings','goals','notes']){while(N[k].length>NB_MAX[k]){N[k].pop();dropped++}}
+  const size=()=>{try{return JSON.stringify(N).length}catch(e){return 0}};
+  let guard=0;
+  while(size()>NB_BUDGET&&guard++<400){
+    const ds=N.drawings;let i=-1;for(let k=ds.length-1;k>=0;k--)if(ds[k].id!==keepId){i=k;break}
+    if(i>=0){ds.splice(i,1);dropped++;continue}
+    const ns=N.notes;let j=-1;for(let k=ns.length-1;k>=0;k--)if(ns[k].id!==keepId){j=k;break}
+    if(j>=0){ns.splice(j,1);dropped++;continue}
+    break;
+  }
+  return dropped;
+}
+function nbSaveDraw(silent){
+  const st=nbState(),N=nb(),d=st.draft;
+  if(!nbHasContent(d)){if(!silent)v3toast('Draw or colour something first!');return false}
+  const now=Date.now(),tpl=nbTpl(d.tpl).id,title=String(d.title||'').trim().slice(0,50);
+  let item=d.id?N.drawings.find(x=>x.id===d.id):null;
+  if(item){item.tpl=tpl;item.title=title;item.ops=nbClone(d.ops);item.u=now}
+  else{item={id:nbNewId('d'),tpl,title,ops:nbClone(d.ops),d:now,u:now};d.id=item.id;N.drawings.unshift(item)}
+  N.drawings=N.drawings.filter(x=>x.id!==item.id);N.drawings.unshift(item);
+  const pruned=nbPrune(item.id);persist();st.dirtyDraw=false;
+  if(!silent){snd.yes();v3toast(pruned?'Saved! Oldest pages were removed to make room.':'Saved to My drawings!')}
+  return true;
+}
+function nbSaveNote(silent){
+  const st=nbState(),N=nb(),n=st.note,x=String(n.x||'').trim(),t=String(n.t||'').trim().slice(0,60);
+  if(!x&&!n.id){if(!silent)v3toast('Write something first!');return false}
+  const now=Date.now();let item=n.id?N.notes.find(z=>z.id===n.id):null;
+  if(item){item.t=t;item.x=x;item.u=now}
+  else{item={id:nbNewId('n'),t,x,d:now,u:now};n.id=item.id;N.notes.unshift(item)}
+  N.notes=N.notes.filter(z=>z.id!==item.id);N.notes.unshift(item);
+  const pruned=nbPrune(item.id);persist();st.dirtyNote=false;
+  if(!silent){snd.yes();v3toast(pruned?'Saved! Oldest pages were removed to make room.':'Saved to My notes!')}
+  return true;
+}
+function nbFlush(){
+  const st=nbState();
+  if(st.dirtyDraw&&nbHasContent(st.draft))nbSaveDraw(true);
+  if(st.dirtyNote&&(String(st.note.x||'').trim()||st.note.id))nbSaveNote(true);
+}
+function nbStart(tpl){
+  const t=nbTpl(tpl);if(!NB_TPL.some(x=>x.id===tpl))return;
+  const st=nbState();if(st.dirtyDraw&&nbHasContent(st.draft))nbSaveDraw(true);
+  st.draft={id:'',tpl:t.id,title:'',ops:[]};st.tool=t.id==='blank'?'pen':'fill';st.dirtyDraw=false;st.clearAsk=false;NB_EDIT=null;
+  render();window.scrollTo(0,0);
+}
+function nbOpenDraw(id){
+  const st=nbState(),N=nb();if(st.dirtyDraw&&nbHasContent(st.draft))nbSaveDraw(true);
+  const item=N.drawings.find(z=>z.id===id);if(!item)return;
+  st.draft={id:item.id,tpl:nbTpl(item.tpl).id,title:item.title||'',ops:nbClone(item.ops||[])};st.tool=st.draft.tpl==='blank'?'pen':'fill';st.dirtyDraw=false;st.rmDraw='';st.clearAsk=false;st.tab='draw';
+  render();window.scrollTo(0,0);
+}
+function nbFill(r){
+  const st=nbState(),d=st.draft;if(nbTpl(d.tpl).id==='blank'||st.tool==='pen')return;
+  d.ops.push({k:'fill',r,c:st.tool==='erase'?'':st.col});st.dirtyDraw=true;st.clearAsk=false;nbSyncFills();nbUndoBtnSync();snd.tap();
+}
+function nbUndo(){
+  const st=nbState(),d=st.draft;if(!d.ops.length)return;
+  d.ops.pop();st.dirtyDraw=true;st.clearAsk=false;if(NB_EDIT)NB_EDIT.redraw();nbSyncFills();nbUndoBtnSync();snd.tap();
+  const c=document.getElementById('nb-clear');if(c)c.textContent='Clear';
+}
+function nbClear(){
+  const st=nbState(),d=st.draft;if(!d.ops.length)return;
+  d.ops=[];st.dirtyDraw=true;st.clearAsk=false;if(NB_EDIT)NB_EDIT.redraw();nbSyncFills();nbUndoBtnSync();snd.tap();
+  const c=document.getElementById('nb-clear');if(c)c.textContent='Clear';
+}
+function nbFocus(id){setTimeout(()=>{const el=document.getElementById(id);if(el){el.focus();try{if(el.tagName==='INPUT')el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}},0)}
+function nbCopyFallback(text,done){try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}catch(e){v3toast('Could not copy. Try Read to me instead!')}}
+function nbCopyNote(id){
+  const n=nb().notes.find(z=>z.id===id);if(!n)return;const text=n.x||'';
+  const done=()=>{snd.yes();v3toast('Note copied!')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(()=>nbCopyFallback(text,done));else nbCopyFallback(text,done);
+}
+function notebookCard(){
+  const N=nb(),nd=N.drawings.length,ng=N.goals.filter(g=>!g.done).length,nn=N.notes.length;
+  return `<div class="mix nbcard"><div><h2>My Notebook</h2><p>${nd+ng+nn?`${nd} drawing${nd===1?'':'s'}, ${ng} goal${ng===1?'':'s'} to do, ${nn} note${nn===1?'':'s'}.`:'Draw and colour, make a list of goals, or write anything you like!'}</p></div><button class="btn alt" data-act="nb-open">Open notebook</button></div>`;
+}
+function nbDrawCard(item,st){
+  const t=nbTpl(item.tpl),name=item.title||t.name,isTpl=t.id!=='blank';
+  return `<div class="nbcard2">
+    <button class="nbthumb" data-act="nb-open-draw" data-id="${esc(item.id)}" aria-label="Open ${esc(name)}">${isTpl?nbTplSvg(t.id,fillsOf(item.ops)):''}<canvas data-nbmini="${esc(item.id)}" aria-hidden="true"></canvas></button>
+    <div class="nbcap"><b>${esc(name)}</b><small>${nbDate(item.u||item.d)}</small></div>
+    <div class="nbrow"><button class="nbtool" data-act="nb-open-draw" data-id="${esc(item.id)}">Open</button><button class="nbtool nbdanger" data-act="nb-del-draw" data-id="${esc(item.id)}">${st.rmDraw===item.id?'Tap again to remove':'Remove'}</button></div>
+  </div>`;
+}
+function nbDrawHtml(st,N){
+  const d=st.draft,t=nbTpl(d.tpl),isTpl=t.id!=='blank',has=nbHasContent(d),fillMode=isTpl&&st.tool==='fill';
+  const cvLabel=fillMode?'Colouring picture. Tap a part to colour it in.':isTpl?'Drawing on top of the '+t.name+' picture. Draw here.':'Blank drawing paper. Draw here.';
+  return `<section class="nbpanel" aria-labelledby="nb-draw-h">
+    <h2 id="nb-draw-h">Draw &amp; Colour</h2>
+    <p class="nbsub">Pick some paper, then colour it in or draw your own picture. Everything you save appears in My drawings.</p>
+    <h3 class="nbh3">1. Pick your paper</h3>
+    <div class="nbpicgrid">${NB_TPL.map(x=>`<button class="nbpick${d.tpl===x.id?' on':''}" data-act="nb-tpl" data-tpl="${x.id}" aria-pressed="${d.tpl===x.id}">${x.id==='blank'?'<span class="nbblank" aria-hidden="true">+</span>':nbTplSvg(x.id,{})}<span>${esc(x.name)}</span></button>`).join('')}</div>
+    <h3 class="nbh3">2. Colour or draw</h3>
+    <div class="nbtools" role="toolbar" aria-label="Drawing tools">
+      <div class="nbswatches">${NB_COLS.map((c,i)=>`<button class="nbsw${st.col===c?' on':''}" style="--bc:${c}" data-act="nb-col" data-c="${c}" aria-label="Colour ${i+1}" aria-pressed="${st.col===c}"></button>`).join('')}</div>
+      <div class="nbrow">
+        ${isTpl?`<button class="nbtool${st.tool==='fill'?' on':''}" data-act="nb-tool" data-t="fill" aria-pressed="${st.tool==='fill'}">Colour in</button><button class="nbtool${st.tool==='pen'?' on':''}" data-act="nb-tool" data-t="pen" aria-pressed="${st.tool==='pen'}">Draw</button>`:''}
+        <button class="nbtool${st.tool==='erase'?' on':''}" data-act="nb-tool" data-t="erase" aria-pressed="${st.tool==='erase'}">Eraser</button>
+        ${NB_SIZES.map((s,i)=>`<button class="nbtool nbsz${st.size===i?' on':''}" data-act="nb-size" data-s="${i}" aria-label="${['Thin','Medium','Thick'][i]} brush" aria-pressed="${st.size===i}"><i style="width:${[6,11,18][i]}px;height:${[6,11,18][i]}px"></i></button>`).join('')}
+      </div>
+    </div>
+    <div id="nb-paper" class="nbpaper ${isTpl?'plain':'blankpaper'} ${fillMode?'fillmode':'drawmode'}" data-tpl="${t.id}">
+      ${isTpl?nbTplSvg(t.id,{}):''}
+      <canvas id="nb-cv" aria-label="${cvLabel}"></canvas>
+    </div>
+    <p class="nbhint">${fillMode?'Tap a part of the picture to fill it with your colour. Switch to Draw to add your own lines.':st.tool==='erase'?'Rub out with your finger or mouse.':'Draw with your finger, mouse or pen. Pick a colour or change the brush size above.'}</p>
+    <div class="nbrow nbrow2">
+      <label class="sr" for="nb-draw-title">Drawing title</label>
+      <input id="nb-draw-title" class="nbinput nb-title nbgrow" maxlength="50" autocomplete="off" placeholder="Give your picture a title (optional)" value="${esc(d.title||'')}">
+      <button class="btn small sun" id="nb-save-draw" data-act="nb-save-draw"${has?'':' disabled'}>Save drawing</button>
+      <button class="btn small alt" data-act="nb-undo" id="nb-undo"${has?'':' disabled'}>Undo</button>
+      <button class="btn small alt" data-act="nb-clear" id="nb-clear"${has?'':' disabled'}>Clear</button>
+    </div>
+    <h3 class="nbh3">My drawings (${N.drawings.length})</h3>
+    ${N.drawings.length?`<div class="nbgal">${N.drawings.map(item=>nbDrawCard(item,st)).join('')}</div>`:'<p class="nbempty">No saved drawings yet. Make something and tap Save drawing!</p>'}
+  </section>`;
+}
+function nbGoalsHtml(st,N){
+  const sorted=N.goals.slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(Number(b.u)||0)-(Number(a.u)||0));
+  const done=sorted.filter(g=>g.done).length,pct=sorted.length?Math.round(done/sorted.length*100):0;
+  return `<section class="nbpanel" aria-labelledby="nb-goals-h">
+    <h2 id="nb-goals-h">My Goals</h2>
+    <p class="nbsub">What would you like to do? Big or small, write it here and tick it off when it is done.</p>
+    <form class="nbrow nbaddgoal" data-nbform="goaladd"><label class="sr" for="nb-goal-input">New goal</label><input id="nb-goal-input" class="nbinput nbgrow" maxlength="120" autocomplete="off" placeholder="I want to ..."><button class="btn small" type="submit">Add goal</button></form>
+    ${N.goals.length?`<div class="nbprog"><div class="meter" role="img" aria-label="${done} of ${sorted.length} goals done"><i style="width:${Math.max(3,pct)}%"></i></div><b>${done} of ${sorted.length} done</b></div>
+    <ul class="nbgoals">${sorted.map(g=>{
+      if(st.goalEdit===g.id)return `<li class="nbgoal editing"><form class="nbrow" data-nbform="goalsave" data-id="${esc(g.id)}"><label class="sr" for="nb-ge-${esc(g.id)}">Edit goal</label><input id="nb-ge-${esc(g.id)}" class="nbinput nbgrow" maxlength="120" autocomplete="off" value="${esc(g.x)}"><button class="nbtool" type="submit">Save</button><button class="nbtool" type="button" data-act="nb-goal-cancel">Cancel</button></form></li>`;
+      return `<li class="nbgoal${g.done?' done':''}"><button class="nbtick" data-act="nb-goal-toggle" data-id="${esc(g.id)}" aria-pressed="${g.done}" aria-label="${g.done?'Mark not done':'Mark done'}: ${esc(g.x)}">${g.done?'&#10003;':''}</button><span class="nbgtxt">${esc(g.x)}</span><button class="nbtool" data-act="nb-goal-edit" data-id="${esc(g.id)}">Edit</button><button class="nbtool nbdanger" data-act="nb-del-goal" data-id="${esc(g.id)}">${st.rmGoal===g.id?'Tap again':'Remove'}</button></li>`;
+    }).join('')}</ul>`:'<p class="nbempty">No goals yet. Try &ldquo;Read for 10 minutes every day&rdquo; or &ldquo;Learn to draw a bunny&rdquo;.</p>'}
+  </section>`;
+}
+function nbWriteHtml(st,N){
+  const n=st.note,wc=nbWords(n.x);
+  return `<section class="nbpanel" aria-labelledby="nb-write-h">
+    <h2 id="nb-write-h">Free Write</h2>
+    <p class="nbsub">Stories, jokes, lists, dreams, diary entries &mdash; anything you like! It is your notebook, so write whatever you want.</p>
+    <label class="nbh3" for="nb-note-title">Title (optional)</label>
+    <input id="nb-note-title" class="nbinput nb-title" maxlength="60" autocomplete="off" placeholder="My amazing idea..." value="${esc(n.t||'')}">
+    <label class="nbh3" for="nb-note-text">Your writing</label>
+    <textarea id="nb-note-text" class="nbtext" maxlength="8000" spellcheck="true" autocapitalize="sentences" placeholder="Once upon a time...">${esc(n.x||'')}</textarea>
+    <div class="nbrow nbrow2"><small class="nbwc" id="nb-wc" aria-live="polite">${wc} word${wc===1?'':'s'}</small><span class="nbgrow"></span><button class="btn small sun" data-act="nb-save-note">Save note</button><button class="btn small alt" data-act="nb-new-note">New note</button></div>
+    <h3 class="nbh3">My notes (${N.notes.length})</h3>
+    ${N.notes.length?`<div class="nbnotes">${N.notes.map(item=>{const w=nbWords(item.x);return `<div class="nbnote">
+      <button class="nbnote-main" data-act="nb-open-note" data-id="${esc(item.id)}"><b>${esc(item.t||'Untitled note')}</b><small>${nbDate(item.u||item.d)} &middot; ${w} word${w===1?'':'s'}</small><span>${esc((item.x||'').replace(/\s+/g,' ').slice(0,120))}${(item.x||'').length>120?'\u2026':''}</span></button>
+      <div class="nbnote-btns"><button class="nbtool" data-act="nb-read-note" data-id="${esc(item.id)}">Read to me</button><button class="nbtool" data-act="nb-copy-note" data-id="${esc(item.id)}">Copy</button><button class="nbtool nbdanger" data-act="nb-del-note" data-id="${esc(item.id)}">${st.rmNote===item.id?'Tap again':'Remove'}</button></div>
+    </div>`}).join('')}</div>`:'<p class="nbempty">No saved notes yet. Write something and tap Save note!</p>'}
+  </section>`;
+}
+function notebookView(){
+  const st=nbState(),N=nb();NB_EDIT=null;st.clearAsk=false;
+  const tabs=[['draw','Draw &amp; Colour'],['goals','My Goals'],['write','Free Write']];
+  const line={draw:'Welcome to your notebook! Pick some paper and let&rsquo;s draw and colour.',goals:'What do you want to do? Write your goals here and tick them off!',write:'This is your space. Write a story, a joke, a list, or anything at all!'}[st.tab]||'Welcome to your notebook!';
+  $v.innerHTML=`<div class="qhead nbhead">${mascotBtn('happy','',false)}${bubble(line)}</div>
+    <div class="nbtabs" role="tablist" aria-label="Notebook">${tabs.map(([id,label])=>`<button class="nbtab${st.tab===id?' on':''}" role="tab" aria-selected="${st.tab===id}" data-act="nb-tab" data-tab="${id}">${label}</button>`).join('')}</div>
+    ${st.tab==='draw'?nbDrawHtml(st,N):st.tab==='goals'?nbGoalsHtml(st,N):nbWriteHtml(st,N)}
+    <p class="foot">Your notebook is saved to Srimaa&rsquo;s account and syncs to every device. <span class="syncst">${syncText()}</span></p>`;
+  if(st.tab==='draw'){nbMountEditor();nbMountMinis();nbSyncFills()}
+}
+/* leaving the notebook by any normal button still keeps the work */
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-act]');if(!b||b.disabled)return;
+  if(S.view==='notebook'&&b.dataset.act&&b.dataset.act.indexOf('nb-')!==0)nbFlush();
+},true);
+document.body.addEventListener('click',e=>{
+  const st=nbState(),y=window.scrollY,again=()=>{render();window.scrollTo(0,y)};
+  if(S.view==='notebook'){
+    const rg=e.target.closest&&e.target.closest('#nb-paper [data-r]');
+    if(rg){e.preventDefault();nbFill(rg.dataset.r);return}
+  }
+  const b=e.target.closest&&e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const a=b.dataset.act;if(!a||a.indexOf('nb-')!==0)return;
+  const N=nb(),id=b.dataset.id;
+  if(a==='nb-open'){snd.tap();S.view='notebook';render();window.scrollTo(0,0)}
+  else if(a==='nb-tab'){nbFlush();st.tab=b.dataset.tab||'draw';st.rmDraw='';st.rmNote='';st.rmGoal='';st.goalEdit='';snd.tap();render();window.scrollTo(0,0)}
+  else if(a==='nb-tpl'||a==='nb-new-draw'){nbStart(a==='nb-new-draw'?'blank':b.dataset.tpl)}
+  else if(a==='nb-tool'){const t=b.dataset.t;if(t==='fill'&&nbTpl(st.draft.tpl).id==='blank')return;st.tool=t;snd.tap();again()}
+  else if(a==='nb-col'){st.col=b.dataset.c;if(st.tool==='erase')st.tool=nbTpl(st.draft.tpl).id==='blank'?'pen':'fill';snd.tap();again()}
+  else if(a==='nb-size'){st.size=Math.max(0,Math.min(2,+b.dataset.s||0));if(st.tool!=='pen')st.tool='pen';snd.tap();again()}
+  else if(a==='nb-undo'){nbUndo()}
+  else if(a==='nb-clear'){
+    if(!st.draft.ops.length)return;
+    if(!st.clearAsk){st.clearAsk=true;b.textContent='Tap again to clear';return}
+    nbClear();
+  }
+  else if(a==='nb-save-draw'){if(nbSaveDraw(false)){render();window.scrollTo(0,y)}}
+  else if(a==='nb-open-draw'){snd.tap();nbOpenDraw(id)}
+  else if(a==='nb-del-draw'){
+    if(st.rmDraw!==id){st.rmDraw=id;snd.tap();again();return}
+    N.drawings=N.drawings.filter(z=>z.id!==id);
+    if(st.draft.id===id){st.draft={id:'',tpl:'blank',title:'',ops:[]};st.tool='pen';st.dirtyDraw=false;NB_EDIT=null}
+    st.rmDraw='';persist();snd.tap();v3toast('Drawing removed.');render();window.scrollTo(0,y);
+  }
+  else if(a==='nb-goal-toggle'){
+    const g=N.goals.find(z=>z.id===id);if(!g)return;g.done=!g.done;g.u=Date.now();nbPrune();persist();if(g.done)snd.yes();else snd.tap();render();window.scrollTo(0,y);
+  }
+  else if(a==='nb-goal-edit'){st.goalEdit=id;st.rmGoal='';snd.tap();render();window.scrollTo(0,y);nbFocus('nb-ge-'+id)}
+  else if(a==='nb-goal-cancel'){st.goalEdit='';snd.tap();render();window.scrollTo(0,y)}
+  else if(a==='nb-del-goal'){
+    if(st.rmGoal!==id){st.rmGoal=id;snd.tap();again();return}
+    N.goals=N.goals.filter(z=>z.id!==id);st.rmGoal='';if(st.goalEdit===id)st.goalEdit='';persist();snd.tap();v3toast('Goal removed.');render();window.scrollTo(0,y);
+  }
+  else if(a==='nb-new-note'){
+    if(st.dirtyNote)nbSaveNote(true);
+    st.note={id:'',t:'',x:''};st.dirtyNote=false;st.rmNote='';snd.tap();render();window.scrollTo(0,0);nbFocus('nb-note-title');
+  }
+  else if(a==='nb-save-note'){if(nbSaveNote(false)){render();window.scrollTo(0,y)}}
+  else if(a==='nb-open-note'){
+    if(st.dirtyNote)nbSaveNote(true);
+    const item=N.notes.find(z=>z.id===id);if(!item)return;
+    st.note={id:item.id,t:item.t||'',x:item.x||''};st.dirtyNote=false;st.rmNote='';snd.tap();render();window.scrollTo(0,0);
+  }
+  else if(a==='nb-read-note'){const n=N.notes.find(z=>z.id===id);if(n)speakText((n.t?n.t+'. ':'')+(n.x||''))}
+  else if(a==='nb-copy-note'){nbCopyNote(id)}
+  else if(a==='nb-del-note'){
+    if(st.rmNote!==id){st.rmNote=id;snd.tap();again();return}
+    N.notes=N.notes.filter(z=>z.id!==id);if(st.note.id===id){st.note={id:'',t:'',x:''};st.dirtyNote=false}st.rmNote='';persist();snd.tap();v3toast('Note removed.');render();window.scrollTo(0,y);
+  }
+});
+document.body.addEventListener('submit',e=>{
+  const f=e.target&&e.target.closest?e.target.closest('[data-nbform]'):null;if(!f||S.view!=='notebook')return;
+  e.preventDefault();const st=nbState(),N=nb(),kind=f.dataset.nbform;
+  if(kind==='goaladd'){
+    const inp=document.getElementById('nb-goal-input'),x=inp?inp.value.trim().slice(0,120):'';
+    if(!x){v3toast('Type a goal first!');if(inp)inp.focus();return}
+    const now=Date.now();N.goals.unshift({id:nbNewId('g'),x,done:false,d:now,u:now});nbPrune();persist();snd.yes();render();nbFocus('nb-goal-input');
+  }else if(kind==='goalsave'){
+    const id=f.dataset.id,inp=document.getElementById('nb-ge-'+id),x=inp?inp.value.trim().slice(0,120):'';
+    if(!x){v3toast('Type a goal first!');if(inp)inp.focus();return}
+    const g=N.goals.find(z=>z.id===id);if(g){g.x=x;g.u=Date.now()}
+    st.goalEdit='';nbPrune();persist();snd.yes();render();
+  }
+});
+document.body.addEventListener('input',e=>{
+  if(S.view!=='notebook')return;const t=e.target;if(!t||!t.id)return;const st=nbState();
+  if(t.id==='nb-draw-title'){st.draft.title=t.value;if(st.draft.id)st.dirtyDraw=true}
+  else if(t.id==='nb-note-title'){st.note.t=t.value;st.dirtyNote=true}
+  else if(t.id==='nb-note-text'){st.note.x=t.value;st.dirtyNote=true;const wc=nbWords(t.value),w=document.getElementById('nb-wc');if(w){w.textContent=wc+' word'+(wc===1?'':'s');w.setAttribute('aria-live','polite')}}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.view==='notebook')nbFlush()});
+window.addEventListener('pagehide',()=>{if(S.view==='notebook')nbFlush()});
+let NB_RST=0;window.addEventListener('resize',()=>{clearTimeout(NB_RST);NB_RST=setTimeout(()=>{if(S.view!=='notebook')return;const st=nbState();if(st.tab==='draw'){nbMountEditor();nbMountMinis()}},150)});
 const V5render=render;
 render=()=>{
   V5render();
@@ -7754,7 +8248,7 @@ render=()=>{
   if(!bn){bn=document.createElement('nav');bn.id='bnav4';bn.className='bnav4';bn.setAttribute('aria-label','Quick navigation');document.body.appendChild(bn)}
   if(S.view==='login'||S.view==='loading'){bn.style.display='none'}else{
     bn.style.display='';
-    bn.innerHTML=[['home','🏠','Home',S.view==='home'],['burrow','🏡','Burrow',S.view==='burrow'],['lib','📚','Lessons',S.view==='lib'],['slime','🫧','Slimes',S.view==='slime'],['labs3','🧪','Labs',S.view==='labs3']].map(([v,em,lbl,on])=>`<button class="${on?'on':''}" data-act="${v==='home'||v==='burrow'?v:'go3'}" data-v="${v}"><span class="bi" aria-hidden="true">${em}</span>${lbl}</button>`).join('');
+    bn.innerHTML=[['home','🏠','Home',S.view==='home'],['burrow','🏡','Burrow',S.view==='burrow'],['lib','📚','Lessons',S.view==='lib'],['slime','🫧','Slimes',S.view==='slime'],['labs3','🧪','Labs',S.view==='labs3'],['notebook','📓','Notebook',S.view==='notebook']].map(([v,em,lbl,on])=>`<button class="${on?'on':''}" data-act="${v==='home'||v==='burrow'?v:'go3'}" data-v="${v}"><span class="bi" aria-hidden="true">${em}</span>${lbl}</button>`).join('');
   }
 };
 document.body.addEventListener('click',e=>{

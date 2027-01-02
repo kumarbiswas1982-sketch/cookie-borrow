@@ -3,6 +3,21 @@
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const uniq = (a, b) => [...new Set([...(a || []), ...(b || [])])];
 const maxMap = (a = {}, b = {}) => { const o = { ...a }; for (const k in b) o[k] = Math.max(o[k] || 0, b[k] || 0); return o; };
+// v6 notebook: items are keyed by id, the later edit (u) wins, and each device's unique pages survive.
+const NB_LIMITS = { drawings: 30, goals: 60, notes: 60 };
+function mergeNotebook(server, client) {
+  const out = {};
+  for (const k of Object.keys(NB_LIMITS)) {
+    const byId = new Map();
+    for (const item of [...((server || {})[k] || []), ...((client || {})[k] || [])]) {
+      if (!item || typeof item !== 'object' || typeof item.id !== 'string' || !item.id) continue;
+      const cur = byId.get(item.id);
+      if (!cur || (Number(item.u) || 0) >= (Number(cur.u) || 0)) byId.set(item.id, clone(item));
+    }
+    out[k] = [...byId.values()].sort((a, b) => (Number(b.u) || 0) - (Number(a.u) || 0)).slice(0, NB_LIMITS[k]);
+  }
+  return out;
+}
 
 function mergeSaves(server, client, base) {
   const sUp = server.updated || 0, cUp = client.updated || 0;
@@ -104,6 +119,7 @@ function mergeSaves(server, client, base) {
   }
   if (Object.keys(subs).length) out.daily.subs = subs;
   out.labDay = { ...(lose.labDay || {}), ...(win.labDay || {}) };
+  out.notebook = mergeNotebook(server.notebook, client.notebook);
   out.updated = Math.max(sUp, cUp) + 1;
   return out;
 }

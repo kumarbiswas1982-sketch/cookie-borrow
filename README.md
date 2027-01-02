@@ -47,6 +47,14 @@ curl -X POST https://YOUR-SITE.vercel.app/api/reset -H "content-type: applicatio
 - **Fix-it Box** brings back tricky questions for double carrots. **Topic medals** (bronze, silver, gold) reward steady practice.
 - **Question banks** are much bigger, and any question answered right is remembered so it is not asked again for a long while. Wrong answers are never remembered, so they can come back.
 
+## My Notebook (v6)
+- **Draw & Colour:** blank paper or six ready-made line-art pictures (bunny, butterfly, flower, rocket, rainbow, fish). 12 colours, 3 brush sizes, eraser, undo, tap-to-fill colouring, and free drawing on top of a picture. Saved pages live in **My drawings** and can be reopened or removed.
+- **My Goals:** add personal goals, tick them off, edit them inline, remove them, and see progress ("2 of 5 done").
+- **Free Write:** a title and a big writing area for stories, jokes, lists or diary entries, kept in **My notes** with reopen, read aloud, copy and remove.
+- Drawings are saved as compact strokes and fills (not images) so they stay small and sync between devices. Limits: 30 drawings, 60 goals, 60 notes, with a ~180,000-character notebook budget that drops the oldest pages first.
+- Leaving a tab, switching paper or note, closing the app or reloading auto-saves work in progress. Existing saves load with an empty notebook.
+- Server merges keep the latest copy of each page by id, so pages made on different devices all survive.
+
 ## Privacy
 Only the email, a salted password hash (scrypt), and the game progress are stored. No analytics, no tracking, no ads.
 The speech feature (Read to me) uses the device's own voice.
