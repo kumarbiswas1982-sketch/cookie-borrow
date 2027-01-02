@@ -686,6 +686,12 @@ html.calm .step4-item{animation:none}
 .libsearch4{width:100%;font:inherit;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;margin-bottom:12px}
 .note4{width:100%;font:inherit;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;margin-top:6px}
 .wmap4-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:2px dashed rgba(34,48,74,.18)}
+.coach4{border:3px solid var(--ink);border-radius:26px;background:linear-gradient(180deg,#FFF9EA,#FFFFFF);box-shadow:0 7px 0 var(--ink);padding:18px}
+.coach4 h2{font-family:var(--display);font-size:1.75rem;margin-bottom:8px}
+.coach4 .steps{margin:12px 0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.coach4 .steps li{font-size:1.08rem;line-height:1.4}
+.coach4-ex{margin:12px 0;padding:12px 14px;background:#F2F8FF;border:3px solid var(--ink);border-radius:18px}
+.coach4-bar{display:flex;justify-content:flex-end;margin-bottom:8px}
 .dchart4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px;margin:12px 0 8px;padding:10px 8px 6px;background:#F5FAFF;border:2px solid var(--ink);border-radius:14px}
 .dbar4{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:.72rem;font-weight:700}
 .dbar4 i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,#3FA7F5,#2DBE7B);border:2px solid var(--ink);border-radius:8px 8px 4px 4px;min-height:4px}
@@ -6853,6 +6859,131 @@ settle=ok=>{
 };
 // Ensure keyboard skip link exists
 if(!document.querySelector('.skip-link'))document.body.insertAdjacentHTML('afterbegin','<a class="skip-link" href="#view">Skip to learning</a>');
+
+/* ---------- Cookie Teaches: 100% lesson coverage + pre-quiz coach ---------- */
+LESS.push(
+  ['place','Place value (H, T, O)',['Every digit has a home: Hundreds, Tens or Ones.','In 347: 3 means 300, 4 means 40, and 7 means 7.','Adding 10 changes the tens digit. Adding 100 changes the hundreds digit.']],
+  ['skip','Skip counting',['Jump forward by the same amount every time.','By 2s: 2, 4, 6, 8, 10. By 5s: 5, 10, 15, 20.','Use the pattern to spot the missing number in the line.']],
+  ['addsub','Add and take away',['Start with the bigger number in your head.','Make a friendly ten first: 8 + 5 is 8 + 2 + 3 = 13.','To take away, you can count up from the smaller number to the bigger one.']],
+  ['multi','Groups and sharing',['Multiplication means equal groups: 3 groups of 4 = 12.','Draw dots in rows (an array) to count easily.','Sharing splits equally: 12 shared between 3 gives 4 each.']],
+  ['frac','Fractions (½, ¼, ⅛)',['A fraction cuts a whole into equal-sized parts.','The bottom number says how many equal parts in total.','The top number says how many parts are shaded or taken.']],
+  ['money','Australian money',['Check whether each piece is cents (c) or dollars ($).','100 cents makes $1. Count the biggest coins and notes first.','For change, count up from the price to the money you paid.']],
+  ['time','Clocks and calendars',['The short hand tells the hour. The long hand tells the minutes.','Long hand on 12 = o’clock, on 6 = half past, on 3 = quarter past.','Remember: 7 days in a week, 12 months in a year.']],
+  ['length','Length (cm and m)',['Line the start of the object up with the 0 mark on the ruler.','Read the number at the other end.','100 centimetres (cm) makes 1 metre (m).']],
+  ['shapes','2D shapes & 3D objects',['2D shapes are flat: triangles (3 sides), squares (4), pentagons (5).','3D objects are solid: cubes, spheres, cones and cylinders.','Count corners (vertices), straight edges and flat faces.']],
+  ['data','Picture graphs',['Always check the title and the key first.','Count carefully across each row to compare.','“How many more” means subtract the smaller row from the bigger row.']],
+  ['div','Division facts',['Division is the opposite of times tables.','For 24 ÷ 6, ask: “6 times what makes 24?” Answer: 4!','Check your answer by multiplying back: 6 × 4 = 24.']],
+  ['pull','Pull apart to subtract',['Split the second number into tens and ones.','64 − 23: take 20 first (64 − 20 = 44), then take 3 (44 − 3 = 41).','Check by adding back: 41 + 23 = 64.']],
+  ['big','Bigger numbers (1,000+)',['Line up thousands, hundreds, tens and ones carefully.','When rounding, check the digit right next door (5+ rounds up).','Split 3-digit sums into H, T and O to add calmly.']],
+  ['time3','Time to 5 minutes',['Every big number around the clock is a jump of 5 minutes.','1 = :05, 2 = :10, 3 = :15, 4 = :20, 6 = :30, 9 = :45.','Watch the short hand carefully — if it’s between 4 and 5, the hour is 4.']],
+  ['dec','Decimals (tenths)',['The dot separates whole numbers from parts smaller than 1.','0.5 means 5 tenths (the same as ½ or 50 cents in $0.50).','Line up the decimal dots when comparing or adding.']],
+  ['graphs','Data and bar graphs',['Read the labels on the bottom AND the number scale on the side.','Check if each line jumps by 1, 2, 5 or 10.','Add tallies in groups of 5 (four down, one across).']],
+  ['spell','Spelling',['Break long words into syllables and clap the beats.','Listen for tricky vowel teams like ea, ee, ai, oa and oi.','Check the word looks right after you write it.']],
+  ['sounds','Rhymes and syllables',['Rhyming words end with the same sound: cat, hat, flat.','Clap your hands for each vowel beat to count syllables.','Say the word slowly out loud to hear every beat.']],
+  ['grammar','Grammar',['A noun is a naming word. A verb is a doing or being word.','An adjective describes a noun: shiny, fluffy, tiny.','Check whether the sentence talks about yesterday (past) or today (present).']],
+  ['punct','Punctuation',['Start every sentence with a capital letter.','Use a full stop (.) to tell, a question mark (?) to ask, and ! for excitement.','Use commas to separate items in a list.']],
+  ['vocab','Word meanings',['Synonyms mean nearly the same (big / huge).','Antonyms mean the opposite (hot / cold).','Try swapping the choice into the sentence to see if it still makes sense.']],
+  ['read','Reading stories',['Read the whole short story once before choosing.','Look back for the exact clue words in the story.','Rule out answers the story never mentions.']],
+  ['build','Build and sort',['Find who or what the sentence is about first.','Put the action word (verb) next, then the rest of the idea.','Read your finished sentence out loud to check it makes sense.']],
+  ['living','Living things',['Living things grow, need food and water, and make young.','Plants need sunlight, water, air and soil.','Animals have habitats that give them food and shelter.']],
+  ['forces','Pushes and pulls',['A push moves something away from you. A pull brings it closer.','Big pushes make things move farther or faster.','Friction slows sliding things down; gravity pulls down to Earth.']],
+  ['materials','Materials',['Ask what the object needs to do: bend, stretch, float or stay dry?','Glass is clear, rubber bends, metal is strong, fabric is soft.','Match the material’s property to its job.']],
+  ['change','Heating and cooling',['Heating can melt solids (ice → water) or evaporate liquids.','Cooling can freeze liquids (water → ice).','Some changes can reverse; baking a cake cannot.']],
+  ['earth','Earth and Sun',['Earth spins once every day to make day and night.','Shadows grow long when the Sun is low and short at midday.','Earth’s resources like water, soil and trees should be cared for.']],
+  ['body','Body and health',['Different body parts do special jobs to keep us moving and safe.','Healthy food, water, sleep and play help our bodies grow strong.','Wash hands with soap to stop tiny germs spreading.']],
+  ['weather','Weather & seasons',['Observe temperature, wind, clouds and rain to describe weather.','Australia has four seasons: Summer (Dec–Feb), Autumn (Mar–May), Winter (Jun–Aug), Spring (Sep–Nov).','Dress and plan for the weather outside.']],
+  ['habitat','Habitats',['A habitat is the home where a plant or animal lives.','It provides food, water, shelter and space.','Different animals adapt to deserts, oceans, forests and ponds.']],
+  ['light','Light and shadows',['Light travels in straight lines from a source like the Sun or a lamp.','Opaque things block light and make a dark shadow.','Transparent things like clear glass let light straight through.']],
+  ['power','Energy & power',['Energy makes things move, heat up, light up or make sound.','We save electricity by turning off lights and devices we aren’t using.','Solar panels turn sunlight into electricity.']],
+  ['rocks','Rocks & soil',['Rocks come in different colours, shapes and hardness.','Soil is made from tiny worn rock pieces plus dead leaves and twigs.','Wind and water slowly wear rocks down over time.']],
+  ['n_pct','Percentages & decimals',['Per cent (%) means “out of 100”.','50% = ½ = 0.5 · 25% = ¼ = 0.25 · 10% = 0.1.','To find 10%, divide by 10. For 50%, halve it!']],
+  ['n_word','NAPLAN word problems',['Underline the numbers and what the question is asking.','Break two-step problems into Step 1 and Step 2.','Check if your final answer sounds sensible for the story.']],
+  ['n_edit','Grammar & editing',['Check capitals at the start of sentences and names.','Watch out for tricky homophones: there / their / they’re.','Use Australian spelling: colour, favourite, centre.']]
+);
+Object.assign(PIC3,{
+  place:lr(lb(CK,'3<small>hundreds</small>'),lb(CY,'4<small>tens</small>'),lb(CG,'7<small>ones</small>')),
+  skip:lr(lb(CB,'5'),'+5',lb(CB,'10'),'+5',lb(CB,'15'),'+5',lb(CG,'20')),
+  addsub:lr(lb(CB,'8 + 5'),'=',lb(CY,'8 + 2 + 3'),'=',lb(CG,'13')),
+  multi:lr(lb(CB,'3 groups of 4'),'→',lb(CG,'4 + 4 + 4 = 12')),
+  frac:lr(lb(CG,'½<small>1 of 2</small>'),lb(CB,'¼<small>1 of 4</small>'),lb(CK,'⅛<small>1 of 8</small>')),
+  money:lr(lb(CY,'100c = $1'),lb(CG,'count up for change')),
+  time:lr(lb(CB,'12<small>o’clock</small>'),lb(CY,'3<small>quarter past</small>'),lb(CG,'6<small>half past</small>')),
+  length:lr(lb(CB,'start at 0'),lb(CG,'100 cm = 1 m')),
+  shapes:lr(lb(CK,'△<small>3 sides</small>'),lb(CB,'□<small>4 sides</small>'),lb(CG,'⬠<small>5 sides</small>')),
+  div:lr(lb(CB,'24 ÷ 6 = ?'),'think',lb(CG,'6 × 4 = 24')),
+  pull:lr(lb(CB,'64 − 20 = 44'),'→',lb(CG,'44 − 3 = 41')),
+  dec:lr(lb(CB,'0.5'),lb(CY,'='),lb(CG,'½'),lb(CY,'='),lb(CK,'50c')),
+  n_pct:lr(lb(CB,'50% = 0.5'),lb(CG,'25% = 0.25'),lb(CY,'10% = 0.1')),
+  n_word:lr(lb(CY,'1. Read & find numbers'),lb(CB,'2. Step 1'),lb(CG,'3. Step 2 & check')),
+  n_edit:lr(lb(CK,'their<small>belonging</small>'),lb(CB,'there<small>place</small>'),lb(CG,'they’re<small>they are</small>'))
+});
+const V4origStart=start;
+S.taught=S.taught||{};
+function lessonIndexOf(tid){return LESS.findIndex(x=>x[0]===tid)}
+function openCoach(tid,force){
+  const li=lessonIndexOf(tid);
+  const t=topic3(tid);
+  if(li<0||!t||(!force&&S.taught[tid])){V4origStart(tid);return}
+  S.coach={tid,li,ex:null,exStep:0};
+  S.view='coach';snd.tap();render();window.scrollTo(0,0);
+}
+function coachView(){
+  const C=S.coach;if(!C){S.view='home';render();return}
+  const [tid,name,steps]=LESS[C.li];
+  $v.innerHTML=`<div class="qhead">${mascotBtn('happy','big',false)}${bubble(`Before we practise ${name}, let me show you the trick!`)}</div>
+  <section class="coach4">
+    <h2>📚 How to do: ${esc(name)}</h2>
+    ${PIC3[tid]||''}
+    <ol class="steps">${steps.map(s=>`<li class="step4-item">${s}</li>`).join('')}</ol>
+    ${C.ex?`<div class="coach4-ex">
+      <p><b>Worked example:</b> ${C.ex.q}</p>
+      ${C.ex.vis||''}
+      ${C.ex.kind==='choice'?`<p class="sub">Choices: ${C.ex.options.map(o=>esc(o.label)).join(' · ')}</p>`:''}
+      ${C.exStep>=1?`<p style="margin-top:6px"><b>Clue:</b> ${C.ex.hint}</p>`:''}
+      ${C.exStep>=2?`<p style="margin-top:6px"><b>Answer:</b> <strong>${esc(C.ex.show)}</strong> — ${C.ex.why}</p>`:''}
+    </div>`:''}
+    <div class="actions">
+      <button class="btn alt small" data-act="coachex">${!C.ex?'Try a worked example':C.exStep===0?'Show clue':C.exStep===1?'Show answer':'Another example'}</button>
+      <button class="btn alt small" data-act="coachsay">Read to me</button>
+    </div>
+    <div class="actions" style="margin-top:14px">
+      <button class="btn" data-act="coachgo">I’m ready — start questions!</button>
+      <button class="btn alt small" data-act="coachskip">Skip to questions</button>
+    </div>
+  </section>`;
+}
+V3V.coach=coachView;
+start=id=>{
+  const isSingle=!id.includes(':')&&!['daily','review','fixit','mixed'].includes(id)&&!isDailyId(id);
+  if(isSingle&&!S.taught[id]&&lessonIndexOf(id)>=0){openCoach(id,false);return}
+  V4origStart(id);
+};
+const V5render=render;
+render=()=>{
+  V5render();
+  if(S.view==='quiz'&&S.topic&&lessonIndexOf(S.topic)>=0&&!S.done){
+    const card=$v.querySelector('section.card');
+    if(card&&!card.querySelector('.coach4-bar')){
+      card.insertAdjacentHTML('afterbegin',`<div class="coach4-bar"><button class="btn alt small" data-act="coachhelp" data-tid="${esc(S.topic)}">📚 Remind me how</button></div>`);
+    }
+  }
+};
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
+  if(a==='coachgo'||a==='coachskip'){
+    const tid=S.coach&&S.coach.tid;if(!tid)return;
+    S.taught[tid]=true;S.coach=null;V4origStart(tid);
+  }else if(a==='coachex'){
+    const C=S.coach;if(!C)return;
+    if(!C.ex||C.exStep>=2){C.ex=topic3(C.tid).gen();C.exStep=0}else C.exStep++;
+    snd.tap();coachView();
+  }else if(a==='coachsay'){
+    const C=S.coach;if(!C)return;
+    speakText(LESS[C.li][2].join(' '));
+  }else if(a==='coachhelp'){
+    openCoach(b.dataset.tid,true);
+  }
+});
 
 S.sync='ok';
 if(AUTH&&!PROF.active)bootLoad();

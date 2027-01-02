@@ -170,6 +170,23 @@ test('max polish: lesson search, family goal note, daily CSV, timer guard, secur
   assert.ok(vj.includes('X-Frame-Options') && vj.includes('Permissions-Policy'), 'Missing security headers in vercel.json');
 });
 
+test('Cookie Teaches pre-quiz coach covers 100% of topics (63/63)', () => {
+  const tids = new Set();
+  for (const x of html.matchAll(/\{id:'([^']+)'[^}]*gen:/g)) tids.add(x[1]);
+  for (const x of html.matchAll(/\['(?:y34|oc|nap)','([^']+)'/g)) tids.add(x[1]);
+  const lessIds = new Set();
+  for (const x of html.matchAll(/LESS\.push\(([\s\S]*?)\);/g)) {
+    for (const y of x[1].matchAll(/\['([a-z0-9_]+)','/g)) lessIds.add(y[1]);
+  }
+  const constLess = html.match(/const LESS=\[([\s\S]*?)\];/);
+  if (constLess) for (const y of constLess[1].matchAll(/\['([a-z0-9_]+)','/g)) lessIds.add(y[1]);
+  const missing = [...tids].filter(x => !lessIds.has(x));
+  assert.strictEqual(missing.length, 0, 'Topics missing lessons: ' + missing.join(', '));
+  assert.ok(html.includes('function coachView()'), 'Missing coachView()');
+  assert.ok(html.includes('function openCoach('), 'Missing openCoach()');
+  assert.ok(html.includes('data-act="coachhelp"'), 'Missing in-quiz Remind me how button');
+});
+
 // 3. API token refresh header present
 test('api/_lib.js supports silent token refresh header (R12)', () => {
   const lib = fs.readFileSync(path.join(__dirname, 'api', '_lib.js'), 'utf8');
