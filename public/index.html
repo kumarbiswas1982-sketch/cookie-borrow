@@ -692,6 +692,13 @@ html.calm .step4-item{animation:none}
 .coach4 .steps li{font-size:1.08rem;line-height:1.4}
 .coach4-ex{margin:12px 0;padding:12px 14px;background:#F2F8FF;border:3px solid var(--ink);border-radius:18px}
 .coach4-bar{display:flex;justify-content:flex-end;margin-bottom:8px}
+.bnav4{display:none;position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255,255,255,.96);border-top:3px solid var(--ink);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;justify-content:space-around}
+.bnav4 button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;font-family:var(--display);font-weight:800;font-size:.75rem;color:var(--ink);padding:4px 2px;border-radius:12px}
+.bnav4 button.on{background:var(--sun-soft)}
+.bnav4 span.bi{font-size:1.25rem;line-height:1}
+@media (max-width:640px){.bnav4{display:flex}body{padding-bottom:108px}}
+@media print{.bnav4{display:none!important}}
+.ptabs4{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .dchart4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px;margin:12px 0 8px;padding:10px 8px 6px;background:#F5FAFF;border:2px solid var(--ink);border-radius:14px}
 .dbar4{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:.72rem;font-weight:700}
 .dbar4 i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,#3FA7F5,#2DBE7B);border:2px solid var(--ink);border-radius:8px 8px 4px 4px;min-height:4px}
@@ -6422,11 +6429,15 @@ function slimePlay(cv,s){
     G.raf=requestAnimationFrame(frame)};
   frame();
 }
+let SLF='all';
 function slimeShop(){
   const mine=SLIME.filter(s=>own3().includes('sl:'+s.id)),cur=mine.find(s=>s.id===eq3().slime)||mine[mine.length-1];
+  const afford=SLIME.filter(s=>!mine.includes(s)&&SAVE.coins>=s.price);
+  const shown=SLF==='owned'?mine:SLF==='afford'?afford:SLIME;
   $v.innerHTML=`<section class="card sqstage"><div class="ptop"><h2>Slime Shop</h2><span class="lvl">${mine.length} / ${SLIME.length} collected</span></div>
   ${cur?`<canvas id="slimecv" width="360" height="360" role="img" aria-label="${cur.name}. Drag to stretch it"></canvas><p class="sqname">${cur.name}</p><p class="sub">Poke it, pull it, let it go! Plays: <b id="sln">${(SAVE.st||{}).slime||0}</b></p>`:'<p class="sub">Buy your first slime below, then play with it here!</p>'}</section>
-  <div class="shop">${SLIME.map(s=>{const has=mine.includes(s),on=cur===s;return `<div class="shopc${on?' on':''}"><span class="slp">${slimeSvg(s)}</span><b>${s.name}</b><button class="btn small${has?' alt':''}" data-act="slime" data-id="${s.id}">${on?'Playing':has?'Play':`${icon('carrot')} ${V3F(s.price)}`}</button></div>`}).join('')}</div>`;
+  <div class="gtabs" role="tablist" aria-label="Filter slimes">${[['all',`All (${SLIME.length})`],['owned',`Owned (${mine.length})`],['afford',`Affordable now (${afford.length})`]].map(([k,lbl])=>`<button class="gtab${SLF===k?' on':''}" data-act="slf" data-f="${k}">${lbl}</button>`).join('')}</div>
+  ${shown.length?`<div class="shop">${shown.map(s=>{const has=mine.includes(s),on=cur===s;return `<div class="shopc${on?' on':''}"><span class="slp">${slimeSvg(s)}</span><b>${s.name}</b><button class="btn small${has?' alt':''}" data-act="slime" data-id="${s.id}">${on?'Playing':has?'Play':`${icon('carrot')} ${V3F(s.price)}`}</button></div>`}).join('')}</div>`:`<section class="card"><p class="sub">${SLF==='afford'?'Keep earning carrots to unlock your next slime!':'Buy your first slime in the All tab.'}</p></section>`}`;
   const cv=document.getElementById('slimecv');if(cv)slimePlay(cv,cur);
 }
 V3V.slime=slimeShop;
@@ -6760,14 +6771,20 @@ function parentDashHtml(){
   const weak=topics.filter(t=>SAVE.acc[t.id].r/SAVE.acc[t.id].t<.75).slice(0,5);
   const mocks=SAVE.mocks||[],avgMock=mocks.length?Math.round(mocks.reduce((a,m)=>a+(m.r/Math.max(1,m.t))*100,0)/mocks.length):0;
   const s=activeSeason();
-  return `<section class="card noprint"><h3>Parent Progress Dashboard (v4)</h3>
+  return `<section class="card noprint" id="pdashcard4"><h3>Parent Progress Dashboard (v4)</h3>
+    <div class="ptabs4" aria-label="Jump to section">
+      <button class="btn small alt" data-act="pjump" data-t="dailyprog4">Daily</button>
+      <button class="btn small alt" data-act="pjump" data-t="ptopics4">Topics & Mocks</button>
+      <button class="btn small alt" data-act="pjump" data-t="acctmsg">Sync & Backups</button>
+    </div>
     <div class="pdash4">
       <div class="pstat4"><span>Topics practised</span><b>${topics.length} / ${TOPICS.length}</b></div>
       <div class="pstat4"><span>Year 3 Labs done</span><b>${Object.keys(labs3Save()).length} / 4</b></div>
       <div class="pstat4"><span>Mock tests taken</span><b>${mocks.length}${mocks.length?` (${avgMock}% avg)`:''}</b></div>
       <div class="pstat4"><span>Writing Studio</span><b>${(SAVE.writing||[]).length} stories</b></div>
     </div>
-    ${dailyProgressHtml()}
+    <div id="dailyprog4">${dailyProgressHtml()}</div>
+    <div id="ptopics4"></div>
     ${weak.length?`<p class="sub"><b>Suggested lessons to try next:</b></p><div class="chipsrow">${weak.map(t=>{const li=LESS.findIndex(x=>x[0]===t.id);return `<button class="btn small alt" data-act="golesson" data-li="${li}">${esc(t.name)} (${Math.round(SAVE.acc[t.id].r/SAVE.acc[t.id].t*100)}%)</button>`}).join('')}</div>`:''}
     ${topics.length?`<table class="ptable4"><tr><th>Topic</th><th>Level</th><th>Accuracy</th><th>Bar</th></tr>${topics.slice(0,14).map(t=>{const a=SAVE.acc[t.id],p=Math.round(a.r/a.t*100);return `<tr><td>${esc(t.name)}</td><td>${LV3[t.id]?'Lv '+levelOf(t.id):'—'}</td><td>${p}% (${a.r}/${a.t})</td><td><div class="pbar4"><i style="width:${p}%"></i></div></td></tr>`}).join('')}</table>`:'<p class="sub">Practise a few topics to see the live breakdown here.</p>'}
     <div class="actions" style="margin-top:10px"><button class="btn small alt" data-act="exportcsv">Export topic CSV</button><button class="btn small alt" data-act="exportdailycsv">Export daily CSV</button></div>
@@ -6915,7 +6932,29 @@ Object.assign(PIC3,{
   dec:lr(lb(CB,'0.5'),lb(CY,'='),lb(CG,'½'),lb(CY,'='),lb(CK,'50c')),
   n_pct:lr(lb(CB,'50% = 0.5'),lb(CG,'25% = 0.25'),lb(CY,'10% = 0.1')),
   n_word:lr(lb(CY,'1. Read & find numbers'),lb(CB,'2. Step 1'),lb(CG,'3. Step 2 & check')),
-  n_edit:lr(lb(CK,'their<small>belonging</small>'),lb(CB,'there<small>place</small>'),lb(CG,'they’re<small>they are</small>'))
+  n_edit:lr(lb(CK,'their<small>belonging</small>'),lb(CB,'there<small>place</small>'),lb(CG,'they’re<small>they are</small>')),
+  data:lr(lb(CB,'🍎 🍎 🍎'),lb(CG,'🍌 🍌'),'<b>3 − 2 = 1 more</b>'),
+  big:lr(lb(CK,'1,000+'),lb(CY,'line up'),lb(CG,'H · T · O')),
+  time3:lr(lb(CB,'1→:05'),lb(CY,'3→:15'),lb(CG,'6→:30')),
+  graphs:lr(lb(CB,'||||̸ = 5'),lb(CG,'check scale')),
+  spell:lr(lb(CK,'clap beats'),lb(CB,'ea · ee · ai'),lb(CG,'check sight')),
+  sounds:lr(lb(CB,'cat'),lb(CY,'hat'),lb(CG,'flat<small>rhyme!</small>')),
+  grammar:lr(lb(CK,'noun<small>thing</small>'),lb(CB,'verb<small>action</small>'),lb(CG,'adj<small>describes</small>')),
+  punct:lr(lb(CY,'. tell'),lb(CB,'? ask'),lb(CK,'! wow')),
+  vocab:lr(lb(CG,'big ≈ huge'),lb(CK,'hot ≠ cold')),
+  read:lr(lb(CY,'1. Read story'),lb(CB,'2. Find clues'),lb(CG,'3. Pick best')),
+  build:lr(lb(CK,'Who'),lb(CB,'Action'),lb(CG,'Rest of idea')),
+  living:lr(lb(CY,'☀️ sun'),lb(CG,'💧 water'),lb(CB,'🌱 grows!')),
+  forces:lr(lb(CB,'👉 push'),lb(CK,'👈 pull'),lb(CY,'⬇️ gravity')),
+  materials:lr(lb(CB,'glass<small>clear</small>'),lb(CG,'rubber<small>bendy</small>'),lb(CK,'metal<small>strong</small>')),
+  change:lr(lb(CB,'🧊 ice'),'+ heat →',lb(CG,'💧 water')),
+  earth:lr(lb(CY,'☀️'),lb(CB,'🌍 spins'),lb(CG,'day & night')),
+  body:lr(lb(CG,'🥗 food'),lb(CB,'💧 water'),lb(CK,'😴 sleep')),
+  weather:lr(lb(CY,'☀️ Dec–Feb'),lb(CK,'🍂 Mar–May'),lb(CB,'❄️ Jun–Aug'),lb(CG,'🌸 Sep–Nov')),
+  habitat:lr(lb(CG,'food'),lb(CB,'water'),lb(CY,'shelter')),
+  light:lr(lb(CY,'☀️ light'),lb(CK,'blocks →'),lb(CB,'shadow')),
+  power:lr(lb(CY,'☀️ solar'),lb(CG,'turns off'),lb(CB,'saves power')),
+  rocks:lr(lb(CK,'rocks'),lb(CY,'+ wind/water'),lb(CG,'→ soil'))
 });
 const V4origStart=start;
 S.taught=S.taught||{};
@@ -6967,6 +7006,13 @@ render=()=>{
       card.insertAdjacentHTML('afterbegin',`<div class="coach4-bar"><button class="btn alt small" data-act="coachhelp" data-tid="${esc(S.topic)}">📚 Remind me how</button></div>`);
     }
   }
+  // Sticky mobile bottom navigation bar
+  let bn=document.getElementById('bnav4');
+  if(!bn){bn=document.createElement('nav');bn.id='bnav4';bn.className='bnav4';bn.setAttribute('aria-label','Quick navigation');document.body.appendChild(bn)}
+  if(S.view==='login'||S.view==='loading'){bn.style.display='none'}else{
+    bn.style.display='';
+    bn.innerHTML=[['home','🏠','Home',S.view==='home'],['burrow','🏡','Burrow',S.view==='burrow'],['lib','📚','Lessons',S.view==='lib'],['slime','🫧','Slimes',S.view==='slime'],['labs3','🧪','Labs',S.view==='labs3']].map(([v,em,lbl,on])=>`<button class="${on?'on':''}" data-act="${v==='home'||v==='burrow'?v:'go3'}" data-v="${v}"><span class="bi" aria-hidden="true">${em}</span>${lbl}</button>`).join('');
+  }
 };
 document.body.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
@@ -6982,6 +7028,10 @@ document.body.addEventListener('click',e=>{
     speakText(LESS[C.li][2].join(' '));
   }else if(a==='coachhelp'){
     openCoach(b.dataset.tid,true);
+  }else if(a==='slf'){
+    SLF=b.dataset.f;snd.tap();slimeShop();
+  }else if(a==='pjump'){
+    const el=document.getElementById(b.dataset.t);if(el)el.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'});
   }
 });
 

@@ -187,6 +187,13 @@ test('Cookie Teaches pre-quiz coach covers 100% of topics (63/63)', () => {
   assert.ok(html.includes('data-act="coachhelp"'), 'Missing in-quiz Remind me how button');
 });
 
+test('UI polish pack: slime filter chips, mobile bottom nav, parent jump tabs, full PIC3', () => {
+  assert.ok(html.includes("let SLF='all';") && html.includes('data-act="slf"'), 'Missing slime filter chips');
+  assert.ok(html.includes('bnav4'), 'Missing sticky mobile bottom nav');
+  assert.ok(html.includes('ptabs4') && html.includes('data-act="pjump"'), 'Missing Grown-ups jump tabs');
+  assert.ok(html.includes('rocks:lr(') && html.includes('weather:lr('), 'Missing Year 2 PIC3 visual strips');
+});
+
 // 3. API token refresh header present
 test('api/_lib.js supports silent token refresh header (R12)', () => {
   const lib = fs.readFileSync(path.join(__dirname, 'api', '_lib.js'), 'utf8');
