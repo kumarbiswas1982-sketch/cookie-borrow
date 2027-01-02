@@ -37,6 +37,11 @@ function mergeSaves(server, client, base) {
   out.dailyGift = (server.dailyGift || '') > (client.dailyGift || '') ? server.dailyGift : (client.dailyGift || '');
   out.season = ['auto', 'spring', 'summer', 'autumn', 'winter'].includes(win.season) ? win.season : (['auto', 'spring', 'summer', 'autumn', 'winter'].includes(lose.season) ? lose.season : 'auto');
   out.notes3 = { ...(lose.notes3 || {}), ...(win.notes3 || {}) };
+  // v4.2: daily progress log per YYYY-MM-DD (keep max counts per day, latest 30 days)
+  const logS = server.log || {}, logC = client.log || {}, logOut = {};
+  const logDays = [...new Set([...Object.keys(logS), ...Object.keys(logC)])].sort().slice(-30);
+  for (const d of logDays) logOut[d] = maxMap(logS[d] || {}, logC[d] || {});
+  out.log = logOut;
   out.v = Math.max(Number(server.v) || 3, Number(client.v) || 3, 4);
   out.petOut = (win.petOut || []).filter((id) => (out.pets || []).includes(id)).slice(0, 5);
   if (!(out.hats || []).includes(out.wear)) out.wear = 'none';

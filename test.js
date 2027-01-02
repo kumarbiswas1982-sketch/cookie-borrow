@@ -145,6 +145,21 @@ test('v4.1 fixes: in-place lab slider, mock review sheet, CSV export, spellCat, 
   assert.strictEqual((html.match(/\.skip-link\{/g) || []).length, 1, 'skip-link CSS should appear exactly once');
 });
 
+test('v4.2 daily progress log merges per day and renders in adult dashboard', () => {
+  const out = mergeSaves(
+    { updated: 1, log: { '2027-01-01': { q: 10, r: 8, stars: 3 }, '2027-01-02': { q: 4, r: 3, stars: 1 } } },
+    { updated: 2, log: { '2027-01-02': { q: 7, r: 6, stars: 2, mocks: 1 } } }
+  );
+  assert.strictEqual(out.log['2027-01-01'].q, 10);
+  assert.strictEqual(out.log['2027-01-02'].q, 7);
+  assert.strictEqual(out.log['2027-01-02'].r, 6);
+  assert.strictEqual(out.log['2027-01-02'].stars, 2);
+  assert.strictEqual(out.log['2027-01-02'].mocks, 1);
+  assert.ok(html.includes('function dailyProgressHtml()'), 'Missing dailyProgressHtml()');
+  assert.ok(html.includes('function bumpDay('), 'Missing bumpDay()');
+  assert.ok(html.includes('log:{}'), 'DEFAULTS missing log:{}');
+});
+
 // 3. API token refresh header present
 test('api/_lib.js supports silent token refresh header (R12)', () => {
   const lib = fs.readFileSync(path.join(__dirname, 'api', '_lib.js'), 'utf8');

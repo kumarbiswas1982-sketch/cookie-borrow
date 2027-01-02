@@ -683,6 +683,11 @@ html.calm .step4-item{animation:none}
 .pbar4{height:10px;background:#E6ECF5;border-radius:6px;overflow:hidden;min-width:60px}
 .pbar4 i{display:block;height:100%;background:#2DBE7B}
 .season4-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dchart4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:110px;margin:12px 0 8px;padding:10px 8px 6px;background:#F5FAFF;border:2px solid var(--ink);border-radius:14px}
+.dbar4{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:.72rem;font-weight:700}
+.dbar4 i{display:block;width:100%;max-width:34px;background:linear-gradient(180deg,#3FA7F5,#2DBE7B);border:2px solid var(--ink);border-radius:8px 8px 4px 4px;min-height:4px}
+.dbar4.empty i{background:#DCE3EE;border-color:#B0BDD0}
+.dbar4 span.dlbl{opacity:.8}
 .skip-link{position:fixed;left:-9999px;top:8px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;text-decoration:none}
 .skip-link:focus{left:12px}
 .mkreview4{margin-top:12px;display:flex;flex-direction:column;gap:8px}
@@ -2640,7 +2645,7 @@ const topicName=id=>id==='mix:english'?'English mix':id==='mix:science'?'Science
 
 /* ---------- save data (one save per player) ---------- */
 const PKEY='y2m-profiles-v1',LEGACY='y2m-save-v2';
-const DEFAULTS=()=>({v:4,sub:'maths',stars:0,coins:null,stickers:[],best:{},mute:false,calm:false,big:false,autoread:false,facts:{},acc:{},day:{last:'',n:0},passes:0,hi:{},wear:'none',hats:['none'],items:[],use:{},daily:{last:'',n:0,best:0},week:{id:'',stars:0,goal:30,done:false},certs:[],speed:{},pets:[],petOut:[],petDay:{d:'',ids:[]},labs:{},labDay:{},lastBackup:0,outfit:'none',outfits:['none'],paints:[],lessons:[],writing:[],seen:[],oops:[],mast:{},farm:{p:{}},pb:{},qd:{d:'',c:{},k:{}},st:{},ach:[],rooms:{owned:['main'],r:{}},vis:'',lvClaimed:0,wallp:'dirt',floorp:'wood',bb:{lv:{},got:{}},gifts:[],own3:[],eq3:{},lvl3:{},mocks:[],labs3:{},spell:{},dailyGift:'',season:'auto',notes3:{}});
+const DEFAULTS=()=>({v:4,sub:'maths',stars:0,coins:null,stickers:[],best:{},mute:false,calm:false,big:false,autoread:false,facts:{},acc:{},day:{last:'',n:0},passes:0,hi:{},wear:'none',hats:['none'],items:[],use:{},daily:{last:'',n:0,best:0},week:{id:'',stars:0,goal:30,done:false},certs:[],speed:{},pets:[],petOut:[],petDay:{d:'',ids:[]},labs:{},labDay:{},lastBackup:0,outfit:'none',outfits:['none'],paints:[],lessons:[],writing:[],seen:[],oops:[],mast:{},farm:{p:{}},pb:{},qd:{d:'',c:{},k:{}},st:{},ach:[],rooms:{owned:['main'],r:{}},vis:'',lvClaimed:0,wallp:'dirt',floorp:'wood',bb:{lv:{},got:{}},gifts:[],own3:[],eq3:{},lvl3:{},mocks:[],labs3:{},spell:{},dailyGift:'',season:'auto',notes3:{},log:{}});
 function readJ(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 let AUTH=readJ('y2m-auth');let SYNC=readJ('y2m-sync')||{ver:0,dirty:false};
 const keyFor=id=>id==='p1'?LEGACY:LEGACY+'-'+id;
@@ -6540,7 +6545,7 @@ V3V.lib=()=>{
 
 /* ---------- Phase 3: Year 3 interactive Science labs ---------- */
 const labs3Save=()=>SAVE.labs3||(SAVE.labs3={});
-function markLab3(id){const l=labs3Save();const first=!l[id];l[id]=(l[id]||0)+1;if(first){gainStars(1,5);v3toast('Lab complete! +1 star and +5 carrots!')}persist()}
+function markLab3(id){const l=labs3Save();const first=!l[id];l[id]=(l[id]||0)+1;bumpDay('labs',1);if(first){gainStars(1,5);v3toast('Lab complete! +1 star and +5 carrots!')}persist()}
 function labs3View(){
   const L=S.l3||(S.l3={temp:20,surf:'ice',chain:[],planet:2}),mState=L.temp<=0?'Solid (Ice)':L.temp>=100?'Gas (Steam)':'Liquid (Water)';
   const mCol=L.temp<=0?'#BDEBFF':L.temp>=100?'#FFE3B8':'#7FE3DA';
@@ -6622,6 +6627,7 @@ function finishMock(){
   const byTopic={};M.qs.forEach((x,i)=>{const k=x.tname;byTopic[k]=byTopic[k]||{r:0,t:0};byTopic[k].t++;if(M.ans[i])byTopic[k].r++});
   SAVE.mocks.push({id:'mk-'+Date.now(),kind:M.mode.id,name:M.mode.name,at:Date.now(),r,t,secs,byTopic});
   SAVE.mocks=SAVE.mocks.slice(-40);
+  bumpDay('mocks',1);
   gainStars(Math.max(1,Math.round(r/2)),4);persist();rain();render();window.scrollTo(0,0);
 }
 function mocksView(){
@@ -6697,7 +6703,45 @@ function autoSeason(){const m=new Date().getMonth();return m<=1||m===11?'summer'
 function activeSeason(){return !SAVE.season||SAVE.season==='auto'?autoSeason():SAVE.season}
 const SEASON_INFO={spring:['Spring Blossom','🌸','#BDF0D6'],summer:['Sunny Summer','☀️','#FFF0B3'],autumn:['Cosy Autumn','🍂','#FFD6B0'],winter:['Chilly Winter','❄️','#CFE9FF']};
 
-/* ---------- Phase 5: Parent Progress Dashboard ---------- */
+/* ---------- Phase 5: Parent Progress Dashboard & Daily Progress ---------- */
+function bumpDay(field,delta){
+  SAVE.log=SAVE.log&&typeof SAVE.log==='object'?SAVE.log:{};
+  const d=dayStr(new Date());
+  const rec=SAVE.log[d]||(SAVE.log[d]={q:0,r:0,stars:0,mocks:0,labs:0});
+  rec[field]=(rec[field]||0)+(delta==null?1:delta);
+  const keys=Object.keys(SAVE.log).sort();
+  if(keys.length>30)keys.slice(0,keys.length-30).forEach(k=>delete SAVE.log[k]);
+}
+function lastNDays(n){
+  const out=[],now=new Date();
+  for(let i=n-1;i>=0;i--){
+    const dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+    const k=dayStr(dt);
+    const rec=(SAVE.log&&SAVE.log[k])||{q:0,r:0,stars:0,mocks:0,labs:0};
+    out.push({key:k,short:dt.toLocaleDateString('en-AU',{weekday:'short'}),label:fmtDate(k),...rec});
+  }
+  return out;
+}
+function dailyProgressHtml(){
+  const days=lastNDays(7),today=days[days.length-1],maxQ=Math.max(1,...days.map(d=>d.q||0));
+  const todayAcc=today.q?Math.round((today.r||0)/today.q*100)+'%':'—';
+  const wkQ=days.reduce((a,d)=>a+(d.q||0),0),wkS=days.reduce((a,d)=>a+(d.stars||0),0);
+  return `<div class="dailyprog4" style="margin:14px 0">
+    <h3>Daily progress (last 7 days)</h3>
+    <div class="pdash4">
+      <div class="pstat4"><span>Today’s questions</span><b>${today.q||0}</b></div>
+      <div class="pstat4"><span>Today’s accuracy</span><b>${todayAcc}</b></div>
+      <div class="pstat4"><span>Today’s stars</span><b>${today.stars||0}</b></div>
+      <div class="pstat4"><span>7-day total</span><b>${wkQ} Qs · ${wkS}★</b></div>
+    </div>
+    <div class="dchart4" role="img" aria-label="Questions answered per day over the last 7 days">
+      ${days.map(d=>{const h=d.q?Math.max(10,Math.round(d.q/maxQ*74)):4;return `<div class="dbar4${d.q?'':' empty'}" title="${esc(d.label)}: ${d.q||0} questions, ${d.stars||0} stars"><span>${d.q||0}</span><i style="height:${h}px"></i><span class="dlbl">${esc(d.short)}</span></div>`}).join('')}
+    </div>
+    <table class="ptable4"><tr><th>Day</th><th>Questions</th><th>Accuracy</th><th>Stars</th><th>Mocks / Labs</th></tr>
+      ${days.slice().reverse().map(d=>`<tr><td>${esc(d.key===today.key?'Today':d.label)}</td><td>${d.q||0}</td><td>${d.q?Math.round((d.r||0)/d.q*100)+'%':'—'}</td><td>${d.stars||0}</td><td>${d.mocks||0} / ${d.labs||0}</td></tr>`).join('')}
+    </table>
+  </div>`;
+}
 function parentDashHtml(){
   const topics=TOPICS.filter(t=>SAVE.acc[t.id]&&SAVE.acc[t.id].t>0);
   const weak=topics.filter(t=>SAVE.acc[t.id].r/SAVE.acc[t.id].t<.75).slice(0,5);
@@ -6710,6 +6754,7 @@ function parentDashHtml(){
       <div class="pstat4"><span>Mock tests taken</span><b>${mocks.length}${mocks.length?` (${avgMock}% avg)`:''}</b></div>
       <div class="pstat4"><span>Writing Studio</span><b>${(SAVE.writing||[]).length} stories</b></div>
     </div>
+    ${dailyProgressHtml()}
     ${weak.length?`<p class="sub"><b>Suggested lessons to try next:</b></p><div class="chipsrow">${weak.map(t=>{const li=LESS.findIndex(x=>x[0]===t.id);return `<button class="btn small alt" data-act="golesson" data-li="${li}">${esc(t.name)} (${Math.round(SAVE.acc[t.id].r/SAVE.acc[t.id].t*100)}%)</button>`}).join('')}</div>`:''}
     ${topics.length?`<table class="ptable4"><tr><th>Topic</th><th>Level</th><th>Accuracy</th><th>Bar</th></tr>${topics.slice(0,14).map(t=>{const a=SAVE.acc[t.id],p=Math.round(a.r/a.t*100);return `<tr><td>${esc(t.name)}</td><td>${LV3[t.id]?'Lv '+levelOf(t.id):'—'}</td><td>${p}% (${a.r}/${a.t})</td><td><div class="pbar4"><i style="width:${p}%"></i></div></td></tr>`}).join('')}</table>`:'<p class="sub">Practise a few topics to see the live breakdown here.</p>'}
     <div class="actions" style="margin-top:10px"><button class="btn small alt" data-act="exportcsv">Export CSV report</button></div>
@@ -6777,9 +6822,12 @@ document.body.addEventListener('click',e=>{
   }
   else if(a==='setseason'){SAVE.season=b.dataset.s;persist();snd.tap();render();window.scrollTo(0,y)}
 });
-// Track Spelling Patterns mastery in settle(ok)
+// Track Spelling Patterns mastery and daily progress log in settle(ok) & gainStars(n)
+const V4gainStars=gainStars;
+gainStars=(n,m)=>{if(n>0&&typeof bumpDay==='function')bumpDay('stars',n);return V4gainStars(n,m)};
 const V4settle=settle;
 settle=ok=>{
+  if(typeof bumpDay==='function'){bumpDay('q',1);if(ok)bumpDay('r',1)}
   const q=S.qs&&S.qs[S.i];
   if(q&&q.spellCat){SAVE.spell=SAVE.spell||{};const rec=SAVE.spell[q.spellCat]||(SAVE.spell[q.spellCat]={r:0,t:0});rec.t++;if(ok)rec.r++}
   V4settle(ok);
